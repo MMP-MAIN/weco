@@ -31,7 +31,9 @@ for (const path of ['index.html', 'en.html', 'vi.html']) {
   assert.ok(org, `${path}: company record`);
   assert.equal(org['@id'], `${origin}/#organization`, `${path}: company identity`);
   assert.equal(org.url, `${origin}/`, `${path}: official company URL`);
-  assert.ok(!Object.hasOwn(org, 'telephone'), `${path}: no public telephone in company data`);
+  assert.equal(org.telephone, '0507-1489-2119', `${path}: verified SmartPlace telephone`);
+  assert.match(documents.get(path), /href="tel:050714892119"[^>]*>[^<]*0507-1489-2119<\/a>/, `${path}: matching visible phone and call link`);
+  assert.doesNotMatch(documents.get(path), /010-?8606-?2119|010-?6330-?5226/, `${path}: old phone numbers absent`);
   assert.equal(org.image, `${origin}/images/og-card-v4.jpg`, `${path}: official image`);
   assert.deepEqual(org.address, primary.address, `${path}: address`);
   assert.ok(!Object.hasOwn(org, 'email'), `${path}: project inquiries go through the form`);
