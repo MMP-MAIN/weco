@@ -438,12 +438,17 @@ src="https://www.facebook.com/tr?id=1330320655850964&amp;ev=PageView&amp;noscrip
     <div class="contact-info">
       <p class="section-eyebrow">PROJECT INQUIRY</p>
       <h2 class="section-title">지금 가장 고민되는<br /> 한 가지부터 알려주세요.</h2>
-      <p class="section-desc">문의를 확인한 뒤 문자로 필요한 업무와 진행 방향을 안내합니다.</p>
+      <p class="section-desc">매장·브랜드·공간에 대한 고민을 들려주세요.</p>
       <ul class="contact-list">
         <li><span>전화 상담</span><a href="tel:050714892119" data-conversion="phone">0507-1489-2119</a></li>
       </ul>
     </div>
-    <form class="contact-form" id="inquiryForm" action="https://formsubmit.co/storm2119@gmail.com" method="post">
+    <div class="contact-form inquiry-outage" data-inquiry-outage>
+      <h3>문의 접수 안내</h3>
+      <p class="section-desc">홈페이지 문의폼을 점검 중입니다. 지금은 카카오톡에서 문의를 남겨주세요.</p>
+      <a href="https://open.kakao.com/o/sBasXuKi" class="btn" target="_blank" rel="noopener noreferrer" data-conversion="kakao_openchat">카카오톡으로 문의하기 <span aria-hidden="true">↗</span></a>
+    </div>
+    <form class="contact-form" id="inquiryForm" hidden inert style="display:none!important" action="https://formsubmit.co/storm2119@gmail.com" method="post">
       <label hidden style="display:none" aria-hidden="true">이 칸은 비워 두세요.<input type="text" name="_honey" tabindex="-1" autocomplete="off" data-lpignore="true" /></label>
       <input type="hidden" name="_subject" value="[위코컴퍼니] 새 프로젝트 문의" />
       <input type="hidden" name="_template" value="table" />
@@ -515,7 +520,7 @@ src="https://www.facebook.com/tr?id=1330320655850964&amp;ev=PageView&amp;noscrip
 <!-- ===== PC · 모바일 하단 고정 문의 ===== -->
 <nav class="sticky-bar" id="stickyBar" aria-label="빠른 상담 및 프로젝트">
   <p class="sb-message">지금 구상 중인 일을 들려주세요.<span>브랜드·사업·공간, 필요한 범위부터.</span></p>
-  <a href="#contact" class="sb-call" data-conversion="project_inquiry">내 상황 상담</a>
+  <a href="#contact" class="sb-call" data-conversion="project_inquiry">문의 접수 안내</a>
   <button type="button" class="sb-work" data-open-projects>프로젝트 보기</button>
   <a href="https://open.kakao.com/o/sBasXuKi" class="sb-consult" target="_blank" rel="noopener noreferrer" data-conversion="kakao_openchat">카카오 상담</a>
 </nav>
@@ -690,7 +695,6 @@ src="https://www.facebook.com/tr?id=1330320655850964&amp;ev=PageView&amp;noscrip
 }
 </script>
   <script type="module" src="main.js?v=164"></script>
-  <script type="module" src="quick-consult.mjs?v=6"></script>
   <script type="module" src="studio-refresh.js?v=3"></script>
   <script type="module" src="home-spaces.mjs?v=1"></script>
 </body>

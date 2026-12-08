@@ -274,7 +274,12 @@ src="https://www.facebook.com/tr?id=1330320655850964&ev=PageView&noscript=1"
         <li><span>Chat</span><a href="https://open.kakao.com/o/sBasXuKi" target="_blank" rel="noopener noreferrer" data-conversion="kakao_openchat">KakaoTalk ↗</a></li>
       </ul>
     </div>
-    <form class="contact-form" id="inquiryForm">
+    <div class="contact-form inquiry-outage" data-inquiry-outage>
+      <h3>Inquiry notice</h3>
+      <p class="section-desc">The website form is temporarily unavailable. Please contact us on KakaoTalk.</p>
+      <a href="https://open.kakao.com/o/sBasXuKi" class="btn" target="_blank" rel="noopener noreferrer" data-conversion="kakao_openchat">Contact us on KakaoTalk <span aria-hidden="true">↗</span></a>
+    </div>
+    <form class="contact-form" id="inquiryForm" hidden inert style="display:none!important">
       <label hidden style="display:none" aria-hidden="true">이 칸은 비워 두세요.<input type="text" name="_honey" tabindex="-1" autocomplete="off" data-lpignore="true" /></label>
       <div class="form-row">
         <label>Name *<input type="text" name="name" maxlength="50" placeholder="John Doe" autocomplete="name" required /></label>

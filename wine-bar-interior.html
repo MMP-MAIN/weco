@@ -23,7 +23,7 @@
   <meta property="og:image:alt" content="금나리 와인바의 긴 바 상판과 오픈주방">
   <link rel="stylesheet" href="insights.css?v=4">
   <link rel="stylesheet" href="local-case-studies.css?v=1">
-  <link rel="stylesheet" href="quick-consult.css?v=2">
+  <link rel="stylesheet" href="quick-consult.css?v=3">
   <script defer src="insight-tracking.js?v=6"></script>
 <script src="inquiry-guard.js?v=1"></script>
 </head>
@@ -150,22 +150,11 @@
     "inLanguage": "ko-KR"
   }
   </script>
-  <aside class="quick-consult" id="quick-consult" aria-labelledby="quick-consult-title" hidden>
-  <form class="quick-consult-form" method="post" data-inquiry="bar-startup">
-      <label hidden style="display:none" aria-hidden="true">이 칸은 비워 두세요.<input type="text" name="_honey" tabindex="-1" autocomplete="off" data-lpignore="true" /></label>
+  <aside class="quick-consult quick-consult-outage" id="quick-consult" aria-labelledby="quick-consult-title" data-inquiry-outage>
+  <div class="quick-consult-form">
     <strong id="quick-consult-title">와인바 빠른 상담</strong>
-    <div class="quick-consult-fields">
-      <input type="text" name="name" aria-label="이름" placeholder="이름" autocomplete="name" maxlength="50" required>
-      <input type="tel" name="phone" aria-label="전화번호" placeholder="전화번호" autocomplete="tel" inputmode="tel" maxlength="30" required>
-      <button type="submit">보내기</button>
-    </div>
-    <div class="quick-consult-consent">
-      <label><input type="checkbox" name="privacyConsent" required> 개인정보 수집·이용 동의</label>
-      <a href="privacy.html" target="_blank" rel="noopener">내용 보기 <span aria-hidden="true">↗</span></a>
-    </div>
-    <p class="quick-consult-status" role="status" aria-live="polite"></p>
-  </form>
+    <a class="quick-consult-kakao" href="https://open.kakao.com/o/sBasXuKi" target="_blank" rel="noopener noreferrer" data-conversion="kakao_openchat">카카오톡으로 문의 <span aria-hidden="true">↗</span></a>
+  </div>
 </aside>
-<script type="module" src="quick-consult.mjs?v=5"></script>
 </body>
 </html>
