@@ -59,9 +59,9 @@ document.addEventListener('error', (event) => {
   window.WECO_IS_PAID_SOCIAL = isPaidSocial
   document.body.dataset.landingSegment = segment
 
-  // The Korean project journal uses the same design-first copy for all visitors.
+  // The Korean studio homepage uses the same design-first copy for all visitors.
   // Keep landing segment and paid attribution for the existing analytics.
-  if (document.body.dataset.homeHero === 'journal') return
+  if (document.body.dataset.homeHero === 'studio') return
 
   const variants = document.body.classList.contains('studio-home') ? [
     {

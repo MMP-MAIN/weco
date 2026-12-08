@@ -1,4 +1,4 @@
-/* Project journal homepage. Neutral interface; photographs retain their source colors. */
+/* Studio homepage. Neutral interface; portfolio photographs retain their source colors. */
 body.studio-home[data-home-layout="company"]{--studio-bg:#fff;--studio-fg:#111;--studio-paper:#f5f5f5;--studio-muted:#666;--studio-rule:#ddd;--ink:#111;--dim:#666;--faint:#777;--bg:#fff;--bg-soft:#f5f5f5;--panel:#fff;--line:#ddd;--dark:#111;--accent:#111;--accent-deep:#444;--terra:#111;--signal:#111;--sage:#aaa;--forest:#111;--cream:#fff;--cream2:#ddd;--cream3:#999;background:#fff;color:#111}
 .studio-home[data-home-layout="company"] .container{max-width:1440px;width:calc(100% - 96px)}
 .studio-home[data-home-layout="company"] :is(.topbar,.topbar.scrolled){background:#fff;color:#111;border-bottom:1px solid #ddd}
@@ -14,42 +14,26 @@ body.studio-home[data-home-layout="company"]{--studio-bg:#fff;--studio-fg:#111;-
 .studio-home[data-home-layout="company"] .topbar .gnb>a:hover{color:#666!important}
 .studio-home[data-home-layout="company"] .topbar .nav-languages a{color:#666!important}
 .studio-home[data-home-layout="company"] .topbar .nav-languages a[aria-current]{color:#111!important}
-.studio-home[data-home-layout="company"] :is(.journal-hero,.project-journal){
- --journal-paper:#141414;--journal-ink:#f8f8f8;--journal-muted:#bdbdbd;--journal-rule:#454545;
- background:var(--journal-paper);color:var(--journal-ink)
+.studio-home[data-home-layout="company"] .studio-cover{
+ --cover-paper:#141414;--cover-ink:#f8f8f8;--cover-muted:#bdbdbd;--cover-rule:#454545;
+ background:var(--cover-paper);color:var(--cover-ink)
 }
-.studio-home[data-home-layout="company"] .journal-hero .hero-inner{display:block;min-height:0;padding:clamp(106px,9vw,146px) 0 28px}
-.studio-home[data-home-layout="company"] .company-intro{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4.4vw,68px);align-items:center}
-.journal-intro .section-eyebrow{font-size:11px;letter-spacing:.105em;color:var(--journal-muted);margin:0 0 22px}
-.journal-intro h1{font-family:"Pretendard Variable",Pretendard,Arial,sans-serif;font-size:clamp(37px,4.18vw,66px);font-weight:710;line-height:1.17;letter-spacing:-.068em;word-break:keep-all;margin:0;color:var(--journal-ink)}
-.journal-intro-description{font-size:clamp(14px,1.23vw,17px);line-height:1.65;color:var(--journal-muted);margin:22px 0 0;word-break:keep-all}
-.studio-home[data-home-layout="company"] .journal-hero .company-actions{display:flex!important;flex-wrap:wrap;justify-content:flex-start;gap:10px!important;margin:25px 0 0}
-.studio-home[data-home-layout="company"] .journal-hero .company-actions .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:0;min-height:46px;max-width:none;padding:10px 15px;border:1px solid #858585;border-radius:0;background:transparent;color:var(--journal-ink);font-size:14px!important;line-height:1.5;box-shadow:none;font-weight:550;white-space:nowrap;flex:0 0 auto}
-.studio-home[data-home-layout="company"] .journal-hero .company-actions .hero-primary-action{background:#f8f8f8;border-color:#f8f8f8;color:#141414}
-.studio-home[data-home-layout="company"] .journal-hero .company-actions .journal-work-action:hover{background:#333}
-.studio-home[data-home-layout="company"] .journal-hero .company-actions .hero-primary-action:hover{background:#ddd;border-color:#ddd}
-.journal-feature,.journal-grid figure{min-width:0;margin:0}
-.journal-feature > a{display:block}
-.journal-feature img{display:block;width:100%;height:auto;aspect-ratio:1.64;object-fit:cover;object-position:center 55%;background:#282828}
-.journal-feature figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px 16px;align-items:center;padding-top:9px;color:var(--journal-muted);font-size:12px;line-height:1.5}
-.journal-feature figcaption strong{font-size:14px;font-weight:650;color:var(--journal-ink)}
-.journal-feature figcaption a{display:inline-flex;min-height:29px;align-items:center;gap:6px;color:inherit}
-.journal-feature a:hover,.journal-head button:hover,.journal-grid figcaption a:hover{text-decoration:underline;text-underline-offset:4px}
-.journal-hero a:focus-visible,.project-journal :is(a,button):focus-visible{outline:2px solid #fff;outline-offset:4px}
-.project-journal{padding:0 0 clamp(32px,5vw,64px);scroll-margin-top:84px}
-.journal-head{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--journal-rule);padding:11px 0 10px}
-.journal-head h2{margin:0;font-size:clamp(19px,2.1vw,27px);font-weight:640;letter-spacing:-.05em}
-.journal-head button{display:inline-flex;gap:7px;align-items:center;min-height:44px;padding:0 1px;background:transparent;border:0;color:var(--journal-muted);font:inherit;font-size:13px;white-space:nowrap;cursor:pointer}
-.journal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,24px)}
-.journal-grid figure{padding-bottom:12px;border-bottom:1px solid var(--journal-rule)}
-.journal-art{display:block;aspect-ratio:1.8;background:#262626;overflow:hidden}
-.journal-art img{display:block;width:100%;height:100%;object-fit:cover}
-.journal-print .journal-art{background:#f4f3ee}
-.journal-print .journal-art img{object-fit:contain;padding:7px}
-.journal-grid figcaption{padding-top:11px}
-.journal-grid figcaption h3{margin:0;font-size:clamp(14px,1.5vw,20px);line-height:1.35;letter-spacing:-.035em;word-break:keep-all}
-.journal-grid figcaption h3 a{color:inherit}
-.journal-grid figcaption p{margin:5px 0 0;font-size:clamp(11px,1.18vw,13px);line-height:1.5;color:var(--journal-muted);word-break:keep-all}
+.studio-home[data-home-layout="company"] .studio-cover .hero-inner{display:block;min-height:0;padding:clamp(132px,12.5vw,184px) 0 clamp(50px,7vw,96px)}
+.studio-home[data-home-layout="company"] .company-intro{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);gap:clamp(30px,7vw,106px);align-items:end}
+.studio-cover-copy .section-eyebrow{font-size:11px;letter-spacing:.105em;color:var(--cover-muted);margin:0 0 22px}
+.studio-cover-copy h1{font-family:"Pretendard Variable",Pretendard,Arial,sans-serif;font-size:clamp(37px,4.18vw,66px);font-weight:710;line-height:1.17;letter-spacing:-.068em;word-break:keep-all;margin:0;color:var(--cover-ink)}
+.studio-cover-description{font-size:clamp(14px,1.23vw,17px);line-height:1.65;color:var(--cover-muted);margin:22px 0 0;word-break:keep-all}
+.studio-home[data-home-layout="company"] .studio-cover .company-actions{display:flex!important;flex-wrap:wrap;justify-content:flex-start;gap:10px!important;margin:25px 0 0}
+.studio-home[data-home-layout="company"] .studio-cover .company-actions .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:0;min-height:46px;max-width:none;padding:10px 15px;border:1px solid #858585;border-radius:0;background:transparent;color:var(--cover-ink);font-size:14px!important;line-height:1.5;box-shadow:none;font-weight:550;white-space:nowrap;flex:0 0 auto}
+.studio-home[data-home-layout="company"] .studio-cover .company-actions .hero-primary-action{background:#f8f8f8;border-color:#f8f8f8;color:#141414}
+.studio-home[data-home-layout="company"] .studio-cover .company-actions .studio-scope-action:hover{background:#333}
+.studio-home[data-home-layout="company"] .studio-cover .company-actions .hero-primary-action:hover{background:#ddd;border-color:#ddd}
+.studio-cover a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.studio-cover-description{max-width:480px}
+.studio-cover-notes{display:grid;gap:20px;max-width:430px}
+.studio-cover-notes article{border-top:1px solid var(--cover-rule);padding-top:16px}
+.studio-cover-notes h2{margin:0 0 8px;font-size:clamp(18px,1.8vw,25px);font-weight:640;line-height:1.4;letter-spacing:-.045em;word-break:keep-all}
+.studio-cover-notes p{margin:0;color:var(--cover-muted);font-size:clamp(14px,1.23vw,16px);line-height:1.75;word-break:keep-all}
 .studio-home[data-home-layout="company"] .selected-vision{padding:clamp(35px,5vw,70px) 0 26px;background:#fff;color:#111}
 #brand-design{scroll-margin-top:100px}
 .studio-extra-services{margin-top:24px;border-top:1px solid #ddd;border-bottom:1px solid #ddd;color:#555;font-size:14px}
@@ -72,12 +56,12 @@ body.studio-home[data-home-layout="company"]{--studio-bg:#fff;--studio-fg:#111;-
 .studio-home[data-home-layout="company"] .company-marketing p{font-size:14px;color:#666;line-height:1.7;margin:0}
 .studio-home[data-home-layout="company"] .company-marketing a{display:inline-flex;align-items:center;gap:28px;min-height:44px;font-size:18px;white-space:nowrap}
 .studio-home[data-home-layout="company"] .company-space-paths{padding:64px 0 24px;color:#111;background:#fff}
-.studio-home[data-home-layout="company"] .company-spaces-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:28px}
+.studio-home[data-home-layout="company"] .company-spaces-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:30px;margin-bottom:0}
 .studio-home[data-home-layout="company"] .company-spaces-head h2{font:400 clamp(28px,3vw,42px)/1.35 Pretendard,Arial,sans-serif;letter-spacing:-.04em;margin:0}
 .studio-home[data-home-layout="company"] .company-spaces-head p{font-size:14px;line-height:1.85;color:#666;margin:0;word-break:keep-all}
-.studio-home[data-home-layout="company"] .home-space-entry{color:#111}
-.studio-home[data-home-layout="company"] .home-space-entry figcaption{border-color:#ccc}
-.studio-home[data-home-layout="company"] .home-space-entry p{color:#666}
+.studio-next-links{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}
+.studio-next-links a{display:inline-flex;align-items:center;min-height:44px;color:#111;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+.studio-home[data-home-layout="company"] .studio-work .studio-section-head p{width:auto;max-width:490px;word-break:keep-all}
 .studio-home[data-home-layout="company"] .studio-work{padding:56px 0;background:#fff}
 .studio-home[data-home-layout="company"] .home-residential{background:#f5f5f5}
 .studio-home[data-home-layout="company"] .studio-about{background:#fff;color:#111;padding-top:64px}
@@ -126,22 +110,19 @@ body.studio-home[data-home-layout="company"]{--studio-bg:#fff;--studio-fg:#111;-
  .studio-home[data-home-layout="company"] .container{width:calc(100% - 48px)}
  .studio-home[data-home-layout="company"] .company-desktop-nav{display:none}
  .studio-home[data-home-layout="company"] .company-marketing-link{margin-left:auto}
- .studio-home[data-home-layout="company"] .company-intro{grid-template-columns:1fr;gap:22px}
- .studio-home[data-home-layout="company"] .journal-hero .hero-inner{padding:92px 0 16px}
- .journal-intro h1{font-size:clamp(34px,6vw,49px)}
- .journal-intro .section-eyebrow{margin-bottom:14px}
- .journal-intro-description{margin-top:14px}
- .studio-home[data-home-layout="company"] .journal-hero .company-actions{margin-top:16px}
- .journal-feature img{aspect-ratio:1.64}
- .journal-feature figcaption{padding-top:6px}
+ .studio-home[data-home-layout="company"] .company-intro{grid-template-columns:1fr;gap:30px}
+ .studio-home[data-home-layout="company"] .studio-cover .hero-inner{padding:96px 0 36px}
+ .studio-cover-copy h1{font-size:clamp(34px,6vw,49px)}
+ .studio-cover-copy .section-eyebrow{margin-bottom:14px}
+ .studio-cover-description{margin-top:14px}
+ .studio-cover-notes{max-width:560px;gap:14px}
+ .studio-cover-notes article{padding-top:11px}
+ .studio-home[data-home-layout="company"] .studio-cover .company-actions{margin-top:16px}
 }
 @media(max-width:640px){
  .studio-home[data-home-layout="company"] .container{width:calc(100% - 36px)}
- .journal-intro h1{font-size:clamp(30px,8.1vw,46px)}
- .studio-home[data-home-layout="company"] .journal-hero .company-actions .btn{width:auto!important;flex:1 1 auto;padding:8px 11px;font-size:13px!important}
- .journal-art{aspect-ratio:1.15}
- .journal-print .journal-art img{padding:3px}
- .journal-feature figcaption,.journal-head button{font-size:12px}
+ .studio-cover-copy h1{font-size:clamp(30px,8.1vw,46px)}
+ .studio-home[data-home-layout="company"] .studio-cover .company-actions .btn{width:auto!important;flex:1 1 auto;padding:8px 11px;font-size:13px!important}
  .studio-home[data-home-layout="company"] .topbar-inner{gap:12px}
  .studio-home[data-home-layout="company"] .topbar .brand-official,.studio-home[data-home-layout="company"] .topbar .brand-official img{width:80px!important}
  .studio-home[data-home-layout="company"] .company-marketing-link{font-size:12px;white-space:nowrap}

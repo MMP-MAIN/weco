@@ -10,12 +10,14 @@ const start = main.indexOf(';(() => {');
 const end = main.indexOf('// ---- 인트로 리빌 종료 ----', start);
 assert.ok(start >= 0 && end > start, 'The production introduction handler must exist.');
 const introduction = main.slice(start, end);
-const hero = html.match(/<section class="hero journal-hero"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+const hero = html.match(/<section class="hero studio-cover"[^>]*>([\s\S]*?)<\/section>/)?.[1];
 assert.ok(hero, 'The homepage hero must exist.');
 assert.match(hero, /브랜드의 얼굴부터,<br\s*\/>사람들이 머무는<br\s*\/>공간까지 디자인합니다\./);
 assert.match(hero, /BRAND &amp; SPACE DESIGN/);
-assert.match(hero, /href="project-gasik\.html#role"/);
-assert.match(hero, /href="#company-case"/);
+assert.doesNotMatch(hero, /<img\b|project-gasik|프로젝트 저널/);
+assert.match(hero, /href="#scope"/);
+assert.match(hero, /매장을 직접 운영해 봤습니다/);
+assert.match(hero, /필요한 작업만 맡겨도 됩니다/);
 const spacePaths = html.match(/<section class="company-space-paths"[\s\S]*?<\/section>/)?.[0];
 assert.ok(spacePaths, 'Both spatial service paths follow the company introduction.');
 assert.match(spacePaths, /href="#studioWork"/);
@@ -23,12 +25,9 @@ assert.match(spacePaths, /href="#residential-design"/);
 assert.doesNotMatch(hero, /수익\s*보장|부동산\s*가격\s*상승/);
 assert.doesNotMatch(hero, /data-studio-display/);
 assert.match(hero, /href="#contact"[^>]*data-conversion="project_inquiry"/);
-const journal = html.match(/<section class="project-journal"[\s\S]*?<\/section>/)?.[0];
-assert.ok(journal);
-assert.match(journal, /data-open-projects/);
-assert.match(journal, /청우해장/);
-assert.match(journal, /산지쌀국수/);
-assert.match(journal, /href="#residential-design"/);
+assert.doesNotMatch(html, /class="project-journal"|images\/journal\//);
+assert.match(html, /href="#portfolio" data-open-projects/);
+assert.match(html, /id="projectView"/);
 
 function storage(initial = {}) {
   const values = new Map(Object.entries(initial));
@@ -42,12 +41,12 @@ function randomAt(value) {
 }
 
 // Execute production selection with a small DOM; no network, analytics, images or form submissions.
-function korean({ isStudio = true, previous = -1, random = 0, term = '', journalHome = false, paid = false } = {}) {
+function korean({ isStudio = true, previous = -1, random = 0, term = '', studioCover = false, paid = false } = {}) {
   const headline = { innerHTML: 'initial headline' };
   const promise = { innerHTML: 'initial promise' };
   const cta = { innerHTML: '내 상황 상담하기 <span>↗</span>', href: '#contact' };
   const session = storage({ wecoHeroVariant: String(previous) });
-  const body = { classList: { contains: name => isStudio && name === 'studio-home' }, dataset: journalHome ? { homeHero: 'journal' } : {} };
+  const body = { classList: { contains: name => isStudio && name === 'studio-home' }, dataset: studioCover ? { homeHero: 'studio' } : {} };
   const document = {
     body, referrer: '',
     getElementById: id => id === 'heroHeadline' ? headline : null,
@@ -147,8 +146,8 @@ assert.deepEqual(english({ isStudio: false }), { text: 'initial initial', select
 
 console.log('PASS: homepage vision, both introduction sets, repeat-visit variety, six industry CTAs, English phrases and reduced-motion behavior.');
 
-const stable = korean({ term: '식당', journalHome: true, paid: true });
-assert.equal(stable.headline, 'initial headline', 'Campaign attribution cannot overwrite the journal copy.');
+const stable = korean({ term: '식당', studioCover: true, paid: true });
+assert.equal(stable.headline, 'initial headline', 'Campaign attribution cannot overwrite the studio copy.');
 assert.equal(stable.promise, 'initial promise');
 assert.equal(stable.cta.innerHTML, '내 상황 상담하기 <span>↗</span>');
 assert.equal(stable.window.WECO_IS_PAID_SOCIAL, true);

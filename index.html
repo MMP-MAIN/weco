@@ -65,7 +65,7 @@
 <link rel="stylesheet" href="studio-refresh.css?v=10" />
   <link rel="stylesheet" href="quick-consult.css?v=2" />
   <link rel="stylesheet" href="home-spaces.css?v=1" />
-  <link rel="stylesheet" href="company-home.css?v=2" />
+  <link rel="stylesheet" href="company-home.css?v=3" />
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-45Q0B2B2XR"></script>
 <script src="analytics-init.js?v=1"></script>
@@ -88,7 +88,7 @@ src="https://www.facebook.com/tr?id=1330320655850964&amp;ev=PageView&amp;noscrip
 <!-- End Meta Pixel Code -->
 <script src="inquiry-guard.js?v=1"></script>
 </head>
-<body class="studio-home" data-home-layout="company" data-home-hero="journal">
+<body class="studio-home" data-home-layout="company" data-home-hero="studio">
 <a class="skip-link" href="#companyHeadline">본문 바로가기</a>
 
 <!-- ===== 상단 내비게이션 (중앙 로고 · 미니멀) ===== -->
@@ -96,13 +96,13 @@ src="https://www.facebook.com/tr?id=1330320655850964&amp;ev=PageView&amp;noscrip
   <div class="container topbar-inner">
     <button class="menu-toggle" id="menuToggle" type="button" aria-label="메뉴 열기" aria-controls="gnb" aria-expanded="false"><span></span><span></span><span></span></button>
     <a href="/" class="brand brand-official" aria-label="위코컴퍼니"><img src="brand-assets/Weco_weco-transparent.png" alt="" width="852" height="192" decoding="async" fetchpriority="high" /><span>위코컴퍼니</span></a>
-    <nav class="company-desktop-nav" aria-label="홈페이지 주요 안내"><a href="#brand-design">브랜드 디자인</a><a href="#studioWork">상업공간</a><a href="#residential-design">주거공간</a><a href="#company-case">프로젝트</a></nav>
+    <nav class="company-desktop-nav" aria-label="홈페이지 주요 안내"><a href="#brand-design">브랜드 디자인</a><a href="#studioWork">상업공간</a><a href="#residential-design">주거공간</a><a href="#portfolio" data-open-projects>작업 사례</a></nav>
     <nav class="gnb" id="gnb" data-lenis-prevent>
       <a href="#brand-design">Brand Design / 브랜드 디자인</a>
       <a href="#studioWork">Commercial / 상업공간</a>
       <a href="#residential-design">Residential / 주거공간</a>
       <a href="#weco-about">About / 위코 소개</a>
-      <a href="#company-case">Work / 프로젝트</a>
+      <a href="#portfolio" data-open-projects>Work / 작업 사례</a>
       <a href="insights.html">Insight / 인사이트</a>
       <a href="https://mpmarketing.co.kr/?utm_source=wecocompany&amp;utm_medium=referral&amp;utm_campaign=weco_cross_site" target="_blank" rel="noopener noreferrer">마케팅 ↗</a>
       <a href="#contact">Contact / 프로젝트 문의</a>
@@ -114,46 +114,24 @@ src="https://www.facebook.com/tr?id=1330320655850964&amp;ev=PageView&amp;noscrip
   </div>
 </header>
 
-<!-- ===== 프로젝트 저널 ===== -->
-<section class="hero journal-hero" aria-labelledby="companyHeadline">
+<!-- ===== 스튜디오 소개 ===== -->
+<section class="hero studio-cover" aria-labelledby="companyHeadline">
   <div class="hero-video" id="heroVideo" aria-hidden="true"></div>
   <div class="container hero-inner">
     <div class="company-intro">
-      <div class="journal-intro">
+      <div class="studio-cover-copy">
         <p class="section-eyebrow">WECO COMPANY / BRAND &amp; SPACE DESIGN</p>
         <h1 id="companyHeadline" tabindex="-1">브랜드의 얼굴부터,<br />사람들이 머무는<br />공간까지 디자인합니다.</h1>
-        <p class="journal-intro-description">대구에서 로고와 메뉴판, 상업공간과 주거공간을 디자인합니다.</p>
+        <p class="studio-cover-description">로고와 메뉴판을 바꾸는 일부터 매장을 새로 설계하는 일까지. 대구에서 브랜드 디자인과 상업·주거공간 디자인을 합니다.</p>
         <div class="hero-actions company-actions">
-          <a href="#company-case" class="btn journal-work-action">실제 작업 보기 <span aria-hidden="true">↓</span></a>
           <a href="#contact" class="btn hero-primary-action" data-conversion="project_inquiry">프로젝트 문의 <span aria-hidden="true">↗</span></a>
+          <a href="#scope" class="btn studio-scope-action">맡길 수 있는 일 <span aria-hidden="true">↓</span></a>
         </div>
       </div>
-      <figure class="journal-feature">
-        <a href="project-gasik.html#role" aria-label="레스토랑 가식에서 위코가 맡은 작업 보기">
-          <img src="images/journal/gasik-kitchen-966.webp" srcset="images/journal/gasik-kitchen-640.webp 640w, images/journal/gasik-kitchen-966.webp 966w" sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 800px) calc(100vw - 48px), (max-width: 1536px) 52vw, 770px" alt="레스토랑 가식의 실제 오픈 주방과 바 좌석" width="966" height="644" decoding="async" fetchpriority="high" />
-        </a>
-        <figcaption><strong>레스토랑 가식</strong><a href="project-gasik.html#role">브랜딩 · 공간 디자인 <span aria-hidden="true">↗</span></a></figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section class="project-journal" id="company-case" aria-labelledby="companyCaseTitle" tabindex="-1">
-  <div class="container">
-    <header class="journal-head"><h2 id="companyCaseTitle">프로젝트 저널</h2><button type="button" data-open-projects>전체 프로젝트 <span aria-hidden="true">↗</span></button></header>
-    <div class="journal-grid">
-      <figure class="journal-print">
-        <div class="journal-art"><img src="images/journal/cheongwoo-identity.webp" alt="청우해장의 한글·한자 로고와 파랑·초록 메뉴판 표지" width="900" height="332" loading="lazy" decoding="async" /></div>
-        <figcaption><h3>청우해장</h3><p>브랜드 아이덴티티 · 메뉴판</p></figcaption>
-      </figure>
-      <figure class="journal-print">
-        <div class="journal-art"><img src="images/journal/sanji-menu.webp" alt="산지쌀국수 식당의 인쇄용 메뉴판과 쌀국수 포스터" width="900" height="552" loading="lazy" decoding="async" /></div>
-        <figcaption><h3>산지쌀국수</h3><p>메뉴판 · 매장 포스터</p></figcaption>
-      </figure>
-      <figure>
-        <a class="journal-art" href="#residential-design" aria-label="아파트·주택 평형별 공간 디자인 보기"><img src="images/residential-design/house-single-768.webp" alt="큰 창과 바깥 마당이 보이는 단층 주택 공간 디자인" width="768" height="512" loading="lazy" decoding="async" /></a>
-        <figcaption><h3><a href="#residential-design">아파트·주택 <span aria-hidden="true">↗</span></a></h3><p>평형별 주거공간 디자인</p></figcaption>
-      </figure>
+      <div class="studio-cover-notes">
+        <article><h2>매장을 직접 운영해 봤습니다.</h2><p>손님이 간판을 보고 문을 열고, 자리에 앉아 메뉴를 고르는 과정까지 살핍니다. 어떤 동선이 손님과 직원 모두에게 편한지, 어떤 메뉴판이 주문하기 쉬운지 생각하며 디자인합니다.</p></article>
+        <article><h2>필요한 작업만 맡겨도 됩니다.</h2><p>로고만, 공간 디자인만 의뢰하셔도 됩니다. 아직 범위가 정해지지 않았다면 바꾸고 싶은 점부터 알려주세요. 어디부터 손볼지 함께 정리합니다.</p></article>
+      </div>
     </div>
   </div>
 </section>
@@ -166,9 +144,9 @@ src="https://www.facebook.com/tr?id=1330320655850964&amp;ev=PageView&amp;noscrip
       <p class="hero-promise">로고, 메뉴판, 매장처럼 고객이 브랜드를 만나는 장면을 디자인합니다. 주거공간은 사는 사람의 생활 방식에서 출발합니다.</p>
     </div>
     <div class="service-summary-grid" id="brand-design" tabindex="-1">
-      <article><span>01 · BRAND DESIGN</span><h3><a href="logo-brand-design-guide.html">브랜드 디자인 <span aria-hidden="true">↗</span></a></h3><p>브랜드 이름과 로고부터 간판, 메뉴판, 인쇄물까지.</p></article>
-      <article><span>02 · COMMERCIAL</span><h3><a href="#studioWork">상업공간 <span aria-hidden="true">↗</span></a></h3><p>식당·카페·매장의 동선, 조명, 마감과 집기.</p></article>
-      <article><span>03 · RESIDENTIAL</span><h3><a href="#residential-design">주거공간 <span aria-hidden="true">↗</span></a></h3><p>아파트·주택의 평면, 수납, 재료와 조명.</p></article>
+      <article><span>01 · BRAND DESIGN</span><h3><a href="logo-brand-design-guide.html">브랜드 디자인 <span aria-hidden="true">↗</span></a></h3><p>처음 만드는 브랜드의 이름과 로고를 잡고 간판·메뉴판까지 디자인합니다. 운영 중인 브랜드도 필요한 부분만 새로 작업할 수 있습니다.</p></article>
+      <article><span>02 · COMMERCIAL</span><h3><a href="#studioWork">상업공간 <span aria-hidden="true">↗</span></a></h3><p>손님이 머무는 자리와 직원이 일하는 동선을 함께 봅니다. 식당·카페·매장의 좌석, 조명, 마감과 집기를 정합니다.</p></article>
+      <article><span>03 · RESIDENTIAL</span><h3><a href="#residential-design">주거공간 <span aria-hidden="true">↗</span></a></h3><p>아파트·주택의 평면을 보고 생활에 불편한 부분부터 짚습니다. 빛이 드는 방향과 수납을 살펴 바꿀 부분을 제안합니다.</p></article>
     </div>
     <details class="studio-extra-services"><summary>프로젝트 기획·교육도 안내합니다</summary><p>창업 강의·창업 교육과 프로젝트 디렉팅은 필요한 범위에 맞춰 진행합니다. <a href="#contact" aria-label="창업 강의·창업 교육 문의" data-conversion="project_inquiry">교육 및 기획 문의 ↗</a></p></details>
     <div class="company-marketing"><p>광고·마케팅이 필요하다면<br />전문 사이트에서 자세히 안내합니다.</p><a href="https://mpmarketing.co.kr/" target="_blank" rel="noopener noreferrer" data-conversion="marketing_site">MP Marketing <span aria-hidden="true">↗</span></a></div>
@@ -176,10 +154,11 @@ src="https://www.facebook.com/tr?id=1330320655850964&amp;ev=PageView&amp;noscrip
 </section>
 
 <section class="company-space-paths" id="company-spaces" aria-labelledby="companySpacesTitle">
-  <div class="container"><header class="company-spaces-head"><h2 id="companySpacesTitle">공간도,<br />위코의 일입니다.</h2><p>브랜드의 개성이 담긴 상업공간과<br />생활 방식을 담은 주거공간.<br />필요한 분야에서 이야기를 시작하세요.</p></header>
-    <div class="home-space-entries">
-      <a class="home-space-entry" href="#studioWork" aria-label="상업공간 프로젝트 보기"><figure><img src="images/caveu-07-seating-real-web.webp" alt="까브유랑 와인바의 조명과 좌석이 보이는 상업공간" width="1536" height="1024" loading="lazy" decoding="async" /><figcaption><div><h2>상업공간</h2><p>식당 · 카페 · 와인바 · 매장</p></div><span aria-hidden="true">↗</span></figcaption></figure></a>
-      <a class="home-space-entry" href="#residential-design" aria-label="아파트·주택 평형별 디자인 보기"><figure><img src="images/residential-design/apartment-30-1440.webp" srcset="images/residential-design/apartment-30-768.webp 768w, images/residential-design/apartment-30-1440.webp 1440w" sizes="(max-width: 640px) calc(50vw - 22px), (max-width: 1664px) calc(50vw - 40px), 684px" alt="가구 없이 정리한 아파트 거실과 주방 공간 디자인" width="1440" height="960" loading="lazy" decoding="async" /><figcaption><div><h2>주거공간</h2><p>아파트 · 주택 · 리모델링</p></div><span aria-hidden="true">↗</span></figcaption></figure></a>
+  <div class="container company-spaces-head">
+    <h2 id="companySpacesTitle">현장에 맞는 디자인은<br />무엇을 바꿀지부터 정합니다.</h2>
+    <div>
+      <p>오래 운영한 가게를 새로 꾸밀 때와 빈 상가에 처음 들어갈 때는 확인할 게 다릅니다. 집도 생활은 그대로 두고 평면이나 수납만 바꾸고 싶을 수 있습니다. 지금 쓰는 공간과 바꾸고 싶은 점을 듣고 디자인 범위를 정합니다.</p>
+      <nav class="studio-next-links" aria-label="공간별 디자인 안내"><a href="#studioWork">상업공간 안내 ↗</a><a href="#residential-design">주거공간 안내 ↗</a></nav>
     </div>
   </div>
 </section>
@@ -187,32 +166,16 @@ src="https://www.facebook.com/tr?id=1330320655850964&amp;ev=PageView&amp;noscrip
 <section class="studio-work" id="studioWork" aria-labelledby="studioWorkTitle" tabindex="-1">
   <div class="container">
     <div class="studio-section-head">
-      <h2 id="studioWorkTitle">상업공간 프로젝트</h2>
-      <p>공간과 브랜드의 실제 작업을 확인하세요.</p>
+      <h2 id="studioWorkTitle">상업공간 디자인</h2>
+      <p>처음 여는 매장이라면 운영 방식이 도면에 반영되도록 준비합니다. 리뉴얼이라면 이미 잘 쓰는 곳은 살리고, 손님이나 직원이 불편했던 곳부터 바꿉니다.</p>
     </div>
-    <div class="home-commercial-projects">
-      <a href="project-gasik.html#role"><figure><img src="images/gasik-01.jpg" alt="레스토랑 가식의 실제 매장 외관" width="966" height="644" loading="lazy" decoding="async" /><figcaption><h3>레스토랑 가식</h3><p>기획 · 디자인 · 공간 · 광고</p></figcaption></figure></a>
-      <a href="wine-bar-interior.html#case"><figure><img src="images/caveu-07-seating-real-web.webp" alt="까브유랑의 실제 실내 좌석과 조명" width="1536" height="1024" loading="lazy" decoding="async" /><figcaption><h3>까브유랑</h3><p>와인바 · 공간과 브랜드</p></figcaption></figure></a>
-    </div>
-    <ul class="studio-client-list">
-      <li class="studio-case-highlight"><strong>레스토랑 가식</strong><span>대구 · 삼덕 / 더현대 / 범어</span><span class="studio-case-role">수행 범위 · 기획 / 디자인 / 공간 / 광고</span><a href="project-gasik.html#role">위코가 맡은 일 보기 <span aria-hidden="true">↗</span></a></li>
-      <li><strong>청우해장</strong><span>해장국 브랜드</span></li>
-      <li><strong>구미 쌀알</strong><span>한식 · 구미 문성</span></li>
-      <li><strong>의료기기</strong><span>브랜드 전략 · 아이덴티티 · 고객 경험</span></li>
-      <li><strong>스시해리</strong><span>스시 오마카세</span></li>
-      <li><strong>ACT 호텔</strong><span>호텔 · 게스트 경험</span></li>
-    </ul>
-    <div class="selected-vision-foot">
-      <button type="button" data-open-projects>전체 프로젝트 보기 <span aria-hidden="true">↗</span></button>
-      <nav class="project-story-links" aria-label="프로젝트 상세 사례">
-        <a href="daegu-interior-space-branding.html#cases">대구 인테리어 실제 사례 ↗</a>
-        <a href="project-gasik.html">가식 사례 ↗</a>
-        <a href="project-gmnari.html">금나리 사례 ↗</a>
+    <div class="selected-vision-foot" id="company-case">
+      <button type="button" data-open-projects>작업 사례 보기 <span aria-hidden="true">↗</span></button>
+      <nav class="project-story-links" aria-label="상업공간 디자인 가이드">
+        <a href="daegu-commercial-interior.html">대구 상가·식당 인테리어 ↗</a>
         <a href="wine-bar-interior.html">와인바 인테리어 ↗</a>
-        <a href="project-act-hotel.html">ACT 호텔 사례 ↗</a>
       </nav>
     </div>
-    <p class="project-scope-note">프로젝트에는 브랜드 기획·디자인, 공간, 광고·마케팅 작업이 함께 포함되어 있습니다. 참여 범위는 프로젝트마다 다르며, 모든 업무를 일괄 수행한 것은 아닙니다.</p>
   </div>
 </section>
 
@@ -257,9 +220,8 @@ src="https://www.facebook.com/tr?id=1330320655850964&amp;ev=PageView&amp;noscrip
       <h2 id="wecoAboutTitle">브랜드와 공간을<br />디자인하는 위코.</h2>
       <p class="studio-about-context">위코컴퍼니는 대구 중구의 브랜딩·공간 디자인 스튜디오입니다.</p>
       <p class="studio-about-context">이름과 로고, 간판과 메뉴판을 디자인하고 식당과 매장을 설계합니다. 아파트·주택도 평면과 생활 방식에 맞춰 디자인합니다.</p>
-      <nav class="studio-about-links" aria-label="대구 인테리어 상담과 실제 사례">
+      <nav class="studio-about-links" aria-label="대구 인테리어 업무 안내">
         <a href="daegu-interior-space-branding.html#weco">대구 인테리어 업무 안내 <span aria-hidden="true">↗</span></a>
-        <a href="project-gasik.html#role">가식에서 위코가 맡은 일 <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
     <div class="studio-about-copy">
@@ -717,7 +679,7 @@ src="https://www.facebook.com/tr?id=1330320655850964&amp;ev=PageView&amp;noscrip
   "inLanguage": "ko"
 }
 </script>
-  <script type="module" src="main.js?v=165"></script>
+  <script type="module" src="main.js?v=166"></script>
   <script type="module" src="studio-refresh.js?v=3"></script>
   <script type="module" src="home-spaces.mjs?v=1"></script>
 </body>
