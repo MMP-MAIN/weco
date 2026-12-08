@@ -104,28 +104,38 @@ html:has(.has-quick-consult) {
 .quick-consult-status[data-state="error"] { color: #ffbdab; }
 .quick-consult-status[data-state="success"] { color: #e8d8a6; }
 
-body:has(.quick-consult-outage) {
+body:has(.quick-consult-links) {
   --quick-consult-height: calc(64px + env(safe-area-inset-bottom));
 }
 
-.quick-consult-outage .quick-consult-form {
+.quick-consult-links .quick-consult-form {
   display: flex;
   justify-content: space-between;
   gap: 12px;
 }
 
-.quick-consult-kakao {
+.quick-consult-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quick-consult-link,
+.quick-consult-chat {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 5px;
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 9px;
   border-radius: 4px;
-  background: #fffdf7;
-  color: #24251e;
+  font-size: 13px;
   font-weight: 700;
   text-decoration: none;
+  white-space: nowrap;
 }
+
+.quick-consult-link { background: #fffdf7; color: #24251e; }
+.quick-consult-chat { color: #fffdf7; }
 
 @media (max-width: 740px) {
   .quick-consult-form { grid-template-columns: 1fr; gap: 4px; }
