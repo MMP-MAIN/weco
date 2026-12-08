@@ -10,11 +10,12 @@ const start = main.indexOf(';(() => {');
 const end = main.indexOf('// ---- 인트로 리빌 종료 ----', start);
 assert.ok(start >= 0 && end > start, 'The production introduction handler must exist.');
 const introduction = main.slice(start, end);
-const hero = html.match(/<section class="hero">([\s\S]*?)<\/section>/)?.[1];
+const hero = html.match(/<section class="hero journal-hero"[^>]*>([\s\S]*?)<\/section>/)?.[1];
 assert.ok(hero, 'The homepage hero must exist.');
-assert.match(hero, /창업·브랜드·공간을<br\s*\/>함께 기획합니다\./);
-assert.match(hero, /기획 회사, 위코입니다/);
-assert.match(hero, /href="#scope"/);
+assert.match(hero, /브랜드의 얼굴부터,<br\s*\/>사람들이 머무는<br\s*\/>공간까지 디자인합니다\./);
+assert.match(hero, /BRAND &amp; SPACE DESIGN/);
+assert.match(hero, /href="project-gasik\.html#role"/);
+assert.match(hero, /href="#company-case"/);
 const spacePaths = html.match(/<section class="company-space-paths"[\s\S]*?<\/section>/)?.[0];
 assert.ok(spacePaths, 'Both spatial service paths follow the company introduction.');
 assert.match(spacePaths, /href="#studioWork"/);
@@ -22,8 +23,12 @@ assert.match(spacePaths, /href="#residential-design"/);
 assert.doesNotMatch(hero, /수익\s*보장|부동산\s*가격\s*상승/);
 assert.doesNotMatch(hero, /data-studio-display/);
 assert.match(hero, /href="#contact"[^>]*data-conversion="project_inquiry"/);
-assert.match(hero, /data-open-projects/);
-assert.match(hero, /href="https:\/\/open\.kakao\.com\/o\/sBasXuKi"/);
+const journal = html.match(/<section class="project-journal"[\s\S]*?<\/section>/)?.[0];
+assert.ok(journal);
+assert.match(journal, /data-open-projects/);
+assert.match(journal, /청우해장/);
+assert.match(journal, /산지쌀국수/);
+assert.match(journal, /href="#residential-design"/);
 
 function storage(initial = {}) {
   const values = new Map(Object.entries(initial));
@@ -37,12 +42,12 @@ function randomAt(value) {
 }
 
 // Execute production selection with a small DOM; no network, analytics, images or form submissions.
-function korean({ isStudio = true, previous = -1, random = 0, term = '' } = {}) {
+function korean({ isStudio = true, previous = -1, random = 0, term = '', journalHome = false, paid = false } = {}) {
   const headline = { innerHTML: 'initial headline' };
   const promise = { innerHTML: 'initial promise' };
   const cta = { innerHTML: '내 상황 상담하기 <span>↗</span>', href: '#contact' };
   const session = storage({ wecoHeroVariant: String(previous) });
-  const body = { classList: { contains: name => isStudio && name === 'studio-home' }, dataset: {} };
+  const body = { classList: { contains: name => isStudio && name === 'studio-home' }, dataset: journalHome ? { homeHero: 'journal' } : {} };
   const document = {
     body, referrer: '',
     getElementById: id => id === 'heroHeadline' ? headline : null,
@@ -52,7 +57,7 @@ function korean({ isStudio = true, previous = -1, random = 0, term = '' } = {}) 
   const window = {};
   vm.runInNewContext(introduction, {
     document, window, sessionStorage: session, localStorage: storage(),
-    URLSearchParams, location: { search: term ? `?utm_term=${encodeURIComponent(term)}` : '' },
+    URLSearchParams, location: { search: '?' + new URLSearchParams({ utm_term: term, ...(paid ? { utm_source: 'meta', utm_medium: 'paid' } : {}) }) },
     Math: randomAt(random)
   }, { timeout: 1000 });
   return { headline: headline.innerHTML, promise: promise.innerHTML, cta, body, window,
@@ -141,3 +146,10 @@ assert.equal(english({ reduced: false }).intervals, 1, 'Regular visitors retain 
 assert.deepEqual(english({ isStudio: false }), { text: 'initial initial', selected: -1, intervals: 0 }, 'Studio motion does not affect other pages.');
 
 console.log('PASS: homepage vision, both introduction sets, repeat-visit variety, six industry CTAs, English phrases and reduced-motion behavior.');
+
+const stable = korean({ term: '식당', journalHome: true, paid: true });
+assert.equal(stable.headline, 'initial headline', 'Campaign attribution cannot overwrite the journal copy.');
+assert.equal(stable.promise, 'initial promise');
+assert.equal(stable.cta.innerHTML, '내 상황 상담하기 <span>↗</span>');
+assert.equal(stable.window.WECO_IS_PAID_SOCIAL, true);
+assert.equal(stable.window.WECO_LANDING_SEGMENT, 'fnb');

@@ -14,7 +14,7 @@ assert.equal((gallery.match(/ tabindex="0" hidden/g) || []).length, 4);
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
 assert.equal(ids.length, new Set(ids).size, 'New sections do not duplicate existing IDs.');
 assert.ok(html.indexOf('id="companyHeadline"') < html.indexOf('id="scope"'), 'Company identity precedes service details.');
-assert.ok(html.indexOf('id="scope"') < html.indexOf('id="company-case"'), 'Services precede their project evidence.');
+assert.ok(html.indexOf('id="companyHeadline"') < html.indexOf('id="company-case"') && html.indexOf('id="company-case"') < html.indexOf('id="scope"'), 'Selected work follows the first screen and precedes services.');
 assert.ok(html.indexOf('id="company-case"') < html.indexOf('id="company-spaces"'), 'A verified case precedes spatial service selection.');
 assert.ok(html.indexOf('id="company-spaces"') < html.indexOf('id="studioWork"'));
 assert.ok(html.indexOf('id="studioWork"') < html.indexOf('id="residential-design"'));

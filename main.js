@@ -53,6 +53,15 @@ document.addEventListener('error', (event) => {
     ['interior', /(상가.?인테리어|인테리어|공간|interior|commercial.?space)/]
   ]
   const industry = industries.find(([, pattern]) => pattern.test(signal))?.[0] || ''
+  const segment = industry || 'general'
+  window.WECO_HERO_VARIANT = segment
+  window.WECO_LANDING_SEGMENT = segment
+  window.WECO_IS_PAID_SOCIAL = isPaidSocial
+  document.body.dataset.landingSegment = segment
+
+  // The Korean project journal uses the same design-first copy for all visitors.
+  // Keep landing segment and paid attribution for the existing analytics.
+  if (document.body.dataset.homeHero === 'journal') return
 
   const variants = document.body.classList.contains('studio-home') ? [
     {
@@ -111,7 +120,6 @@ document.addEventListener('error', (event) => {
     returning: { headline: '다시 찾은 가능성을,<br><strong>실행할 다음 단계로.</strong>', promise: '고민을 구체적인 실행 계획으로 옮깁니다.', cta: '상담 문의' }
   }
 
-  const segment = industry || 'general'
   const config = personalized[segment]
   if (config) {
     headline.innerHTML = config.headline
@@ -130,10 +138,6 @@ document.addEventListener('error', (event) => {
     promise.innerHTML = variants[selected].promise
     try { sessionStorage.setItem('wecoHeroVariant', String(selected)) } catch (_) {}
   }
-  window.WECO_HERO_VARIANT = segment
-  window.WECO_LANDING_SEGMENT = segment
-  window.WECO_IS_PAID_SOCIAL = isPaidSocial
-  document.body.dataset.landingSegment = segment
 })()
 
 // ---- 인트로 리빌 종료 ----
