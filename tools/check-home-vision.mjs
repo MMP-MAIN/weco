@@ -16,8 +16,12 @@ assert.match(hero, /브랜드의 얼굴부터,<br\s*\/>사람들이 머무는<br
 assert.match(hero, /BRAND &amp; SPACE DESIGN/);
 assert.doesNotMatch(hero, /<img\b|project-gasik|프로젝트 저널/);
 assert.match(hero, /href="#scope"/);
-assert.match(hero, /매장을 직접 운영해 봤습니다/);
-assert.match(hero, /필요한 작업만 맡겨도 됩니다/);
+assert.match(hero, /<h2>브랜드 디자인<\/h2>/);
+assert.match(hero, /<h2>상업공간<\/h2>/);
+assert.match(hero, /<h2>주거공간<\/h2>/);
+assert.match(hero, /사무실은 일하는 방식에 맞게/);
+assert.match(hero, /로고만 새로 만들거나, 공간 디자인만 따로 맡기셔도 됩니다/);
+assert.doesNotMatch(hero, /메뉴판|식당|주문하기/);
 const spacePaths = html.match(/<section class="company-space-paths"[\s\S]*?<\/section>/)?.[0];
 assert.ok(spacePaths, 'Both spatial service paths follow the company introduction.');
 assert.match(spacePaths, /href="#studioWork"/);

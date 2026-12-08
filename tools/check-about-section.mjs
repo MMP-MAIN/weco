@@ -10,7 +10,7 @@ assert.match(about, /id="weco-about" aria-labelledby="wecoAboutTitle" tabindex="
 assert.match(about, /브랜드와 공간을/);
 assert.match(about, /대구 중구의 브랜딩·공간 디자인 스튜디오/);
 assert.match(about, /새 브랜드를 시작한다면/);
-assert.match(about, /운영 중인 매장을 바꾼다면/);
+assert.match(about, /일터나 사업장을 바꾼다면/);
 assert.match(about, /살고 있는 집을 바꾼다면/);
 assert.doesNotMatch(about, /부동산 가격|수익 보장|주거 인테리어|heroHeadline|hero-promise|<img/);
 assert.ok(html.indexOf('id="companyHeadline"') < html.indexOf(about), 'Company identity is immediately visible; detailed About remains linked.');
