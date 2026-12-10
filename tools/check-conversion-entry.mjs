@@ -8,13 +8,17 @@ const hero = html.match(/<section class="hero studio-cover"[^>]*>([\s\S]*?)<\/se
 const contact = html.match(/<section[^>]+id="contact"[\s\S]*?<\/section>/)?.[0];
 assert.ok(hero && contact);
 assert.match(hero, /class="company-intro"/);
-assert.match(hero, /브랜드의 얼굴부터/);
+assert.match(hero, /매장 인테리어와 브랜딩/);
 assert.match(hero, /BRAND &amp; SPACE DESIGN/);
-assert.match(hero, /프로젝트 문의/);
-assert.match(hero, /맡길 수 있는 일/);
+assert.match(hero, /매장 상담 신청하기/);
+assert.match(hero, /작업 사례 보기/);
 assert.doesNotMatch(hero, /data-studio-display/); // The company introduction remains readable and static.
-assert.match(hero, /data-conversion="project_inquiry"/);
-assert.match(hero, /href="#scope"/);
+const formLink = /href="(https:\/\/docs\.google\.com\/forms\/d\/e\/[^"/]+\/viewform)"[^>]*data-conversion="external_inquiry_form"/;
+assert.ok(hero.match(formLink)?.[1], 'The first-screen CTA opens the existing Google Form directly.');
+assert.equal(hero.match(formLink)?.[1], contact.match(formLink)?.[1]);
+assert.match(hero, /연락드려 상담 일정을 맞춥니다/);
+assert.match(html, /id="residential-design"/);
+assert.match(hero, /href="#portfolio"/);
 assert.match(contact, /https:\/\/open\.kakao\.com\/o\/sBasXuKi/);
 assert.match(contact, /https:\/\/docs\.google\.com\/forms\/d\/e\/[^"/]+\/viewform"[^>]*data-conversion="external_inquiry_form"/);
 assert.match(contact, /id="inquiryForm" hidden inert/);

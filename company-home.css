@@ -30,6 +30,8 @@ body.studio-home[data-home-layout="company"]{--studio-bg:#fff;--studio-fg:#111;-
 .studio-home[data-home-layout="company"] .studio-cover .company-actions .hero-primary-action:hover{background:#ddd;border-color:#ddd}
 .studio-cover a:focus-visible{outline:2px solid #fff;outline-offset:4px}
 .studio-cover-description{max-width:480px}
+.studio-consult-note{max-width:460px;margin:13px 0 0;color:var(--cover-muted);font-size:13px;line-height:1.65;word-break:keep-all}
+.studio-consult-note a{display:inline-flex;min-height:33px;align-items:center;gap:4px;color:var(--cover-ink);text-decoration:underline;text-underline-offset:3px}
 .studio-cover-notes{display:grid;gap:20px;max-width:430px}
 .studio-cover-notes article{border-top:1px solid var(--cover-rule);padding-top:16px}
 .studio-cover-notes h2{margin:0 0 8px;font-size:clamp(18px,1.8vw,25px);font-weight:640;line-height:1.4;letter-spacing:-.045em;word-break:keep-all}
