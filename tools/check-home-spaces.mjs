@@ -7,6 +7,7 @@ const read = file => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8'
 const html = read('index.html');
 const gallery = html.match(/<section class="home-residential"[\s\S]*?<\/section>/)?.[0];
 assert.ok(gallery);
+assert.doesNotMatch(gallery, /<(?:img|picture)\b/, 'Residential tabs have text-only panels.');
 assert.equal((html.match(/<h1\b/g) || []).length, 1, 'One visible primary heading.');
 assert.equal((gallery.match(/role="tab" /g) || []).length, 5);
 assert.equal((gallery.match(/role="tabpanel"/g) || []).length, 5);
@@ -14,7 +15,7 @@ assert.equal((gallery.match(/ tabindex="0" hidden/g) || []).length, 4);
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
 assert.equal(ids.length, new Set(ids).size, 'New sections do not duplicate existing IDs.');
 assert.ok(html.indexOf('id="companyHeadline"') < html.indexOf('id="scope"'), 'Company identity precedes service details.');
-assert.ok(html.indexOf('id="scope"') < html.indexOf('id="company-spaces"'), 'Design services precede the spatial planning explanation.');
+assert.ok(html.indexOf('id="company-spaces"') < html.indexOf('id="scope"'), 'The scope explanation precedes the design services.');
 assert.ok(html.indexOf('id="company-spaces"') < html.indexOf('id="studioWork"'));
 assert.ok(html.indexOf('id="studioWork"') < html.indexOf('id="residential-design"'));
 assert.ok(html.indexOf('id="residential-design"') < html.indexOf('id="weco-about"'));
