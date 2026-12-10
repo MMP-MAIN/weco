@@ -6,7 +6,7 @@ const file = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf
 const pages = ['index.html', 'en.html', 'vi.html', 'daegu-commercial-interior.html', 'startup-guide.html', 'wine-bar-interior.html'];
 for (const page of pages) {
   const html = file(page);
-  assert.match(html, /<script defer src="inquiry-clicks\.js\?v=1"><\/script>/, page);
+  assert.match(html, /<script defer src="inquiry-clicks\.js\?v=2"><\/script>/, page);
   assert.match(html, /<a\b[^>]*href="https:\/\/docs\.google\.com\/forms\/d\/e\/[^"/]+\/viewform"[^>]*data-conversion="external_inquiry_form"/, page);
 }
 
@@ -15,6 +15,7 @@ for (const [search, expected] of [['', 'customer'], ['?weco_test=1', 'test'], ['
   const sent = [];
   const document = {
     documentElement: { lang: 'ko' },
+    querySelectorAll() { return []; },
     addEventListener(name, listener, capture) {
       assert.equal(name, 'click');
       assert.equal(capture, true);
