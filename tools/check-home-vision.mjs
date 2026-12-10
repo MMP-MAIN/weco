@@ -37,9 +37,11 @@ assert.match(regularHome, /공간별 디자인 예시/);
 assert.match(hero, /연락드려 상담 일정을 맞춥니다/);
 assert.match(hero, /href="#portfolio"[^>]*data-open-projects/);
 const spacePaths = html.match(/<section class="company-space-paths"[\s\S]*?<\/section>/)?.[0];
-assert.ok(spacePaths, 'Both spatial service paths follow the company introduction.');
-assert.match(spacePaths, /href="#studioWork"/);
-assert.match(spacePaths, /href="#residential-design"/);
+assert.ok(spacePaths, 'The illustrated guide links follow the company introduction.');
+assert.match(spacePaths, /brand-assets\/home-render\/service-overview-five-spaces\.webp/);
+for (const [href, label] of [['daegu-bbq-restaurant-interior.html','고기집'],['bar-startup-interior-guide.html','술집'],['wine-bar-interior.html','와인바'],['daegu-cafe-interior.html','카페'],['office-branding-interior.html','사무실']]) {
+  assert.ok(spacePaths.includes('<a href="' + href + '"><span>' + label + '</span></a>'));
+}
 assert.doesNotMatch(hero, /수익\s*보장|부동산\s*가격\s*상승/);
 assert.doesNotMatch(hero, /data-studio-display/);
 assert.match(hero, /data-conversion="external_inquiry_form">상담 신청하기/);
