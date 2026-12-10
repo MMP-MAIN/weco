@@ -14,8 +14,9 @@ const hero = html.match(/<section class="hero studio-cover"[^>]*>([\s\S]*?)<\/se
 assert.ok(hero, 'The homepage hero must exist.');
 assert.match(hero, /브랜드를 만들고,<br\s*\/>공간을 디자인합니다\./);
 assert.match(hero, /BRAND &amp; SPACE DESIGN/);
-assert.doesNotMatch(hero, /<img\b|project-gasik|프로젝트 저널/);
+assert.doesNotMatch(hero, /project-gasik|프로젝트 저널/);
 assert.match(hero, /class="studio-service-graphic" aria-hidden="true"/);
+assert.match(hero, /<img\b[^>]*src="brand-assets\/home-render\/design-studio-hero\.webp"[^>]*alt=""/);
 const needs = html.match(/<section class="studio-home-needs"[\s\S]*?<\/section>/)?.[0];
 assert.ok(needs);
 for (const id of ['brand-design', 'studioWork', 'residential-design']) {
@@ -24,11 +25,15 @@ for (const id of ['brand-design', 'studioWork', 'residential-design']) {
 assert.ok(html.indexOf('id="design-needs"') < html.indexOf('id="company-spaces"'));
 assert.ok(html.indexOf('id="company-spaces"') < html.indexOf('id="scope"'));
 assert.ok(html.indexOf('id="consult-process"') < html.indexOf('id="contact"'));
-const regularHome = html.replace(/<div class="project-view"[\s\S]*?(?=<section class="home-consult-process")/, '');
+const regularHome = html.replace(/<div class="project-view"[\s\S]*?(?=<section class="studio-proof")/, '');
 assert.doesNotMatch(regularHome, /<img\b[^>]*(?:images\/|data:image)/i, 'Project photos only appear in the opt-in portfolio.');
-assert.match(hero, /<strong>브랜드 디자인<\/strong>/);
-assert.match(hero, /<strong>상업공간<\/strong>/);
-assert.match(hero, /<strong>주거공간<\/strong>/);
+assert.equal((needs.match(/<img\b[^>]*brand-assets\/home-render\//g) || []).length, 3);
+const venueStudies = regularHome.match(/<ul class="studio-venue-grid">([\s\S]*?)<\/ul>/)?.[1] ?? '';
+for (const [key, label] of [['bbq','고기집'],['salon','미용실'],['office','사무실'],['pub','술집'],['wine','와인바'],['home','집']]) {
+  assert.ok(venueStudies.includes('space-' + key + '.webp') && venueStudies.includes('<strong>' + label + '</strong>'));
+  assert.ok(readFileSync(new URL('../brand-assets/home-render/space-' + key + '.webp', import.meta.url)).length > 1000);
+}
+assert.match(regularHome, /공간별 디자인 예시/);
 assert.match(hero, /연락드려 상담 일정을 맞춥니다/);
 assert.match(hero, /href="#portfolio"[^>]*data-open-projects/);
 const spacePaths = html.match(/<section class="company-space-paths"[\s\S]*?<\/section>/)?.[0];
