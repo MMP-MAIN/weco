@@ -52,7 +52,8 @@ for (const file of updated) {
     assert.equal(article.description, description);
     const id = additions[file];
     assert.equal(getInquiryContext('?inquiry=' + id).page, file);
-    assert.equal((html.match(new RegExp('href="index.html\\?inquiry=' + id + '#contact"', 'g')) || []).length, 2);
+    const guideAction = html.includes('class="guide-primary" href="index.html?inquiry=' + id + '#contact"');
+    assert.equal((html.match(new RegExp('href="index.html\\?inquiry=' + id + '#contact"', 'g')) || []).length, 2 + Number(guideAction));
     for (const faq of data.filter(j => j['@type'] === 'FAQPage')) {
       assert.equal(faq.mainEntity.length, 3);
       for (const q of faq.mainEntity) {

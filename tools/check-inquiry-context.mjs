@@ -12,7 +12,8 @@ for (const [id, guide] of Object.entries(INQUIRY_GUIDES)) {
   const links = [...html.matchAll(/href="(index\.html\?inquiry=[^"]+)"/g)];
   const examplePages = ['brand-consulting-guide.html', 'hair-salon-interior-process-guide.html', 'meat-restaurant-startup-interior.html', 'restaurant-startup-reality.html', 'restaurant-interior-cost.html', 'restaurant-business-conversion-guide.html'];
   const expectedLinks = (guide.page === 'brand-consulting-guide.html' ? 3 : 2) + Number(examplePages.includes(guide.page));
-  assert.equal(links.length, expectedLinks, `${guide.page}: header, final CTA, optional tool and worked-example CTAs`);
+  const primaryGuideLink = html.includes(`class="guide-primary" href="index.html?inquiry=${id}#contact"`);
+  assert.equal(links.length, expectedLinks + Number(primaryGuideLink), `${guide.page}: preserve existing and first-screen contextual links`);
   for (const [, href] of links) {
     const url = new URL(href, 'https://wecocompany.com/');
     assert.equal(url.hash, '#contact');

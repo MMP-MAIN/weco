@@ -13,7 +13,8 @@ for(const [file,id] of Object.entries(pages)){
  assert.ok(html.includes('content="index,follow,max-image-preview:large"'),file);
  assert.ok(html.includes('office-guides.css?v=1'),file);
  assert.equal(getInquiryContext('?inquiry='+id).page,file);
- assert.equal(html.split('href="index.html?inquiry='+id+'#contact"').length-1,2,file);
+ const guideAction = html.includes('class="guide-primary" href="index.html?inquiry='+id+'#contact"');
+ assert.equal(html.split('href="index.html?inquiry='+id+'#contact"').length-1,2+Number(guideAction),file);
  const schemas=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m=>{const s=JSON.parse(m[1]);return s['@graph']||[s]});
  assert.ok(schemas.some(s=>s['@type']==='Article'&&s.dateModified==='2026-10-02'),file);
  for(const schema of schemas.filter(s=>s['@type']==='FAQPage'))for(const q of schema.mainEntity){assert.ok(html.includes('<summary>'+q.name+'</summary>'),file+': FAQ question');assert.ok(html.includes(q.acceptedAnswer.text),file+': FAQ answer')}
