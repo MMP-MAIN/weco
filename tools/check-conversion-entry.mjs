@@ -8,9 +8,9 @@ const hero = html.match(/<section class="hero studio-cover"[^>]*>([\s\S]*?)<\/se
 const contact = html.match(/<section[^>]+id="contact"[\s\S]*?<\/section>/)?.[0];
 assert.ok(hero && contact);
 assert.match(hero, /class="company-intro"/);
-assert.match(hero, /매장 인테리어와 브랜딩/);
+assert.match(hero, /브랜드와 공간/);
 assert.match(hero, /BRAND &amp; SPACE DESIGN/);
-assert.match(hero, /매장 상담 신청하기/);
+assert.match(hero, /상담 신청하기/);
 assert.match(hero, /작업 사례 보기/);
 assert.doesNotMatch(hero, /data-studio-display/); // The company introduction remains readable and static.
 const formLink = /href="(https:\/\/docs\.google\.com\/forms\/d\/e\/[^"/]+\/viewform)"[^>]*data-conversion="external_inquiry_form"/;
