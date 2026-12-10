@@ -16,7 +16,7 @@ assert.match(hero, /브랜드를 만들고,<br\s*\/>공간을 디자인합니다
 assert.match(hero, /BRAND &amp; SPACE DESIGN/);
 assert.doesNotMatch(hero, /project-gasik|프로젝트 저널/);
 assert.match(hero, /class="studio-service-graphic" aria-hidden="true"/);
-assert.match(hero, /<img\b[^>]*src="brand-assets\/home-render\/design-studio-hero\.webp"[^>]*alt=""/);
+assert.match(hero, /<img\b[^>]*src="brand-assets\/home-render\/design-studio-hero-color\.webp"[^>]*alt=""/);
 const needs = html.match(/<section class="studio-home-needs"[\s\S]*?<\/section>/)?.[0];
 assert.ok(needs);
 for (const id of ['brand-design', 'studioWork', 'residential-design']) {
@@ -28,6 +28,9 @@ assert.ok(html.indexOf('id="consult-process"') < html.indexOf('id="contact"'));
 const regularHome = html.replace(/<div class="project-view"[\s\S]*?(?=<section class="studio-proof")/, '');
 assert.doesNotMatch(regularHome, /<img\b[^>]*(?:images\/|data:image)/i, 'Project photos only appear in the opt-in portfolio.');
 assert.equal((needs.match(/<img\b[^>]*brand-assets\/home-render\//g) || []).length, 3);
+for (const key of ['brand', 'commercial', 'residential']) {
+  assert.ok(needs.includes('brand-assets/home-render/' + key + '-concept-color.webp'));
+}
 const venueStudies = regularHome.match(/<ul class="studio-venue-grid">([\s\S]*?)<\/ul>/)?.[1] ?? '';
 for (const [key, label] of [['bbq','고기집'],['salon','미용실'],['office','사무실'],['pub','술집'],['wine','와인바'],['home','집']]) {
   assert.ok(venueStudies.includes('space-' + key + '.webp') && venueStudies.includes('<strong>' + label + '</strong>'));
