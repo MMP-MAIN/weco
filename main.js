@@ -909,6 +909,22 @@ document.addEventListener('click', (event) => {
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches
 const LIGHTWEIGHT = REDUCED || matchMedia('(pointer: coarse)').matches || Boolean(navigator.connection?.saveData)
 
+// Expose linked homepage sections before native or smooth anchor scrolling.
+if (document.body.dataset.homeLayout === 'company') {
+  const revealHomeSection = hash => {
+    if (!hash || hash[0] !== '#') return
+    let id
+    try { id = decodeURIComponent(hash.slice(1)) } catch { return }
+    const disclosure = document.getElementById(id)?.closest('details[data-home-disclosure]')
+    if (disclosure) disclosure.open = true
+  }
+  revealHomeSection(location.hash)
+  window.addEventListener('hashchange', () => revealHomeSection(location.hash))
+  document.addEventListener('click', event => {
+    revealHomeSection(event.target.closest?.('a[href^="#"]')?.getAttribute('href'))
+  }, true)
+}
+
 // ---- Lenis 부드러운 관성 스크롤 ----
 ;(async () => {
   if (LIGHTWEIGHT) return
