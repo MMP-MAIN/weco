@@ -28,9 +28,12 @@ assert.ok(html.indexOf('id="consult-process"') < html.indexOf('id="contact"'));
 const regularHome = html.replace(/<div class="project-view"[\s\S]*?(?=<section class="studio-proof")/, '');
 assert.doesNotMatch(regularHome, /<img\b[^>]*(?:images\/|data:image)/i, 'Project photos only appear in the opt-in portfolio.');
 assert.equal((needs.match(/<img\b[^>]*brand-assets\/home-render\//g) || []).length, 3);
-for (const key of ['brand', 'commercial', 'residential']) {
+for (const key of ['commercial', 'residential']) {
   assert.ok(needs.includes('brand-assets/home-render/' + key + '-concept-color.webp'));
 }
+assert.match(needs, /brand-sign-web-color\.webp[^>]*alt="같은 로고가 들어간 매장 간판과 홈페이지"/);
+assert.match(needs, /로고부터 간판·홈페이지까지/);
+assert.match(read('logo-brand-design-guide.html'), /brand-sign-web-color\.webp/);
 const venueStudies = regularHome.match(/<ul class="studio-venue-grid">([\s\S]*?)<\/ul>/)?.[1] ?? '';
 for (const [key, label] of [['bbq','고기집'],['salon','미용실'],['office','사무실'],['pub','술집'],['wine','와인바'],['home','집']]) {
   assert.ok(venueStudies.includes('space-' + key + '.webp') && venueStudies.includes('<strong>' + label + '</strong>'));
