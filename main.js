@@ -167,6 +167,35 @@ window.addEventListener('scroll', () => {
   topbar.classList.toggle('scrolled', window.scrollY > 10)
 }, { passive: true })
 
+// On small screens the fixed actions belong after, rather than over, the primary CTA.
+;(() => {
+  const primary = document.querySelector('[data-home-layout="company"] .hero-primary-action')
+  if (!primary) return
+  let frame = 0
+  const update = () => {
+    frame = 0
+    const navBottom = Math.max(0, topbar?.getBoundingClientRect().bottom || 0)
+    document.body.classList.toggle('hero-inquiry-passed', primary.getBoundingClientRect().bottom <= navBottom)
+  }
+  const schedule = () => { if (!frame) frame = requestAnimationFrame(update) }
+  window.addEventListener('scroll', schedule, { passive: true })
+  window.addEventListener('resize', schedule, { passive: true })
+  window.addEventListener('pageshow', schedule)
+  if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(primary.closest('.studio-cover') || primary)
+  if ('IntersectionObserver' in window) {
+    const visible = new Set()
+    const inPageActions = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && entry.intersectionRect.height > 0) visible.add(entry.target)
+        else visible.delete(entry.target)
+      })
+      document.body.classList.toggle('inline-inquiry-visible', visible.size > 0)
+    }, { threshold: [0, 0.01] })
+    document.querySelectorAll('.inquiry-options, .home-residential-summary a, .studio-extra-services a').forEach(link => inPageActions.observe(link))
+  }
+  update()
+})()
+
 // ---- 모바일 메뉴 ----
 const menuToggle = document.getElementById('menuToggle')
 const gnb = document.getElementById('gnb')
@@ -483,6 +512,7 @@ const closeProjects = (syncUrl = true, restoreFocus = true) => {
 }
 closeProjectsButton?.addEventListener('click', closeProjects)
 document.querySelector('[data-project-inquiry]')?.addEventListener('click', (e) => {
+  if (e.currentTarget.dataset.conversion === 'external_inquiry_form') return
   e.preventDefault()
   closeProjects(false, false)
   updateProjectLocation(null, '#contact')
@@ -1002,6 +1032,7 @@ if (document.body.dataset.homeLayout === 'company') {
       shotLabels: labels,
       title: w.querySelector('.proj-meta h3')?.textContent || '',
       meta: w.querySelector('.proj-meta p')?.textContent || '',
+      role: w.querySelector('.proj-role')?.textContent || '',
       trigger: w
     }
   }).filter(i => i.photos.length)
@@ -1016,7 +1047,7 @@ if (document.body.dataset.homeLayout === 'company') {
   gv.setAttribute('aria-modal', 'true')
   gv.setAttribute('aria-hidden', 'true')
   gv.setAttribute('aria-labelledby', 'galleryViewTitle')
-  gv.innerHTML = `<div class="gv-bar container"><span class="gv-title" id="galleryViewTitle"></span><button class="gv-close" type="button" aria-label="닫기">&times;</button></div><div class="gv-scroll" data-lenis-prevent><div class="gv-grid"></div></div>`
+  gv.innerHTML = `<div class="gv-bar container"><span class="gv-title" id="galleryViewTitle"></span><button class="gv-close" type="button" aria-label="닫기">&times;</button></div><div class="gv-scroll" data-lenis-prevent><p class="gv-role" hidden></p><div class="gv-grid"></div></div>`
   document.body.appendChild(gv)
   const gvTitle = gv.querySelector('.gv-title')
   const gvGrid = gv.querySelector('.gv-grid')
@@ -1072,6 +1103,11 @@ if (document.body.dataset.homeLayout === 'company') {
     const it = items[i]
     galleryTrigger = it.trigger
     gvTitle.textContent = it.title
+    const role = gv.querySelector('.gv-role')
+    if (role) {
+      role.textContent = it.role || ''
+      role.hidden = !it.role
+    }
     gvGrid.innerHTML = ''
     it.photos.forEach((src, idx) => {
       const shot = it.shotLabels[idx] || (idx === 0 ? 'FACADE' : idx >= it.photos.length - 2 ? 'DETAIL' : 'INTERIOR')
@@ -1114,12 +1150,11 @@ if (document.body.dataset.homeLayout === 'company') {
   }
 
   if (document.querySelector('[data-project-inquiry]')) {
-    const inquiryLink = document.createElement('a')
-    inquiryLink.href = '#contact'
-    inquiryLink.className = 'project-inquiry-link'
-    inquiryLink.textContent = '프로젝트 문의 ↗'
+    const inquiryLink = document.querySelector('[data-project-inquiry]').cloneNode(true)
+    inquiryLink.removeAttribute('data-project-inquiry')
     gv.querySelector('.gv-close').before(inquiryLink)
     inquiryLink.addEventListener('click', (event) => {
+      if (inquiryLink.dataset.conversion === 'external_inquiry_form') return
       event.preventDefault()
       closeGallery(false, false)
       closeProjects(false, false)

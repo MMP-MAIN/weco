@@ -46,4 +46,32 @@ y.handlers.click({target:{closest:()=>y.link}});
 assert.equal(y.events.length,1);
 assert.equal(y.events[0][1],'external_inquiry_form_click');
 assert.doesNotMatch(JSON.stringify(y.events),/entry\.2059105785|최초 기록|first_touch|generate_lead/,'GA receives click counts, not form context or a fabricated submission');
+
+function anchor(raw, extras = {}) {
+  const attrs = {...extras, href:raw};
+  return {href:raw, getAttribute:k=>attrs[k], hasAttribute:k=>k in attrs, setAttribute:(k,v)=>attrs[k]=v};
+}
+for (const test of [false,true]) {
+  const topic=anchor('index.html?inquiry=daegu-bbq#contact');
+  const wrong=anchor('https://other.example/index.html#contact');
+  const info=anchor('#prepare');
+  const wine=anchor('#consult',{'data-direct-consult':'','data-inquiry-topic':'bar-startup'});
+  const links=[topic,wrong,info,wine];
+  const events=[]; let click;
+  vm.runInNewContext(code('inquiry-clicks.js'),{
+    document:{documentElement:{lang:'ko'},querySelectorAll:sel=>sel.includes('[href$=')?links:links.filter(a=>a.getAttribute('data-conversion')),addEventListener:(_,fn)=>click=fn},
+    window:{gtag:(...a)=>events.push(a),fbq:(...a)=>events.push(a),__wecoPerformanceTrackingRequested:true},
+    location:new URL('https://wecocompany.com/daegu-bbq-restaurant-interior.html'+(test?'?weco_test=1':'')),URL,URLSearchParams
+  });
+  assert.equal(topic.target,'_blank');
+  assert.equal(topic.rel,'noopener noreferrer');
+  assert.equal(topic.getAttribute('data-conversion'),'external_inquiry_form');
+  assert.match(new URL(topic.href).searchParams.get(entry),/상담 주제: daegu-bbq/);
+  assert.match(new URL(wine.href).searchParams.get(entry),/상담 주제: bar-startup/);
+  assert.equal(wrong.href,'https://other.example/index.html#contact');
+  assert.equal(info.href,'#prepare');
+  click({target:{closest:()=>topic}});
+  assert.deepEqual(events.map(e=>e[1]),test?['external_inquiry_form_click']:['external_inquiry_form_click','contact_cta_click','contact_cta_click']);
+  assert.doesNotMatch(JSON.stringify(events),/entry\.2059105785|최초 기록|generate_lead/);
+}
 console.log('PASS: YouTube/Google Form handoff, Naver search/blog/place, internal navigation, unknown/test mode, private-data exclusion, isolated form destination and click-only analytics.');

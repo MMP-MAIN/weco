@@ -48,4 +48,12 @@ assert.match(contact, /수행 주체와 계약 범위를 확인/);
 assert.match(contact, /요건을 갖춘 파트너사/);
 assert.match(html, /href="residential.html">아파트 인테리어/);
 assert.match(html, /href="water-damage-restoration-interior.html">누수복구 안내/);
+const projects = [...html.matchAll(/<div class="proj-meta">([^\n]+)<\/div>/g)];
+assert.ok(projects.length > 0);
+for (const [, card] of projects) {
+  assert.match(card, /<p class="proj-role">(?:<strong>위코 작업<\/strong> · [^<]+|세부 수행 범위는 별도 안내)<\/p>/);
+}
+const homeCSS = read('company-home.css');
+assert.match(homeCSS, /:not\(\.hero-inquiry-passed\) #stickyBar/);
+assert.match(homeCSS, /\.inline-inquiry-visible #stickyBar/);
 console.log('PASS: homepage proposition, contact expectations, short-form requirements and existing CTA destinations.');
