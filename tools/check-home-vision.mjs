@@ -44,10 +44,17 @@ assert.match(hero, /연락드려 상담 일정을 맞춥니다/);
 assert.match(hero, /href="#portfolio"[^>]*data-open-projects/);
 const spacePaths = html.match(/<section class="company-space-paths"[\s\S]*?<\/section>/)?.[0];
 assert.ok(spacePaths, 'The illustrated guide links follow the company introduction.');
-assert.match(spacePaths, /brand-assets\/home-render\/service-overview-five-spaces\.webp/);
-for (const [href, label] of [['daegu-bbq-restaurant-interior.html','고기집'],['bar-startup-interior-guide.html','술집'],['wine-bar-interior.html','와인바'],['daegu-cafe-interior.html','카페'],['office-branding-interior.html','사무실']]) {
-  assert.ok(spacePaths.includes('<a href="' + href + '"><span>' + label + '</span></a>'));
-}
+const maps = [...spacePaths.matchAll(/<nav class="studio-design-map"[^>]*>([\s\S]*?)<\/nav>/g)];
+assert.equal(maps.length, 1);
+assert.doesNotMatch(spacePaths, /studio-additional-venues/);
+const venueLinks = [...maps[0][1].matchAll(/<a href="([^"]+)">([\s\S]*?)<\/a>/g)];
+const venueRoutes = [['daegu-bbq-restaurant-interior.html','고기집'],['bar-startup-interior-guide.html','술집'],['wine-bar-interior.html','와인바'],['daegu-cafe-interior.html','카페'],['office-branding-interior.html','사무실'],['hair-salon-branding-interior.html','미용실'],['clothing-store-interior.html','옷가게']];
+assert.deepEqual(venueLinks.map(([, url, label]) => [url, label.match(/<span>([^<]+)<\/span>/)?.[1]]), venueRoutes);
+venueLinks.forEach(([, url, content], index) => {
+  assert.match(content, /class="studio-venue-mini"[^>]+aria-hidden="true"/, url);
+  assert.ok(content.includes(index < 5 ? 'service-overview-five-spaces.webp' : 'venue-salon-clothing.webp'), url);
+});
+assert.ok(readFileSync(new URL('../brand-assets/home-render/venue-salon-clothing.webp', import.meta.url)).length > 1000);
 assert.doesNotMatch(hero, /수익\s*보장|부동산\s*가격\s*상승/);
 assert.doesNotMatch(hero, /data-studio-display/);
 assert.match(hero, /data-conversion="external_inquiry_form">상담 신청하기/);
