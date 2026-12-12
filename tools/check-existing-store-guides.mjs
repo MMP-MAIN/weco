@@ -16,7 +16,7 @@ for (const [file,[topic,...facts]] of Object.entries(routes)) {
   assert.match(html, /id="faq"/);
   assert.equal((html.match(/data-conversion="external_inquiry_form"/g)||[]).length,3);
   assert.ok(html.includes('data-inquiry-topic="'+topic+'"'));
-  assert.ok(html.includes('inquiry-clicks.js?v=3'));
+  assert.ok(html.includes('inquiry-clicks.js?v=4'));
   for (const fact of facts) assert.ok(html.includes(fact), `${file}: ${fact}`);
   const description = html.match(/<meta name="description" content="([^"]+)"/)[1];
   const article = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);

@@ -191,7 +191,7 @@ window.addEventListener('scroll', () => {
       })
       document.body.classList.toggle('inline-inquiry-visible', visible.size > 0)
     }, { threshold: [0, 0.01] })
-    document.querySelectorAll('.inquiry-options, .home-residential-summary a, .studio-extra-services a').forEach(link => inPageActions.observe(link))
+    document.querySelectorAll('.inquiry-options, .home-residential-summary a, .studio-extra-services a, .studio-menu-actions').forEach(link => inPageActions.observe(link))
   }
   update()
 })()

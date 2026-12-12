@@ -3,6 +3,7 @@
 
   var FORM_PATH = '/forms/d/e/1FAIpQLScijnr0jC0XspH4Xg7dP2m43a5lP3X05VgXJMin7Mxdsqw6mQ/viewform';
   var FORM_URL = 'https://docs.google.com' + FORM_PATH;
+  var CHAT_URL = 'https://open.kakao.com/o/sBasXuKi';
   // This optional, visible field belongs to the existing company-owned Google Form.
   // Never preselect the separate question asking where the customer heard about us.
   var CONTEXT_ENTRY = 'entry.2059105785';
@@ -79,21 +80,46 @@
       } catch (_) { /* The original CTA remains available. */ }
     });
     document.querySelectorAll('a[data-conversion="external_inquiry_form"]').forEach(decorate);
+    if (document.documentElement.lang !== 'ko') return;
+    // Extend guide endings, without adding another fixed bar or changing their copy.
+    document.querySelectorAll('.next-card').forEach(function (card) {
+      var form = card.querySelector?.('a[data-conversion="external_inquiry_form"]');
+      if (!form || card.querySelector('a[href^="https://open.kakao.com/"]')) return;
+      var chat = document.createElement('a');
+      chat.href = CHAT_URL;
+      chat.target = '_blank';
+      chat.rel = 'noopener noreferrer';
+      chat.className = 'guide-kakao-action';
+      chat.textContent = '카카오 상담 ↗';
+      chat.setAttribute('data-consult-kakao', '');
+      chat.setAttribute('data-consult-placement', 'guide-end');
+      form.setAttribute('data-consult-placement', 'guide-end');
+      var topic = form.getAttribute('data-inquiry-topic');
+      if (topic) chat.setAttribute('data-inquiry-topic', topic);
+      form.after(chat);
+    });
   }
   prepare();
   // A click opens an external form. It never proves that a response was submitted.
   document.addEventListener('click', function (event) {
     var link = event.target.closest?.('a[data-conversion="external_inquiry_form"]');
     decorate(link);
-    if (!link || typeof window.gtag !== 'function') return;
+    var chat = link ? null : event.target.closest?.('a[data-consult-kakao]');
+    if (typeof window.gtag !== 'function' || (!link && chat?.href !== CHAT_URL)) return;
 
     var mode = new URLSearchParams(location.search).get('weco_test') === '1' ? 'test' : 'customer';
-    window.gtag('event', 'external_inquiry_form_click', {
-      inquiry_channel: 'google_forms',
+    var action = link || chat;
+    var params = {
+      inquiry_channel: link ? 'google_forms' : 'kakao_openchat',
       inquiry_mode: mode,
       click_page: location.pathname,
       page_language: document.documentElement.lang || 'ko'
-    });
+    };
+    var topic = action.getAttribute?.('data-inquiry-topic');
+    var placement = action.getAttribute?.('data-consult-placement');
+    if (placement && /^[a-z][a-z0-9-]{0,49}$/.test(placement)) params.cta_placement = placement;
+    if (placement && /^[a-z][a-z0-9-]{0,49}$/.test(topic || '')) params.inquiry_topic = topic;
+    window.gtag('event', link ? 'external_inquiry_form_click' : 'kakao_consult_click', params);
     // The insight tracker used the old #contact href to count an intent click.
     // Keep the legacy signal without sending the decorated URL or recording a lead.
     if (mode === 'customer' && upgradedLinks.has(link) && window.__wecoPerformanceTrackingRequested) {

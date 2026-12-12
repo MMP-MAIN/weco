@@ -341,3 +341,8 @@ body.studio-home[data-home-layout="company"]{--studio-bg:#fff;--studio-fg:#111;-
 .studio-existing-guides div{display:flex;justify-content:center;gap:10px 20px;flex-wrap:wrap}
 .studio-existing-guides a{display:inline-grid;align-items:center;min-height:44px;color:#242424;text-underline-offset:4px}
 .studio-existing-guides a:focus-visible{outline:2px solid #171717;outline-offset:3px}
+.studio-home .service-summary-grid article.studio-menu-service{grid-column:1/-1}
+.studio-menu-actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.studio-menu-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;background:#171717;color:#fff;border:1px solid #171717;border-radius:6px;text-decoration:none;font-size:14px}
+.studio-menu-actions a[data-consult-kakao]{background:#fee500;color:#171717;border-color:#fee500}
+@media(max-width:640px){.studio-menu-actions a{flex:1 1 auto}}

@@ -38,7 +38,7 @@ for (const path of ['index.html', 'en.html', 'vi.html']) {
   assert.deepEqual(org.address, primary.address, `${path}: address`);
   assert.ok(!Object.hasOwn(org, 'email'), `${path}: project inquiries go through the form`);
   assert.deepEqual(org.sameAs, primary.sameAs, `${path}: official profiles`);
-  assert.equal(org.hasOfferCatalog.itemListElement.length, path === 'index.html' ? 5 : 4, `${path}: listed WECO service areas`);
+  assert.equal(org.hasOfferCatalog.itemListElement.length, path === 'index.html' ? 6 : 4, `${path}: listed WECO service areas`);
   assert.doesNotMatch(JSON.stringify(org.hasOfferCatalog), /marketing|마케팅/i, `${path}: marketing stays external`);
 }
 for (const path of ['en.html', 'vi.html']) {
