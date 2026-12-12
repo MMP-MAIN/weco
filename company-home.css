@@ -331,3 +331,13 @@ body.studio-home[data-home-layout="company"]{--studio-bg:#fff;--studio-fg:#111;-
   .studio-home[data-home-layout="company"] .studio-cover .hero-inner{padding-top:72px}
   .studio-home[data-home-layout="company"] .studio-cover .studio-service-graphic{width:min(100%,42svh)}
 }
+
+.studio-additional-venues{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:-12px auto 20px}
+.studio-additional-venues a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid #d9d9db;border-radius:8px;background:#fff;color:#171717;text-decoration:none;font-size:14px;font-weight:650}
+.studio-additional-venues a:hover{background:#ededee}
+.studio-additional-venues a:focus-visible{outline:2px solid #171717;outline-offset:3px}
+.studio-existing-guides{margin:28px auto 0;max-width:900px;padding-top:22px;border-top:1px solid #dedee1;text-align:center}
+.studio-existing-guides h3{margin:0 0 12px;color:#171717;font-size:17px}
+.studio-existing-guides div{display:flex;justify-content:center;gap:10px 20px;flex-wrap:wrap}
+.studio-existing-guides a{display:inline-grid;align-items:center;min-height:44px;color:#242424;text-underline-offset:4px}
+.studio-existing-guides a:focus-visible{outline:2px solid #171717;outline-offset:3px}

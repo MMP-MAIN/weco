@@ -1,0 +1,7 @@
+/* Keep the case photo and short action within the existing insight reading layout. */
+.case-guide-photo{margin:0 auto 38px;max-width:960px}
+.case-guide-photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:8px;background:#e7e2da}
+.case-guide-photo figcaption{margin:10px 0 0;color:#544f48;font-size:14px;line-height:1.5}
+.article-hero .insight-cta{display:inline-flex;min-height:44px;align-items:center}
+.article-body .decision-table th,.article-body .decision-table td{overflow-wrap:anywhere;word-break:normal}
+@media(max-width:640px){.case-guide-photo{margin-bottom:25px}.article-hero .insight-cta{font-size:14px}}
