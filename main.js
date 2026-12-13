@@ -1032,7 +1032,6 @@ if (document.body.dataset.homeLayout === 'company') {
       shotLabels: labels,
       title: w.querySelector('.proj-meta h3')?.textContent || '',
       meta: w.querySelector('.proj-meta p')?.textContent || '',
-      role: w.querySelector('.proj-role')?.textContent || '',
       trigger: w
     }
   }).filter(i => i.photos.length)
@@ -1047,7 +1046,7 @@ if (document.body.dataset.homeLayout === 'company') {
   gv.setAttribute('aria-modal', 'true')
   gv.setAttribute('aria-hidden', 'true')
   gv.setAttribute('aria-labelledby', 'galleryViewTitle')
-  gv.innerHTML = `<div class="gv-bar container"><span class="gv-title" id="galleryViewTitle"></span><button class="gv-close" type="button" aria-label="닫기">&times;</button></div><div class="gv-scroll" data-lenis-prevent><p class="gv-role" hidden></p><div class="gv-grid"></div></div>`
+  gv.innerHTML = `<div class="gv-bar container"><span class="gv-title" id="galleryViewTitle"></span><button class="gv-close" type="button" aria-label="닫기">&times;</button></div><div class="gv-scroll" data-lenis-prevent><div class="gv-grid"></div></div>`
   document.body.appendChild(gv)
   const gvTitle = gv.querySelector('.gv-title')
   const gvGrid = gv.querySelector('.gv-grid')
@@ -1103,11 +1102,6 @@ if (document.body.dataset.homeLayout === 'company') {
     const it = items[i]
     galleryTrigger = it.trigger
     gvTitle.textContent = it.title
-    const role = gv.querySelector('.gv-role')
-    if (role) {
-      role.textContent = it.role || ''
-      role.hidden = !it.role
-    }
     gvGrid.innerHTML = ''
     it.photos.forEach((src, idx) => {
       const shot = it.shotLabels[idx] || (idx === 0 ? 'FACADE' : idx >= it.photos.length - 2 ? 'DETAIL' : 'INTERIOR')
