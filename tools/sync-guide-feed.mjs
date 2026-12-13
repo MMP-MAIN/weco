@@ -2,7 +2,7 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 const read = file => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
 const origin = 'https://wecocompany.com/';
-const files = ['daegu-interior-space-branding.html', 'brand-consulting-guide.html', 'spatial-branding-guide.html', 'commercial-interior-quote-checklist.html', 'meat-restaurant-startup-interior.html', 'restaurant-startup-reality.html', 'hair-salon-interior-process-guide.html', 'daegu-commercial-interior.html', 'restaurant-interior-cost.html', 'restaurant-business-conversion-guide.html', 'commercial-remodeling-planning-guide.html', 'logo-brand-design-guide.html', 'menu-board-design-guide.html', 'bar-startup-interior-guide.html', 'brand-renewal-checklist.html', 'startup-consulting-guide.html', 'restaurant-kitchen-equipment-guide.html'];
+const files = ['small-office-interior-guide.html', 'old-apartment-remodeling-checklist.html', 'restaurant-hygiene-education.html', 'daegu-interior-space-branding.html', 'brand-consulting-guide.html', 'spatial-branding-guide.html', 'commercial-interior-quote-checklist.html', 'meat-restaurant-startup-interior.html', 'restaurant-startup-reality.html', 'hair-salon-interior-process-guide.html', 'daegu-commercial-interior.html', 'restaurant-interior-cost.html', 'restaurant-business-conversion-guide.html', 'commercial-remodeling-planning-guide.html', 'logo-brand-design-guide.html', 'menu-board-design-guide.html', 'bar-startup-interior-guide.html', 'brand-renewal-checklist.html', 'startup-consulting-guide.html', 'restaurant-kitchen-equipment-guide.html'];
 let feed = read('rss.xml');
 for (const file of files) {
   const html = read(file);
@@ -10,6 +10,8 @@ for (const file of files) {
   const start = html.indexOf('<article>'), end = html.lastIndexOf('</article>');
   if(start < 0 || end < start) throw new Error(`Missing article: ${file}`);
   const article = html.slice(start, end + '</article>'.length)
+    // Keep the worked examples in RSS without nonfunctional input fields.
+    .replace(/<div class="pair-quote" data-quote-pair hidden>[\s\S]*?<\/button><\/div>/g, '')
     .replace(/\b(href|src)="([^"]+)"/g, (_, attribute, url) => `${attribute}="${new URL(url, origin + file).href}"`);
   let count = 0;
   feed = feed.replace(/<item>[\s\S]*?<\/item>/g, item => {

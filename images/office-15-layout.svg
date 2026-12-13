@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 390" width="520" height="390" role="img" aria-labelledby="t">
+<title id="t">15평 사무실 예시. 입구 왼쪽은 미팅 공간, 오른쪽은 수납과 복합기, 창가에는 마주 보는 책상 네 개를 배치합니다.</title>
+<defs>
+ <g id="seat" stroke="#3d554e" stroke-width="1.5">
+  <rect x="-51" y="0" width="102" height="44" rx="3" fill="#fffefa"/>
+  <rect x="-20" y="7" width="40" height="4" rx="2" fill="#506c61"/>
+  <rect x="-16" y="20" width="32" height="11" rx="2" fill="#dce8df"/>
+  <rect x="-16" y="49" width="32" height="25" rx="7" fill="#afcabb"/><path d="M-19 70Q0 82 19 70" fill="none"/>
+ </g>
+</defs>
+<path fill="#fffefa" d="M22 24H498V341H22Z"/>
+<path fill="#dfebe2" d="M23 25H367V218H23Z"/>
+<path fill="#f6e5cf" d="M23 220H214V340H23Z"/>
+<path d="M230 341H22V24H498V341H300M214 341V320M214 245V218H22" fill="none" stroke="#2e3933" stroke-width="5"/>
+<path stroke="#f4f1e9" stroke-width="7" d="M60 24H330"/><path stroke="#468579" stroke-width="2" d="M60 21H330M60 27H330"/>
+<use href="#seat" x="135" y="121"/><use href="#seat" x="238" y="121"/><use href="#seat" transform="translate(135 120) rotate(180)"/><use href="#seat" transform="translate(238 120) rotate(180)"/>
+<g stroke="#8a6242" stroke-width="1.5" fill="#dfb58a"><rect x="64" y="260" width="101" height="40" rx="20" fill="#fffbef"/><rect x="98" y="232" width="32" height="22" rx="6"/><rect x="98" y="306" width="32" height="22" rx="6"/></g>
+<g stroke="#6e6b61" fill="#efede5" stroke-width="1.5"><rect x="461" y="65" width="35" height="117"/><path d="M461 104H496M461 143H496"/><rect x="437" y="240" width="47" height="44" rx="5"/><path d="M444 248H477V271H444Z"/></g>
+<path d="M265 345V281H182M265 281H382V156" fill="none" stroke="#07624b" stroke-dasharray="6 5" stroke-width="3"/>
+<path d="M176 281L188 273V289ZM382 150L374 162H390Z" fill="#07624b"/>
+<g fill="#192e25" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="bold">
+<text x="344" y="90">업무석</text><text x="425" y="132">수납</text><text x="114" y="287">미팅</text><text x="433" y="316">복합기</text><text x="264" y="374">입구</text>
+</g></svg>

@@ -1,0 +1,12 @@
+.article-body .layout-sketch{margin:24px 0;background:#f6f4ee;border:1px solid var(--line);padding:clamp(5px,2vw,22px)}
+.layout-sketch img{display:block;width:100%;max-width:540px;height:auto;margin:auto}
+.layout-sketch figcaption{font-size:14px;line-height:1.6;padding:10px;color:#4a4841}
+.pair-quote{background:#fcfbf7;border:1px solid var(--line);padding:clamp(12px,3vw,26px);margin:20px 0}
+.pair-quote .amounts{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:10px;align-items:center;font-size:15px;line-height:1.5}
+.pair-quote input,.pair-quote button{min-width:0;min-height:44px;color:inherit;border:1px solid #89877d;background:#fff;font:inherit;padding:8px;border-radius:5px}
+.pair-quote input{width:100%;font-size:16px;text-align:right;font-variant-numeric:tabular-nums}
+.pair-quote input[aria-invalid=true]{border-color:#ac3827;background:#fff5ef}
+.pair-quote button{font-size:14px;cursor:pointer;padding:8px 14px}
+.pair-quote output{display:block;margin:18px 0 12px;padding:16px;background:#e2eee7;color:#104336;line-height:1.65;font-weight:bold;overflow-wrap:anywhere}
+.pair-quote :focus-visible{outline:2px solid var(--green);outline-offset:2px}
+@media(max-width:500px){.pair-quote .amounts{gap:7px;grid-template-columns:1fr 1fr 1fr;font-size:14px}.pair-quote input{padding:6px 3px}.article-hero h1{font-size:clamp(32px,9vw,42px);line-height:1.18}}
