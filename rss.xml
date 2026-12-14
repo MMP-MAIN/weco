@@ -6,46 +6,184 @@
 <description>사업 방향, 브랜드 기획·디자인, 상업공간 경험과 프로젝트 디렉팅의 실무 기준</description>
 <language>ko-KR</language>
 <item>
-<title>브랜딩 업체 선정과 견적 의뢰 | 회사 CI·브랜드 BI·리브랜딩 | 위코컴퍼니</title>
+<title>브랜딩 업체 선정과 견적 비교 방법 | 위코컴퍼니</title>
 <link>https://wecocompany.com/branding-agency-guide.html</link>
 <guid isPermaLink="true">https://wecocompany.com/branding-agency-guide.html</guid>
 <pubDate>Mon, 14 Dec 2026 03:39:33 GMT</pubDate>
-<description>브랜딩 회사에 처음 의뢰할 때 로고 제작, 브랜드 네이밍, CI·BI 가이드와 적용 디자인 중 어디까지 맡길지 비교하세요. 프로젝트 단위로 견적을 요청하는 문장을 만들 수 있습니다.</description>
+<description>로고만 맡길지, 네이밍과 CI·BI 가이드까지 의뢰할지 비교하세요. 새 회사와 제품, 기존 매장별로 받을 자료를 정리했습니다.</description>
+<content:encoded><![CDATA[<article>
+<header class="article-hero">
+<p class="eyebrow">BRAND IDENTITY</p>
+<h1>브랜딩 업체에 어디까지 맡길까요?</h1>
+<p class="lead">간판을 새로 달아야 하는데 로고만 맡겨도 될까요? 같은 이름을 유지할지, 첫 고객이 무엇을 보고 찾아올지에 따라 필요한 디자인이 달라집니다.</p>
+<div class="meta"><span>위코컴퍼니</span><time datetime="2026-12-14">2026.12.14</time></div>
+</header>
+<div class="article-layout">
+<div class="article-body">
+<section id="plan"><h2>로고만 의뢰해도 될까요?</h2><p class="answer">고객이 이미 이름을 알고 있고 간판에서 글자가 잘 안 읽힌다면, 현재 로고를 작은 화면과 먼 거리에서 먼저 확인하세요. 반대로 신제품을 내놓을 때마다 이름과 포장이 제각각이라면 제품군 전체에 쓸 규칙부터 잡아야 합니다.</p></section>
+<section id="compare"><h2>브랜딩 회사에 보낼 요청 범위</h2>
+<div class="decision-table" role="region" tabindex="0" aria-label="브랜딩 회사에 보낼 요청 범위"><table aria-label="브랜딩 회사에 보낼 요청 범위"><thead><tr><th scope="col">상황</th><th scope="col">먼저 받을 자료</th><th scope="col">견적에서 따로 볼 것</th></tr></thead><tbody><tr><th scope="row">새 회사</th><td>회사명 한글·영문 표기와 기업 로고(CI)</td><td>명함·제안서 표지·홈페이지 적용</td></tr><tr><th scope="row">새 제품</th><td>제품명과 브랜드 로고(BI), 색상 체계</td><td>제품별 라벨과 패키지 인쇄용 파일</td></tr><tr><th scope="row">기존 매장</th><td>유지할 요소와 교체할 요소를 표시한 전후 비교안</td><td>간판 제작비, 메뉴판 인쇄비, 지점별 적용비</td></tr></tbody></table></div><h3>비전과 미션 정리도 필요하다면</h3><p>대표 인터뷰에서 브랜드가 지키려는 약속을 정하고, 직원 교육에 쓸 한 문장과 홈페이지에 실을 소개글로 각각 표현해 달라고 하세요. 내부 회의 횟수, 문구 확정, 디자인 가이드 제작을 나눠 받으면 전략을 직접 정할 때와 함께 맡길 때의 차이가 드러납니다.</p></section>
+<section id="example"><h2>대구에서 새 지점을 연다면, 두 곳에 같은 질문을 보내세요</h2><p>가령 본점은 골목 안에 있고 2호점은 큰길에 있다고 가정해 볼게요. 두 지점의 정면 사진에 각각 로고를 올린 시안을 요청하세요. 간판 크기가 달라도 상호가 읽히는지, 같은 브랜드로 보이는지 판단할 수 있습니다.</p><p>월 단위 운영이 필요 없다면 첫 공개일과 최종 납품물을 정해 프로젝트 단위로 견적을 요청하세요. 후보안 수, 수정 가능한 단계와 오픈 후 수정 비용을 구분하면 두 제안의 차이가 보입니다.</p></section>
+<section id="brief"><h2>브랜딩 견적 요청서</h2><p><a href="https://wecocompany.com/branding-agency-guide.html#brief">홈페이지에서 항목을 골라 견적 요청서 만들기</a></p>
+<div class="brief-box" data-brief>
+<p data-intro>브랜딩 프로젝트 견적을 받고 싶습니다. 가장 먼저 사용할 곳은 [간판·제품·홈페이지]이고, 공개 예정일은 [날짜]입니다.</p>
+<ul><li>브랜드 네이밍 후보와 선정 기준</li><li>한글·영문 로고 원본과 흑백 버전</li><li>색상·서체·여백을 정리한 사용 가이드</li><li>간판·인쇄물 적용 시안과 별도 제작비</li></ul>
+</div></section>
+<section id="faq"><h2>자주 묻는 질문</h2><div class="faq"><h3>브랜딩 에이전시의 포트폴리오에서 무엇을 보나요?</h3><p>로고가 마음에 드는지 본 다음, 작은 프로필 이미지와 큰 외부 간판에서도 이름이 읽히는지 비교하세요. 같은 디자인을 반복해서 쓸 사람에게 어떤 파일과 기준이 넘어가는지도 물어보세요.</p><h3>기존 상호를 두고 리브랜딩할 수 있나요?</h3><p>현재 상호를 유지할 후보로 적고 손님이 기억하는 색이나 심벌을 알려주세요. 인쇄물 재고가 있다면 한 번에 교체할 항목과 소진 후 바꿀 항목을 구분합니다.</p></div></section>
+<nav class="related-guides" aria-label="관련 가이드"><strong>함께 확인할 안내</strong><a href="https://wecocompany.com/logo-brand-design-guide.html">로고 제작 비용과 파일 →</a><a href="https://wecocompany.com/brand-consulting-guide.html#quote-check">브랜드 컨설팅 견적 점검 →</a><a href="https://wecocompany.com/brand-renewal-checklist.html">기존 브랜드 리뉴얼 →</a><a href="https://wecocompany.com/package-design-guide.html">제품 패키지 디자인 →</a></nav>
+<aside class="next-card"><h2>위코에 상담하기</h2><p>현재 로고나 처음 쓸 곳 한 가지만 알려주셔도 됩니다.</p></aside>
+</div></div>
+</article>]]></content:encoded>
 </item>
 <item>
-<title>패키지 디자인 업체 견적 | 식품 라벨·제품 박스 디자인과 인쇄 | 위코컴퍼니</title>
+<title>패키지 디자인 업체 견적과 인쇄비 비교 | 위코컴퍼니</title>
 <link>https://wecocompany.com/package-design-guide.html</link>
 <guid isPermaLink="true">https://wecocompany.com/package-design-guide.html</guid>
 <pubDate>Mon, 14 Dec 2026 03:39:33 GMT</pubDate>
-<description>식품 패키지 디자인을 의뢰할 때 라벨 한 장과 제품 박스, 여러 맛의 시리즈 비용을 구분하세요. 인쇄용 칼선, 샘플과 인쇄 견적을 따로 확인하는 예시입니다.</description>
+<description>세 가지 맛의 식품을 출시할 때 라벨과 박스 시안은 몇 개가 필요할까요? 대표 디자인비와 추가 품목비, 샘플 인쇄비를 나눠 보세요.</description>
+<content:encoded><![CDATA[<article>
+<header class="article-hero">
+<p class="eyebrow">PACKAGE DESIGN</p>
+<h1>패키지 디자인, 한 제품에 몇 개의 시안이 필요할까요?</h1>
+<p class="lead">소스 한 병을 세 가지 맛으로 출시하면 디자인도 세 번 해야 할까요? 같은 병을 쓰는지, 용량이 다른지, 선물 상자가 필요한지부터 정리해 보세요.</p>
+<div class="meta"><span>위코컴퍼니</span><time datetime="2026-12-14">2026.12.14</time></div>
+</header>
+<div class="article-layout">
+<div class="article-body">
+<section id="plan"><h2>초도 제품 세 가지 맛을 출시하는 경우</h2><p class="answer">병 규격과 라벨 크기가 같다면 대표 맛 한 종을 먼저 디자인하고 나머지 두 종은 색과 문구를 바꾸는 방식으로 비교할 수 있습니다. 용량이 달라지거나 포장 형태가 바뀌면 인쇄하는 면의 비율과 정보 배치를 다시 검토합니다.</p></section>
+<section id="compare"><h2>식품 패키지 견적에서 분리할 항목</h2>
+<div class="decision-table" role="region" tabindex="0" aria-label="식품 패키지 견적에서 분리할 항목"><table aria-label="식품 패키지 견적에서 분리할 항목"><thead><tr><th scope="col">의뢰 항목</th><th scope="col">보내는 자료</th><th scope="col">받을 자료</th></tr></thead><tbody><tr><th scope="row">병 라벨</th><td>실물 병 사진, 라벨 치수, 확정 문구</td><td>앞뒤 디자인과 인쇄용 파일</td></tr><tr><th scope="row">제품 박스</th><td>인쇄소가 제공한 접고 자르는 선 도면(칼선)</td><td>면별 디자인과 접었을 때 보이는 방향</td></tr><tr><th scope="row">맛 추가</th><td>종류별 제품명과 달라지는 정보</td><td>맛별 출력 파일과 구분 규칙</td></tr><tr><th scope="row">샘플·인쇄</th><td>수량, 종이, 코팅과 납기</td><td>시험 인쇄비와 실제 생산비 구분</td></tr></tbody></table></div><h3>세 가지 맛이면 디자인비는 어떻게 계산할까요?</h3><p>대표 라벨 1종에 나머지 2종의 변경 비용을 더합니다. 예를 들어 대표 디자인이 100만 원, 맛별 변경이 20만 원이라면 합계는 140만 원입니다. 계산용 가상 금액이며 박스 디자인과 인쇄비는 따로 확인하세요.</p></section>
+<section id="example"><h2>화면에서 예쁜 시안이 진열대에서도 읽힐까요?</h2><p>실제 크기로 출력한 종이를 빈 용기에 감아 세 병을 나란히 두세요. 정면에서 맛을 구분할 수 있는지, 뚜껑이나 곡면에 이름이 가려지지 않는지 봅니다. 그다음 휴대폰으로 작게 찍어 온라인 상품 목록에서도 차이가 보이는지 확인합니다.</p><p>인쇄를 맡길 곳이 정해졌다면 최종 칼선과 색상 견본을 먼저 공유하세요. 표시 문구의 최종 확인 담당자와 파일을 인쇄소에 넘길 담당자도 지정해 두면 버전이 섞이지 않습니다.</p></section>
+<section id="brief"><h2>패키지 디자인 견적 요청서</h2><p><a href="https://wecocompany.com/package-design-guide.html#brief">홈페이지에서 항목을 골라 견적 요청서 만들기</a></p>
+<div class="brief-box" data-brief>
+<p data-intro>제품 패키지 디자인을 문의드립니다. [제품명]을 [판매처]에서 판매할 예정이며, 용기는 [규격]이고 총 [종류 수]종입니다.</p>
+<ul><li>대표 제품 라벨 디자인</li><li>맛·용량별 추가 디자인 단가</li><li>제품 박스와 선물 포장 시안</li><li>인쇄용 파일 및 샘플 제작 범위</li></ul>
+</div></section>
+<section id="faq"><h2>자주 묻는 질문</h2><div class="faq"><h3>패키지 제작과 디자인 비용은 어떻게 나누나요?</h3><p>디자인 견적은 대표 시안과 추가 품목, 수정 횟수로 나눠 받으세요. 인쇄 견적은 수량·재질·후가공을 같게 맞추고 샘플과 배송비도 포함됐는지 봅니다.</p><h3>브랜드 로고가 아직 없으면요?</h3><p>이름과 로고를 먼저 확정할 일정과 용기 발주 일정을 따로 적으세요. 기존 로고를 그대로 쓰는 경우에는 확대 가능한 원본 파일을 준비하면 됩니다.</p></div></section>
+<nav class="related-guides" aria-label="관련 가이드"><strong>함께 확인할 안내</strong><a href="https://wecocompany.com/branding-agency-guide.html">브랜딩 회사 선정 →</a><a href="https://wecocompany.com/brand-naming-slogan-guide.html">브랜드 네이밍 →</a><a href="https://wecocompany.com/menu-board-design-guide.html">메뉴판과 가격표 디자인 →</a></nav>
+<aside class="next-card"><h2>위코에 상담하기</h2><p>제품 사진과 출시할 종류 수를 알려주세요. 디자인과 실제 제작을 어디까지 나눌지 함께 봅니다.</p></aside>
+</div></div>
+</article>]]></content:encoded>
 </item>
 <item>
-<title>대구 학원 인테리어 견적 | 영어·수학학원 강의실 배치와 방음 | 위코컴퍼니</title>
+<title>대구 학원 인테리어 견적과 강의실 방음 | 위코컴퍼니</title>
 <link>https://wecocompany.com/academy-interior-guide.html</link>
 <guid isPermaLink="true">https://wecocompany.com/academy-interior-guide.html</guid>
 <pubDate>Mon, 14 Dec 2026 03:39:33 GMT</pubDate>
-<description>학원 인테리어 비용을 비교할 때 강의실 수, 상담실 위치, 가벽과 방음, 냉난방을 확인하세요. 30평 학원 예시와 현장 방문 전 보낼 견적 요청서를 제공합니다.</description>
+<description>30평 학원에 강의실을 하나 더 만들면 어떤 비용이 생길까요? 영어·수학·음악 수업별로 동선과 방음, 냉난방을 비교하세요.</description>
+<content:encoded><![CDATA[<article>
+<header class="article-hero">
+<p class="eyebrow">LEARNING SPACES</p>
+<h1>학원 인테리어, 수업이 바뀌는 10분부터.</h1>
+<p class="lead">수업이 끝난 학생과 다음 반 학생, 상담을 기다리는 학부모가 한꺼번에 들어오면 어디에서 멈출까요? 강의실 문을 그리기 전에 가장 붐비는 시간을 먼저 짚어봅니다.</p>
+<div class="meta"><span>위코컴퍼니</span><time datetime="2026-12-14">2026.12.14</time></div>
+</header>
+<div class="article-layout">
+<div class="article-body">
+<section id="plan"><h2>30평 학원에 강의실을 하나 더 넣어도 될까요?</h2><p class="answer">예를 들어 8명씩 두 반이 동시에 끝나고 같은 규모의 두 반이 들어오면 최대 32명의 동선이 겹칠 수 있습니다. 실제 수업 간격과 대기 인원을 적고, 출입구에서 각 강의실까지 학생이 이동하는 길을 표시하세요. 면적만으로 강의실 수나 등록 가능 인원을 확정할 수는 없습니다.</p></section>
+<section id="compare"><h2>수업 방식별 도면 검토표</h2>
+<div class="decision-table" role="region" tabindex="0" aria-label="수업 방식별 도면 검토표"><table aria-label="수업 방식별 도면 검토표"><thead><tr><th scope="col">유형</th><th scope="col">도면에 표시할 것</th><th scope="col">업체에 물어볼 것</th></tr></thead><tbody><tr><th scope="row">영어학원</th><td>듣기 수업과 말하기 수업이 겹치는 교실</td><td>벽 위 천장 공간과 문 주변 소리 전달을 어떻게 검토하나요?</td></tr><tr><th scope="row">수학학원</th><td>판서 위치, 뒷자리 시야, 개별 질문석</td><td>책상 사이로 선생님이 움직일 수 있나요?</td></tr><tr><th scope="row">음악학원</th><td>악기 배치와 옆 실의 수업 시간</td><td>기존 벽·바닥 조건 검토와 차음 성능 확인은 어디까지 포함되나요?</td></tr></tbody></table></div><h3>학원 인테리어 비용은 방 개수로 비교할 수 있나요?</h3><p>견적을 받을 때 가벽 길이와 높이, 문 개수, 냉난방기 이전 대수를 각각 요청하세요. 예를 들어 강의실 두 곳을 세 곳으로 바꾸면 가벽 하나에 출입문 한 개가 추가될 수 있습니다. 천장 위 마감과 기존 조명 이동이 그 금액에 포함되는지 물어보세요.</p></section>
+<section id="example"><h2>같은 강의실 두 개라도 견적이 달라지는 이유</h2><p>기존 회의실을 그대로 쓰는 안과 큰 방을 둘로 나누는 안을 비교하세요. 새 벽을 세우면 출입문, 조명 스위치, 냉난방과 환기 위치도 함께 달라질 수 있습니다. 방음은 벽체 명칭만으로 판단하기 어려워 문과 천장, 시공 후 확인 범위를 견적에 따로 적어 달라고 하세요.</p><p>대구에서 후보지를 보고 있다면 계약 전에 해당 주소와 평면도를 준비해 관할 교육지원청에 등록 가능 여부를 확인하세요. 디자인 상담 때는 학생 이름 없이 시간표와 반별 인원만 공유하면 됩니다.</p></section>
+<section id="brief"><h2>학원 인테리어 견적 요청서</h2><p><a href="https://wecocompany.com/academy-interior-guide.html#brief">홈페이지에서 항목을 골라 견적 요청서 만들기</a></p>
+<div class="brief-box" data-brief>
+<p data-intro>학원 인테리어를 문의드립니다. [지역]의 전용 [면적] 공간에서 [과목] 수업을 진행하고, 같은 시간에 [인원]명이 이용할 예정입니다.</p>
+<ul><li>기존 방을 활용하는 배치와 새 가벽을 추가하는 배치</li><li>상담실과 학생 대기 동선</li><li>강의실 문·가벽과 방음 범위</li><li>냉난방·조명 변경과 수업 재개 일정</li></ul>
+</div></section>
+<section id="faq"><h2>자주 묻는 질문</h2><div class="faq"><h3>상담실은 입구 가까이에 두는 게 좋나요?</h3><p>상담이 잦으면 방문자가 수업 구역을 지나지 않아도 되는 자리가 편합니다. 입구가 혼잡하면 대기석과 문이 열리는 방향부터 조정하세요.</p><h3>학원 리모델링 중 수업을 계속할 수 있을까요?</h3><p>수업을 비울 수 있는 날짜를 먼저 표시하세요. 소음·분진이 발생하는 공정과 공용 출입구를 쓰는 시간을 시공 담당자와 대조한 뒤 휴강이나 임시 수업이 필요한 날을 정합니다.</p></div></section>
+<nav class="related-guides" aria-label="관련 가이드"><strong>함께 확인할 안내</strong><a href="https://wecocompany.com/small-office-interior-guide.html">작은 상담 공간 배치 →</a><a href="https://wecocompany.com/commercial-interior-quote-checklist.html">상가 견적 비교표 →</a><a href="https://wecocompany.com/daegu-office-interior.html">대구 사무실·업무 공간 →</a></nav>
+<aside class="next-card"><h2>위코에 상담하기</h2><p>후보지 도면과 수업이 가장 많이 겹치는 시간대를 알려주세요.</p></aside>
+</div></div>
+</article>]]></content:encoded>
 </item>
 <item>
-<title>15평 상가 인테리어 비용과 견적서 양식 | 소형 매장 설계 | 위코컴퍼니</title>
+<title>15평 상가 인테리어 비용과 견적서 양식 | 위코컴퍼니</title>
 <link>https://wecocompany.com/small-shop-interior-guide.html</link>
 <guid isPermaLink="true">https://wecocompany.com/small-shop-interior-guide.html</guid>
 <pubDate>Mon, 14 Dec 2026 03:39:33 GMT</pubDate>
-<description>10평·15평 상가 인테리어 견적을 비교할 때 기존 시설과 맞춤 가구, 간판과 철거비를 구분하세요. 매장 견적 비교표를 내려받아 두 업체에 같은 조건으로 요청할 수 있습니다.</description>
+<description>10평·15평 매장의 기존 시설을 어디까지 살릴 수 있을까요? 철거비와 가구 설치비를 견적서 두 장에서 대조할 비교표를 내려받으세요.</description>
+<content:encoded><![CDATA[<article>
+<header class="article-hero">
+<p class="eyebrow">SMALL RETAIL</p>
+<h1>15평 상가 인테리어, 같은 예산이라면 어디에 쓸까요?</h1>
+<p class="lead">도로를 지나는 손님이 중요한 옷가게와 예약 손님을 맞는 1인 매장은 입구에 돈을 쓰는 방식이 다릅니다. 도면 위에 손님이 처음 멈추는 곳부터 표시해 보세요.</p>
+<div class="meta"><span>위코컴퍼니</span><time datetime="2026-12-14">2026.12.14</time></div>
+</header>
+<div class="article-layout">
+<div class="article-body">
+<section id="plan"><h2>15평을 전부 진열 공간으로 써도 될까요?</h2><p class="answer">전용 15평 매장에 창고 2평과 피팅룸·계산대 3평을 먼저 배정하면 통로와 진열에 쓸 면적은 10평입니다. 같은 매장을 예약제 쇼룸으로 쓴다면 중앙 진열대를 줄여 상담 테이블을 둘 수도 있습니다. 이 계산은 배치 검토용 예시로 실제 면적은 기둥과 출입문 위치에 따라 달라집니다.</p></section>
+<section id="compare"><h2>소형 매장 인테리어 두 안 비교</h2>
+<div class="decision-table" role="region" tabindex="0" aria-label="소형 매장 인테리어 두 안 비교"><table aria-label="소형 매장 인테리어 두 안 비교"><thead><tr><th scope="col">항목</th><th scope="col">기존 시설 활용</th><th scope="col">새로 제작</th></tr></thead><tbody><tr><th scope="row">전면</th><td>기존 유리와 출입문을 두고 시트 교체</td><td>창호 변경과 간판 위치를 함께 설계</td></tr><tr><th scope="row">진열</th><td>이동식 행거를 옮겨 계절별로 변경</td><td>벽에 맞춘 선반과 하부 수납 제작</td></tr><tr><th scope="row">조명</th><td>기존 레일과 기구의 위치 조정</td><td>상품 진열선에 맞춰 배선·레일 추가</td></tr><tr><th scope="row">마감</th><td>기존 바닥을 살리고 손상부만 보수</td><td>철거·폐기와 새 바닥 마감까지 산정</td></tr></tbody></table></div><p><a class="sheet-link" download href="https://wecocompany.com/interior-quote-template.csv">인테리어 견적 비교표 내려받기 (CSV) ↓</a></p><p>엑셀이나 Numbers에서 열어 업체별 금액과 별도 항목을 기입하세요. 금액이 확정된 항목만 합산해 보세요.</p></section>
+<section id="example"><h2>인테리어 견적서 양식에 꼭 남길 한 줄</h2><p>‘가구 일체’라고 적혀 있으면 계산대와 벽 선반이 각각 몇 개이고, 어느 면을 어떤 재료로 마감하는지 물어보세요. 제작비에 운반과 현장 설치가 포함되는지도 표시해야 합니다.</p><p>두 업체에 같은 현장 사진과 치수를 보낸 뒤 각 항목의 수량·단가·제외 사유를 비교하세요. 아직 산정할 수 없는 항목은 미정으로 두고 실측 후 다시 확인할 날짜를 적습니다.</p></section>
+<section id="brief"><h2>15평 상가 인테리어 견적 요청서</h2><p><a href="https://wecocompany.com/small-shop-interior-guide.html#brief">홈페이지에서 항목을 골라 견적 요청서 만들기</a></p>
+<div class="brief-box" data-brief>
+<p data-intro>소형 상가 인테리어 견적을 문의드립니다. [지역] 전용 [면적]이고 업종은 [업종]입니다. 오픈 희망일은 [날짜]입니다.</p>
+<ul><li>유지할 시설과 철거할 범위 표시</li><li>입구·계산대·창고 배치도</li><li>진열 가구 수량과 제작·설치비</li><li>간판·조명·전기 공사 포함 여부</li></ul>
+</div></section>
+<section id="faq"><h2>자주 묻는 질문</h2><div class="faq"><h3>10평 상가는 15평보다 공사비가 3분의 1 줄까요?</h3><p>바닥처럼 면적에 따라 변하는 항목과 간판·계산대처럼 개수에 따라 변하는 항목을 나눠야 합니다. 같은 수의 집기와 설비가 필요하다면 전체 비용은 면적 비율대로 줄지 않습니다.</p><h3>점포 계약 전에도 견적을 물어볼 수 있나요?</h3><p>매물 도면과 사진에 그대로 남길 시설을 표시하면 예상 범위를 논의할 수 있습니다. 건물 측 공사 조건, 치수와 설비 상태는 현장을 확인한 뒤 다시 견적에 반영하세요.</p></div></section>
+<nav class="related-guides" aria-label="관련 가이드"><strong>함께 확인할 안내</strong><a href="https://wecocompany.com/clothing-store-interior.html">옷가게 피팅룸과 행거 →</a><a href="https://wecocompany.com/commercial-interior-quote-checklist.html#quote-calc">추가 비용 계산기 →</a><a href="https://wecocompany.com/commercial-remodeling-planning-guide.html">기존 상가 리모델링 →</a><a href="https://wecocompany.com/daegu-commercial-interior.html">대구 상가·식당 상담 →</a></nav>
+<aside class="next-card"><h2>위코에 상담하기</h2><p>입구 사진 한 장과 남겨 쓰고 싶은 시설을 알려주세요.</p></aside>
+</div></div>
+</article>]]></content:encoded>
 </item>
 <item>
-<title>욕실·화장실 리모델링 비용 | 덧방·철거 견적과 공사 기간 | 위코컴퍼니</title>
+<title>욕실 리모델링 비용과 기간, 덧방과 철거 비교 | 위코컴퍼니</title>
 <link>https://wecocompany.com/bathroom-remodeling-guide.html</link>
 <guid isPermaLink="true">https://wecocompany.com/bathroom-remodeling-guide.html</guid>
 <pubDate>Mon, 14 Dec 2026 03:39:33 GMT</pubDate>
-<description>아파트 화장실 리모델링 견적을 덧방과 전체 철거로 나눠 비교합니다. 욕실 한 곳과 두 곳의 공사 일정, 타일·방수·도기와 수납장 교체 범위를 정리해 보세요.</description>
+<description>아파트 화장실 공사 견적에서 방수와 폐기물 처리비를 확인하세요. 거주 중 욕실 두 곳을 고칠 때 변기와 샤워를 쓸 수 있는 날도 따져봅니다.</description>
+<content:encoded><![CDATA[<article>
+<header class="article-hero">
+<p class="eyebrow">BATHROOM</p>
+<h1>욕실 리모델링, 덧방과 철거 중 어떤 견적을 받을까요?</h1>
+<p class="lead">타일 색을 바꾸고 싶은 경우와 샤워할 때마다 문 앞까지 물이 고이는 경우는 확인할 일이 다릅니다. 불편한 장면을 먼저 적고 같은 조건으로 견적을 요청하세요.</p>
+<div class="meta"><span>위코컴퍼니</span><time datetime="2026-12-14">2026.12.14</time></div>
+</header>
+<div class="article-layout">
+<div class="article-body">
+<section id="plan"><h2>기존 타일 위에 덧방해도 될까요?</h2><p class="answer">덧방은 기존 타일 위에 새 타일을 붙이는 방식입니다. 기존 바탕과 타일 상태, 문이 열리는 여유, 배수구와 바닥 높이를 현장에서 확인해야 합니다. 누수나 들뜸이 의심되면 원인 확인과 보수 범위를 먼저 요청하세요.</p></section>
+<section id="compare"><h2>화장실 리모델링 비용 비교표</h2>
+<div class="decision-table" role="region" tabindex="0" aria-label="화장실 리모델링 비용 비교표"><table aria-label="화장실 리모델링 비용 비교표"><thead><tr><th scope="col">항목</th><th scope="col">덧방 견적</th><th scope="col">철거 견적</th></tr></thead><tbody><tr><th scope="row">기존 마감</th><td>시공 가능 여부 확인과 부분 보수비</td><td>벽·바닥 철거 면적과 폐기물 처리비</td></tr><tr><th scope="row">바닥</th><td>문 아래 여유와 배수구 높이 조정</td><td>바탕 보수, 방수 범위와 확인 방법</td></tr><tr><th scope="row">도기·수전</th><td>탈거 후 재설치 가능 여부</td><td>교체 제품명과 설치비, 배관 변경</td></tr><tr><th scope="row">가구·유리</th><td>기존 수납장과 칸막이 재사용</td><td>거울장·샤워부스 실측과 제작 일정</td></tr></tbody></table></div><h3>두 견적이 50만 원 차이라면</h3><p>계산을 위한 가상 예시입니다. 같은 덧방 범위로 받은 A 견적은 300만 원에 도기와 설치비 65만 원이 별도이고, B는 둘 다 포함해 350만 원이라고 해볼게요. 같은 도기 모델과 세금 조건으로 맞추면 A는 365만 원으로 B보다 15만 원 높습니다. 철거가 필요한 현장에는 이 비교를 그대로 적용할 수 없습니다.</p></section>
+<section id="example"><h2>거주 중 욕실 두 곳을 바꿀 때 확인할 일정</h2><p>첫 욕실의 변기 사용 가능일과 샤워 가능일을 따로 문의하세요. 두 번째 욕실의 철거일은 첫 번째 욕실을 실제 사용할 수 있는 날짜에 맞춥니다. 한 곳만 있는 집이라면 욕실을 못 쓰는 기간과 단수 시간을 먼저 확인하세요.</p><p>예를 들어 공용 욕실은 욕조를 없애고 안방은 수납장만 바꾼다면 두 곳을 한 금액으로 받기보다 공용 욕실 철거·마감과 안방 가구 교체를 구분합니다. 사진은 입구에서 본 전체 모습, 문 아래, 배수구와 불편한 곳을 준비하세요.</p></section>
+<section id="brief"><h2>욕실 리모델링 견적 요청서</h2><p><a href="https://wecocompany.com/bathroom-remodeling-guide.html#brief">홈페이지에서 항목을 골라 견적 요청서 만들기</a></p>
+<div class="brief-box" data-brief>
+<p data-intro>아파트 욕실 리모델링을 문의드립니다. [지역·평형]에 욕실은 [개수]개이며 [거주 중·입주 전]입니다. 가장 불편한 점은 [내용]입니다.</p>
+<ul><li>덧방 가능 여부와 철거가 필요한 범위</li><li>방수·배수 관련 현장 확인 항목</li><li>도기·수전·수납장 모델과 설치비</li><li>단수 시간과 화장실·샤워 사용 가능일</li></ul>
+</div></section>
+<section id="faq"><h2>자주 묻는 질문</h2><div class="faq"><h3>욕조를 빼고 샤워 공간만 만들 수 있나요?</h3><p>욕조가 가리던 벽과 바닥의 마감 상태, 배수 위치와 가림막 설치 가능 여부를 확인하세요. 철거 후 추가 마감이 필요할 때 적용할 단가도 함께 요청합니다.</p><h3>세면대와 수납장만 바꾸려면요?</h3><p>기존 가구 폭, 거울장 문이 열리는 방향, 벽에 남는 고정 흔적과 배관 위치를 사진으로 남기세요. 주변 타일까지 손봐야 하는지 확인하면 교체 범위를 좁힐 수 있습니다.</p></div></section>
+<nav class="related-guides" aria-label="관련 가이드"><strong>함께 확인할 안내</strong><a href="https://wecocompany.com/partial-home-interior-guide.html">대구 부분 인테리어 →</a><a href="https://wecocompany.com/old-apartment-remodeling-checklist.html">구축 아파트 철거 전 확인 →</a><a href="https://wecocompany.com/water-damage-restoration-interior.html">누수 후 마감 복구 →</a><a href="https://wecocompany.com/kitchen-remodeling-guide.html">주방 교체 범위 →</a></nav>
+<aside class="next-card"><h2>위코에 상담하기</h2><p>욕실 개수와 거주 여부부터 알려주세요. 필요한 디자인 범위와 현장에서 확인할 내용을 나눠볼 수 있습니다.</p></aside>
+</div></div>
+</article>]]></content:encoded>
 </item>
 <item>
-<title>주방 리모델링 비용 | 싱크대 교체·상판·주방 가구 견적 | 위코컴퍼니</title>
+<title>주방 리모델링 비용과 싱크대 교체 견적 | 위코컴퍼니</title>
 <link>https://wecocompany.com/kitchen-remodeling-guide.html</link>
 <guid isPermaLink="true">https://wecocompany.com/kitchen-remodeling-guide.html</guid>
 <pubDate>Mon, 14 Dec 2026 03:39:33 GMT</pubDate>
-<description>아파트 주방 인테리어 비용을 문짝·상판 부분 교체, 싱크대 전체 교체, 구조 변경으로 나눠 비교하세요. 냉장고와 식기세척기 치수, 수납과 설치비까지 견적에 반영하는 방법입니다.</description>
+<description>문짝·상판 교체와 주방 구조 변경의 견적을 비교하세요. 32평 아파트에 식기세척기를 넣을 때 필요한 공간과 수납도 살펴봅니다.</description>
+<content:encoded><![CDATA[<article>
+<header class="article-hero">
+<p class="eyebrow">KITCHEN</p>
+<h1>주방 리모델링, 싱크대만 바꿔도 될까요?</h1>
+<p class="lead">조리대가 좁아서인지, 서랍을 열면 냉장고 문과 부딪혀서인지부터 짚어보세요. 문짝 색을 바꾸는 일과 두 사람이 함께 요리할 자리를 만드는 일은 서로 다른 견적이 필요합니다.</p>
+<div class="meta"><span>위코컴퍼니</span><time datetime="2026-12-14">2026.12.14</time></div>
+</header>
+<div class="article-layout">
+<div class="article-body">
+<section id="plan"><h2>부엌 인테리어 비용은 어디서 달라지나요?</h2><p class="answer">현재 배치를 유지하면서 문짝이나 상판만 바꾸려면 기존 몸통의 습기와 변형, 새 부품과의 호환성을 먼저 확인합니다. 싱크대 위치까지 옮긴다면 가구 비용 외에 배관과 전기, 벽·바닥 복구 범위도 따로 물어보세요.</p></section>
+<section id="compare"><h2>싱크대 교체 범위별 견적 질문</h2>
+<div class="decision-table" role="region" tabindex="0" aria-label="싱크대 교체 범위별 견적 질문"><table aria-label="싱크대 교체 범위별 견적 질문"><thead><tr><th scope="col">범위</th><th scope="col">먼저 재는 곳</th><th scope="col">견적에 넣을 항목</th></tr></thead><tbody><tr><th scope="row">문짝 교체</th><td>문 크기와 개수, 경첩 위치</td><td>손잡이·경첩과 옆판 마감</td></tr><tr><th scope="row">상판 교체</th><td>전체 길이, 모서리, 싱크볼과 쿡탑 크기</td><td>철거, 타공, 수전과 싱크볼 재설치</td></tr><tr><th scope="row">가구 전체</th><td>상부장·하부장·키큰장 길이와 깊이</td><td>서랍 구성, 내부 부속, 운반·시공</td></tr><tr><th scope="row">배치 변경</th><td>냉장고 문과 식기세척기를 열었을 때 통로</td><td>배관·전기 이동, 기존 가구 자리 복구</td></tr></tbody></table></div><h3>같은 3m 싱크대라도 가격이 다른 이유</h3><p>가상의 견적에서 A는 하부장 3m와 상판을 묶어 240만 원, B는 상판을 빼고 1m당 65만 원을 제시했습니다. B의 상판이 60만 원이면 합계는 255만 원입니다. 이 숫자는 계산 예시입니다. 비교 전 상판 재료와 서랍 수, 기존 가구 철거비까지 맞춰보세요.</p></section>
+<section id="example"><h2>32평 아파트에서 식기세척기를 새로 넣는다면</h2><p>기존 싱크대 옆 서랍장을 빼고 식기세척기를 넣는다고 가정해 보세요. 설치 폭이 맞아도 문을 내렸을 때 맞은편 서랍이 안 열릴 수 있습니다. 평면도에 문이 열린 위치를 그리고 식기를 꺼내 찬장까지 옮기는 길을 표시합니다.</p><p>없어진 서랍에 있던 수저와 조리 도구를 어디에 둘지도 정하세요. 기존 수납을 옮기는 안과 아일랜드를 새로 만드는 안의 가구비를 따로 요청하면 필요한 공사를 고르기 쉽습니다.</p></section>
+<section id="brief"><h2>주방 리모델링 견적 요청서</h2><p><a href="https://wecocompany.com/kitchen-remodeling-guide.html#brief">홈페이지에서 항목을 골라 견적 요청서 만들기</a></p>
+<div class="brief-box" data-brief>
+<p data-intro>주방 리모델링을 문의드립니다. [평형] 아파트이며 [가전 모델]을 사용할 계획입니다. 기존 주방에서 [불편한 점]을 바꾸고 싶습니다.</p>
+<ul><li>싱크대 문짝·상판만 교체하는 안</li><li>가구 전체 교체와 수납 배치도</li><li>냉장고·식기세척기 설치 공간 확인</li><li>배관 이동과 벽·바닥 마감 복구비</li></ul>
+</div></section>
+<section id="faq"><h2>자주 묻는 질문</h2><div class="faq"><h3>아일랜드 식탁을 넣으면 수납이 늘까요?</h3><p>가구가 늘어도 통로가 좁아져 서랍을 끝까지 못 열면 쓰기 어렵습니다. 바닥에 예정 크기를 표시하고 의자를 뺀 상태에서 냉장고와 서랍을 열어보세요.</p><h3>입주 전 주방 견적에는 무엇을 보내나요?</h3><p>주방 양쪽 끝이 보이는 사진과 평면도, 유지할 가전의 모델명, 입주 예정일을 준비하세요. 이사 후 교체할 가전도 함께 적으면 빈틈과 간섭을 미리 검토하기 좋습니다.</p></div></section>
+<nav class="related-guides" aria-label="관련 가이드"><strong>함께 확인할 안내</strong><a href="https://wecocompany.com/30-pyeong-apartment-interior-guide.html">30평대 전체 견적 →</a><a href="https://wecocompany.com/partial-home-interior-guide.html">부분 인테리어 순서 →</a><a href="https://wecocompany.com/bathroom-remodeling-guide.html">욕실 공사와 일정 맞추기 →</a><a href="https://wecocompany.com/daegu-apartment-interior.html">대구 아파트 사례 →</a></nav>
+<aside class="next-card"><h2>위코에 상담하기</h2><p>주방 사진과 그대로 쓸 가전만 정리해도 첫 상담을 시작할 수 있습니다.</p></aside>
+</div></div>
+</article>]]></content:encoded>
 </item>
 <item>
 <title>식당 메뉴 컨설팅·신메뉴 개발 | 기존 메뉴 개선·레시피 표준화 | 위코컴퍼니</title>
@@ -249,7 +387,7 @@
 <item><title>20평·24평·25평 아파트 인테리어 | 수납·견적 준비 — 위코컴퍼니</title><link>https://wecocompany.com/20-pyeong-apartment-interior-guide.html</link><guid>https://wecocompany.com/20-pyeong-apartment-interior-guide.html</guid><pubDate>Fri, 02 Oct 2026 09:00:00 GMT</pubDate><description>20평·24평·25평 아파트 인테리어와 리모델링 상담 준비. 가구 실측, 수납·생활 동선, 전체와 부분공사 선택 및 견적 비교 항목을 정리합니다.</description></item>
 <item><title>40평 아파트 인테리어·리모델링 | 공간별 예산·동선 계획 — 위코컴퍼니</title><link>https://wecocompany.com/40-pyeong-apartment-interior-guide.html</link><guid>https://wecocompany.com/40-pyeong-apartment-interior-guide.html</guid><pubDate>Fri, 02 Oct 2026 09:00:00 GMT</pubDate><description>40평대 아파트 인테리어와 리모델링 준비. 가족별 방 활용, 주방·욕실·수납 범위, 공간별 견적과 공정·입주 일정 비교를 안내합니다.</description></item>
 <item><title>대구 부분 인테리어 | 욕실·주방 리모델링 견적 준비 — 위코컴퍼니</title><link>https://wecocompany.com/partial-home-interior-guide.html</link><guid>https://wecocompany.com/partial-home-interior-guide.html</guid><pubDate>Fri, 02 Oct 2026 09:00:00 GMT</pubDate><description>대구 아파트 부분 인테리어와 욕실·주방 리모델링 견적 준비. 화장실 기구 교체와 방수·철거 공사, 주방 가구 교체와 설비 이동 범위를 비교하세요.</description></item>
-<lastBuildDate>Mon, 14 Dec 2026 03:40:28 GMT</lastBuildDate>
+<lastBuildDate>Mon, 14 Dec 2026 12:37:59 GMT</lastBuildDate>
 <item><title>누수복구 인테리어 | 천장·도배·바닥 복구 상담</title><link>https://wecocompany.com/water-damage-restoration-interior.html</link><guid>https://wecocompany.com/water-damage-restoration-interior.html</guid><pubDate>Fri, 02 Oct 2026 06:50:45 GMT</pubDate><description>누수 원인 수리와 실내 마감 복구를 구분하고, 아파트 천장·벽지·장판·마루의 복구 범위와 견적 준비를 정리합니다.</description></item>
 <item><title>아파트 인테리어·주택 인테리어 | 평형별 사례와 리모델링 — 위코컴퍼니</title><link>https://wecocompany.com/residential.html</link><guid>https://wecocompany.com/residential.html</guid><description>21평·30평 아파트 인테리어 사례를 보고, 20평대부터 40평대까지 평형별 공사 범위를 살펴보세요. 구축 아파트, 단독주택과 구옥 리모델링의 견적 준비도 안내합니다.</description></item>
 <item><title>대구 아파트 인테리어 | 21평·30평 사례와 구축 리모델링 — 위코컴퍼니</title><link>https://wecocompany.com/daegu-apartment-interior.html</link><guid>https://wecocompany.com/daegu-apartment-interior.html</guid><description>대구 아파트 인테리어를 준비한다면 21평·30평 사례를 보고 현관 수납과 거실 배치를 비교해 보세요. 구축 아파트 리모델링과 전체·부분 공사 견적 준비를 안내합니다.</description>

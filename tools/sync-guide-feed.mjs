@@ -1,4 +1,4 @@
-// Regenerate only existing full-text feed entries; publication dates and GUIDs stay unchanged.
+// Publish project briefs and refresh existing full-text entries without changing GUIDs or publication dates.
 import {readFileSync,writeFileSync} from 'node:fs';
 const read = file => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
 const origin = 'https://wecocompany.com/';
@@ -11,10 +11,24 @@ for (const file of files) {
   // The page's outer article may contain nested articles. Match until main ends, not first </article>.
   const start = html.indexOf('<article>'), end = html.lastIndexOf('</article>');
   if(start < 0 || end < start) throw new Error(`Missing article: ${file}`);
-  const article = html.slice(start, end + '</article>'.length)
+  const hasBrief = html.includes('class="brief-box" data-brief');
+  let article = html.slice(start, end + '</article>'.length)
     // Keep the worked examples in RSS without nonfunctional input fields.
     .replace(/<div class="pair-quote" data-quote-pair hidden>[\s\S]*?<\/button><\/div>/g, '')
     .replace(/\b(href|src)="([^"]+)"/g, (_, attribute, url) => `${attribute}="${new URL(url, origin + file).href}"`);
+  if (hasBrief) {
+    // RSS readers can't run the brief builder. Keep the static checklist and link to the live form.
+    article = article
+      .replace(/<div class="menu-consult-actions"[^>]*>[\s\S]*?<\/div>/g, '')
+      .replace(/<nav class="(?:hero-shortcuts|toc)"[^>]*>[\s\S]*?<\/nav>/g, '')
+      .replace(/(<section id="brief"><h2>.*?<\/h2>)\s*<p>.*?<\/p>/,
+        '$1<p><a href="' + origin + file + '#brief">홈페이지에서 항목을 골라 견적 요청서 만들기</a></p>')
+      .replace(/<fieldset hidden>[\s\S]*?<\/fieldset>\s*<div data-output hidden>[\s\S]*?<\/div>\s*<noscript>([\s\S]*?)<\/noscript>/, '$1')
+      .replace(/<\/?details>/g, '').replace(/<(\/?)summary>/g, '<$1h3>')
+      .replace(/<br>/g, ' ').replace(/\n{2,}/g, '\n');
+    if (/<(?:input|button|textarea|noscript|fieldset)\b/.test(article) || !article.includes('<ul>'))
+      throw new Error('Invalid static checklist: ' + file);
+  }
   let count = 0;
   feed = feed.replace(/<item>[\s\S]*?<\/item>/g, item => {
     if (!item.includes(`<link>${origin}${file}</link>`)) return item;
@@ -25,7 +39,10 @@ for (const file of files) {
     if (!title || !description) throw new Error(`Missing metadata: ${file}`);
     item = item.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeXml(title)}</title>`)
       .replace(/<description>[\s\S]*?<\/description>/, `<description>${escapeXml(description)}</description>`);
-    if(!item.includes('<content:encoded>')) return item; // Keep summary-only entries summary-only.
+    if(!item.includes('<content:encoded>')) {
+      if (!hasBrief) return item;
+      item = item.replace('</item>', '<content:encoded></content:encoded>\n</item>');
+    }
     return item.replace(/<content:encoded>[\s\S]*?<\/content:encoded>/, `<content:encoded><![CDATA[${article}]]></content:encoded>`);
   });
   if(count !== 1) throw new Error(`Expected one feed item: ${file}`);

@@ -17,6 +17,15 @@ for (const slug of urls) {
   for (const set of ['rss.xml','sitemap.xml','llms.txt'])assert.ok(read(set).includes(url));
   assert.equal(read('sitemap.xml').split('<loc>'+url+'</loc>').length,2);
   assert.equal(read('rss.xml').split('<link>'+url+'</link>').length,2);
+  const item = read('rss.xml').match(/<item>[\s\S]*?<\/item>/g).find(entry => entry.includes('<link>'+url+'</link>'));
+  const body = item.match(/<content:encoded><!\[CDATA\[([\s\S]*?)\]\]><\/content:encoded>/)?.[1];
+  assert.ok(body && body.includes('href="'+url+'#brief"'), file+' RSS brief link');
+  assert.doesNotMatch(body, /<(?:input|button|textarea|noscript|script|fieldset)\b/);
+  for (const id of ['plan','compare','example','brief','faq']) assert.ok(body.includes('id="'+id+'"'), file+' RSS '+id);
+  for (const [,value] of h.matchAll(/<input type="checkbox" value="([^"]+)"/g))
+    assert.ok(body.includes('<li>'+value+'</li>'), file+' RSS checklist');
+  for (const [,href] of body.matchAll(/\b(?:href|src)="([^"]+)"/g))
+    assert.equal(new URL(href).origin, new URL(url).origin, file+' RSS link');
   for(const location of ['service-hero','guide-brief','service-end']){
     const links=h.match(/<a [^>]*>/g).filter(s=>s.includes('data-consult-placement="'+location+'"'));
     assert.equal(links.length,2);
