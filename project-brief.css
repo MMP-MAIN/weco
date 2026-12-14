@@ -1,0 +1,18 @@
+.article-hero h1{font-size:clamp(32px,5.1vw,64px);line-height:1.16;text-wrap:balance}
+.article-hero .lead{max-width:745px}
+.article-hero .hero-shortcuts{margin:12px 0}
+.article-layout{margin-top:48px}
+.article-body h2{font-size:clamp(25px,3.6vw,34px);text-wrap:pretty}
+.article-body .decision-table :is(td,th){overflow-wrap:anywhere;word-break:normal}
+.article-body .decision-table table{font-size:clamp(14px,1.45vw,16px)}
+.article-body .decision-table th:first-child{width:23%}
+.brief-box{padding:clamp(16px,4vw,30px);background:#fffdf7;border:1px solid var(--line);border-radius:8px}
+.brief-box fieldset{padding:0;margin:16px 0;border:0;min-inline-size:0}
+.brief-box legend{font-weight:700;margin-bottom:8px}
+.brief-box label{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid #dedbd1;cursor:pointer;padding:10px 0;line-height:1.5}
+.brief-box input{flex:0 0 20px;height:20px;margin:0;accent-color:var(--green)}
+.brief-box textarea{width:100%;min-height:225px;font:inherit;font-size:16px;line-height:1.7;color:#222;background:#f5f3ed;padding:14px;border:1px solid #aaa59c;resize:vertical}
+.brief-box button,.article-body a.sheet-link{display:inline-flex;align-items:center;padding:10px 16px;min-height:46px;border:0;border-radius:5px;color:white;background:var(--green);font:inherit;font-size:16px;text-decoration:none;cursor:pointer}
+.brief-box [role=status]{display:block;font-size:15px;color:var(--green)}
+.brief-box :focus-visible,.sheet-link:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(max-width:780px){.article-layout .toc{display:none}.article-layout{margin-top:30px}.article-hero .hero-shortcuts{gap:0 15px}.article-body section{margin-bottom:48px}.brief-box textarea{min-height:290px}}

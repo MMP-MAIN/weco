@@ -18,7 +18,7 @@ for(const [file,[id,...terms]] of Object.entries(pages)){
  assert.ok(html.includes('content="index,follow,max-image-preview:large"'),file);
  assert.ok(html.includes('rel="canonical" href="'+base+file+'"'),file);
  assert.ok(html.includes('property="og:url" content="'+base+file+'"'),file);
- assert.equal((html.match(/<details>/g)||[]).length,3,file);
+ assert.equal((html.match(/<details>/g)||[]).length,id==='house-remodeling'?5:3,file);
  assert.ok(html.includes('2026-10-02'),file);
  for(const term of terms)assert.ok(html.includes(term),file+': '+term);
  const schemas=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
