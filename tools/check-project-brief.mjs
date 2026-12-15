@@ -7,6 +7,10 @@ for (const slug of urls) {
   const file=slug+'.html', url='https://wecocompany.com/'+file, h=read(file);
   const [a,b]=[...h.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
   assert.equal(a.mainEntityOfPage,url);
+  assert.equal(a.author['@id'],'https://wecocompany.com/#organization');
+  assert.equal(a.publisher['@id'],a.author['@id']);
+  assert.equal(a.isPartOf['@id'],'https://wecocompany.com/#website');
+  assert.ok(read('daegu-interior-space-branding.html').includes('href="'+file+'"'));
   assert.equal(b.itemListElement.at(-1).item,url);
   assert.ok(h.includes('<title>'+a.headline+' | 위코컴퍼니</title>'));
   assert.ok(h.includes('name="description" content="'+a.description+'"'));

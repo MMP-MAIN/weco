@@ -2,6 +2,15 @@ User-agent: *
 Allow: /
 
 # AI search crawlers. These rules make the search/citation intent explicit.
+User-agent: ExaSearchBot
+Allow: /
+
+User-agent: Meta-WebIndexer
+Allow: /
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+
 User-agent: OAI-SearchBot
 Allow: /
 

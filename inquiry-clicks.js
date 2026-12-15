@@ -25,6 +25,8 @@
       label = /(^|\.)(blog|cafe)\.naver\.com$/.test(source) ? '네이버 블로그·카페' :
         /(^|\.)(map|place|pcmap|m\.place)\.naver\.com$/.test(source) ? '네이버 지도·플레이스' : '네이버';
     } else if (source === 'google') label = '구글';
+    else if (source === 'pickle.com' || source === 'pickle') label = '피클';
+    else if (source === 'muse.ai' || source === 'muse') label = '뮤즈';
     else if (source === 'instagram' || /(^|\.)instagram\.com$/.test(source)) label = '인스타그램';
     else if (source === 'direct') label = '직접 방문 또는 경로 미확인';
     else if (source === 'unknown') label = '경로 미확인';

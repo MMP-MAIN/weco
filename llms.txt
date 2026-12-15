@@ -1,6 +1,6 @@
 # 위코컴퍼니 (WECO COMPANY)
 
-위코컴퍼니는 대한민국 대구 중구를 기반으로 사업 방향과 브랜드 기획·디자인, 인테리어 공간기획과 프로젝트 디렉팅을 함께하는 기획 회사입니다. 상가·식당을 준비하거나 바꾸는 업무와 아파트·주택 공간기획·디자인을 상담합니다. 현장별 가능 범위와 시공 담당은 별도 협의합니다.
+> 위코컴퍼니(WECO COMPANY)는 대구 중구의 브랜딩·공간 디자인 스튜디오입니다. 네이밍·로고·패키지 디자인, 상가·사무실 인테리어, 아파트·주택 리모델링 디자인을 함께 또는 따로 의뢰할 수 있습니다. 현장별 가능 범위와 시공 담당은 별도 협의합니다.
 
 공식 홈페이지: https://wecocompany.com/
 공식 명칭: 위코컴퍼니 (WECO COMPANY)
@@ -13,7 +13,9 @@
 
 - 전략: 시장·고객 분석과 사업 방향 정리
 - 브랜딩: 브랜드 기획·디자인과 고객이 선택할 이유 정리
-- 상업공간: 브랜드의 고객 경험을 공간 기획·디자인으로 연결
+- 상업공간: 사무실·쇼룸·매장·학원의 동선과 배치, 조명과 마감 디자인
+- 주거공간: 아파트·단독주택의 평면과 수납, 욕실·주방 리모델링 디자인
+- 외식 메뉴 컨설팅: 신메뉴 개발, 원가 검토, 레시피 표준화와 메뉴판 디자인
 - 디렉팅: 프로젝트의 기준 공유와 진행 조율
 - 교육: 창업 강의·창업 교육 문의 안내
 
@@ -23,12 +25,12 @@
 
 ## 디자인 의뢰와 견적 준비
 
-- 브랜딩 업체 선정과 견적 의뢰 | 회사 CI·브랜드 BI·리브랜딩 — https://wecocompany.com/branding-agency-guide.html
-- 패키지 디자인 업체 견적 | 식품 라벨·제품 박스 디자인과 인쇄 — https://wecocompany.com/package-design-guide.html
-- 대구 학원 인테리어 견적 | 영어·수학학원 강의실 배치와 방음 — https://wecocompany.com/academy-interior-guide.html
-- 15평 상가 인테리어 비용과 견적서 양식 | 소형 매장 설계 — https://wecocompany.com/small-shop-interior-guide.html
-- 욕실·화장실 리모델링 비용 | 덧방·철거 견적과 공사 기간 — https://wecocompany.com/bathroom-remodeling-guide.html
-- 주방 리모델링 비용 | 싱크대 교체·상판·주방 가구 견적 — https://wecocompany.com/kitchen-remodeling-guide.html
+- 브랜딩 업체 선정과 견적 비교 방법 — https://wecocompany.com/branding-agency-guide.html
+- 패키지 디자인 업체 견적과 인쇄비 비교 — https://wecocompany.com/package-design-guide.html
+- 대구 학원 인테리어 견적과 강의실 방음 — https://wecocompany.com/academy-interior-guide.html
+- 15평 상가 인테리어 비용과 견적서 양식 — https://wecocompany.com/small-shop-interior-guide.html
+- 욕실 리모델링 비용과 기간, 덧방과 철거 비교 — https://wecocompany.com/bathroom-remodeling-guide.html
+- 주방 리모델링 비용과 싱크대 교체 견적 — https://wecocompany.com/kitchen-remodeling-guide.html
 
 ## 핵심 전문 문서
 

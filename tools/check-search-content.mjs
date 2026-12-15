@@ -63,6 +63,14 @@ for (const file of readdirSync(root).filter((name) => name.endsWith('.html') && 
   for (const match of html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) JSON.parse(match[1]);
 }
 for (const file of regions) {
+  // The Daegu company guide covers both commercial and residential projects.
+  if (file === 'daegu-interior-space-branding.html') {
+    const guide = read(file);
+    assert.ok(guide.includes('href="residential.html"') && guide.includes('아파트·주택'));
+    assert.ok(guide.includes('href="daegu-commercial-interior.html"') && guide.includes('상가·사무실'));
+    assert.ok(guide.includes('시공 담당과 공사 계약 범위는 현장별로 협의'));
+    continue;
+  }
   assert.doesNotMatch(read(file), /주거|아파트|주택|RESIDENTIAL/i, `${file}: obsolete residential positioning`);
 }
 for (const file of marketingPages) {

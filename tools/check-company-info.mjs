@@ -26,6 +26,16 @@ for (const path of pages) {
 }
 
 const primary = organization('index.html');
+for (const {itemOffered} of primary.hasOfferCatalog.itemListElement) {
+  assert.equal(itemOffered.provider?.['@id'], primary['@id']);
+  const link = new URL(itemOffered.url);
+  assert.equal(link.origin, origin);
+  const target = read(link.pathname.slice(1) || 'index.html');
+  if (link.hash) assert.ok(target.includes('id="' + link.hash.slice(1) + '"'));
+}
+for (const bot of ['ExaSearchBot','Meta-WebIndexer','Meta-ExternalFetcher']) {
+  assert.ok(read('robots.txt').includes('User-agent: ' + bot + '\nAllow: /'));
+}
 for (const path of ['index.html', 'en.html', 'vi.html']) {
   const org = organization(path);
   assert.ok(org, `${path}: company record`);
@@ -38,7 +48,7 @@ for (const path of ['index.html', 'en.html', 'vi.html']) {
   assert.deepEqual(org.address, primary.address, `${path}: address`);
   assert.ok(!Object.hasOwn(org, 'email'), `${path}: project inquiries go through the form`);
   assert.deepEqual(org.sameAs, primary.sameAs, `${path}: official profiles`);
-  assert.equal(org.hasOfferCatalog.itemListElement.length, path === 'index.html' ? 6 : 4, `${path}: listed WECO service areas`);
+  assert.equal(org.hasOfferCatalog.itemListElement.length, path === 'index.html' ? 7 : 4, `${path}: listed WECO service areas`);
   assert.doesNotMatch(JSON.stringify(org.hasOfferCatalog), /marketing|마케팅/i, `${path}: marketing stays external`);
 }
 for (const path of ['en.html', 'vi.html']) {

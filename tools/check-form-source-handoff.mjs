@@ -15,6 +15,19 @@ function visit(path, referrer = '', stores = {}, journey = true) {
   vm.runInNewContext(code('inquiry-clicks.js'),env);
   return {link,window,events,handlers,record:()=>new URL(link.href).searchParams.get(entry)};
 }
+for (const [domain, label] of [['pickle.com', '피클'], ['muse.ai', '뮤즈']]) {
+  const session = {};
+  const first = visit('/branding-agency-guide.html', 'https://www.'+domain+'/private-chat?query=sensitive',session);
+  const next = visit('/', 'https://wecocompany.com/branding-agency-guide.html',session);
+  assert.equal(first.window.WECO_JOURNEY.analytics().traffic_source, domain);
+  assert.equal(first.window.WECO_JOURNEY.analytics().traffic_medium, 'ai-assistant');
+  assert.doesNotMatch(JSON.stringify(first.window.WECO_JOURNEY.context()),/private-chat|sensitive/);
+  assert.ok(next.record().includes('이번 방문: '+label+' ['+domain+' / ai-assistant]'));
+  assert.ok(!visit('/','https://'+domain+'.example/').record().includes(label));
+  assert.ok(!visit('/','https://fake'+domain+'/').record().includes(label));
+  assert.ok(!visit('/','').record().includes(label));
+  assert.ok(visit('/?utm_source=naver&utm_medium=organic','https://'+domain+'/').record().includes('네이버 [naver / organic]'));
+}
 const stores={};
 let y=visit('/?utm_source=youtube&utm_medium=organic_social&utm_campaign=jangsa_space&utm_content=profile_consult', '', stores);
 assert.match(y.record(),/이번 방문: 유튜브 \[youtube \/ organic_social\]/);

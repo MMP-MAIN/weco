@@ -32,8 +32,10 @@
   }
   var ref = document.referrer ? url(document.referrer) : null;
   var external = Boolean(ref && !own(ref.hostname));
+  // Use only a known referring domain. App visits without evidence stay unattributed.
+  var agentDomain = external && ref.hostname.match(/(?:^|\.)(pickle\.com|muse\.ai)$/i);
   // Referrer queries can contain search words or personal data: retain only host/path.
-  var referrer = external ? ref.origin + path(ref.href) : '';
+  var referrer = agentDomain ? 'https://' + agentDomain[1] : external ? ref.origin + path(ref.href) : '';
   var query = new URLSearchParams(location.search);
   var campaign = {
     source: clean(query.get('utm_source')),
@@ -47,6 +49,7 @@
   function inferred() {
     var host = ref ? ref.hostname.toLowerCase() : '';
     if (external) {
+      if (agentDomain) return [agentDomain[1], 'ai-assistant'];
       if (/^(?:m\.)?search\.naver\.com$/.test(host)) return ['naver', 'organic'];
       if (/^(?:(?:www|m)\.)?google\.[a-z.]+$/.test(host)) return ['google', 'organic'];
       if (/^(?:www\.)?bing\.com$/.test(host)) return ['bing', 'organic'];
