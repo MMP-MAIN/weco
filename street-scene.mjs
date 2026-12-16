@@ -1,5 +1,5 @@
 // Orthographic street. All artwork is drawn locally, with photos loaded on demand.
-export function mountStreet(desktop) {
+export function mountStreet() {
 const hero=document.querySelector('.studio-cover')
 const headline=hero.querySelector('#companyHeadline')
 const original=Array.from(headline.childNodes)
@@ -31,7 +31,7 @@ root.innerHTML=`<div class="ws-site">
       <div class="scroll"><span>↓</span> 스크롤</div>
     </div>
     <div class="room" role="region" hidden aria-label="공간 둘러보기">
-      <img class="inside" alt="" decoding="async">
+      <img class="inside" draggable="false" alt="" decoding="async">
       <div class="shade"></div>
       <button type="button" class="out">←　거리로 돌아가기</button>
       <div class="street-project"><small></small><h2></h2><a class="ask" href="#contact" data-conversion="external_inquiry_form" data-consult-placement="street-detail" target="_blank" rel="noopener noreferrer">상담 신청 <span>↗</span></a><a class="guide">공간 가이드 ↗</a></div>
@@ -45,6 +45,7 @@ const q=s=>root.querySelector(s),all=s=>Array.from(root.querySelectorAll(s))
 const canvas=q('canvas'),c=canvas.getContext('2d'),scene=q('.scene'),range=q('input[type=range]'),steps=all('.steps button'),play=q('.play'),room=q('.room')
 const names=['고기집','와인바','쇼룸','미용실','사무실','주택'],modes=['RESTAURANT','WINE BAR','SHOWROOM','HAIR SALON','OFFICE','RESIDENCE']
 const narrow=matchMedia('(prefers-reduced-motion: reduce)')
+const compact=matchMedia('(max-width: 980px), (pointer: coarse)')
 const config={duration:12,angle:23,trees:true,night:true}
 let W,H,D,S,ox,oy,ax,az,bx,bz,by,p=.081,target=p,night=0,sky,ink,turn=0,look=0,running=!narrow.matches,frame=0,last=0,view=-1,hover=-1,wait=0,visible=true,mounted=false
 const PI=Math.PI,cl=x=>Math.min(1,Math.max(0,x)),mix=(x,y,a)=>x+(y-x)*a,sm=t=>t*t*(3-2*t),at=(a,b,t=p)=>sm(cl((t-a)/(b-a))),rgba=(r,g,b,a)=>'rgba('+r+','+g+','+b+','+a+')'
@@ -82,7 +83,7 @@ const lots=[
  [5.55,5.2,-.12,5.38,3,3,'#555b59','#404947','#303839','#45494b','STUDIO'],
  [11.54,4.37,-.74,4.4,2.7,2,'#ece6d9','#c9c5bf','#999895','#4a5052','']
 ]
-const spots=lots.map((l,i)=>{const b=document.createElement('button');b.innerHTML='<b aria-hidden="true">+</b><em>'+names[i]+'</em>';b.setAttribute('aria-label',names[i]+' 보기');q('.spots').append(b);b.onclick=()=>open(i);b.onpointerenter=()=>{hover=i;kick()};b.onpointerleave=()=>{hover=-1;kick()};return b})
+const spots=lots.map((l,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<b aria-hidden="true">+</b><em>'+names[i]+'</em>';b.setAttribute('aria-label',names[i]+' 보기');q('.spots').append(b);b.onclick=()=>open(i);b.onpointerenter=()=>{hover=i;kick()};b.onpointerleave=()=>{hover=-1;kick()};return b})
 let zoom=0,aim=0,lotIndex=2,siteX=-2.64,siteH=2.53,siteZ=0
 const zoomBar=q('.zoomBar'),closer=q('.closer'),zone=q('.zone'),district=q('.district')
 // Keep the return button below the fixed header when entering from a partial scroll.
@@ -93,6 +94,7 @@ function alignStreet(){
 }
 function centerOn(i){
  alignStreet()
+ if(p<.82)p=target=.82
  lotIndex=(i+6)%6
  zone.textContent=names[lotIndex]+' 실내 보기 ↗'
  district.textContent='0'+(lotIndex+1)+' / 06'
@@ -680,18 +682,20 @@ function draw(){
  seed=3143
  p=cl(p)
  night=config.night?at(.825,.985):0
- const tilt=at(.056,.32),small=W<620
+ const tilt=at(.056,.32),wide=W/H>1.82&&H<390,small=W<=640&&!wide
  sky=tint('#f8f8f5','#202b3b')
  ink=tint('#171817','#f7f5ed',night>.52?1:0)
  c.setTransform(D,0,0,D,0,0)
  rect(0,0,W,H,grad(0,0,W*.22,H,sky,tint('#efefeb','#3b4859'),tint('#f7f7f4','#212b37')))
- const rise=at(.18,.63),a=mix(mix(12,config.angle+3.7*(1-rise)-4*at(.65,1),tilt)+turn*3,6,zoom)*PI/180,b=mix(78-51*tilt+2*rise-6*at(.53,.84),11,zoom)*PI/180
- S=mix(Math.min(W/41.4,H/22.4)*(.806+.194*tilt),Math.min(W/8.7,H/7.85),zoom)
- ox=W*(.514-.015*tilt)
- oy=(small?H*.70:H*.643)+S*(.51*rise-.55)+S*(1-tilt)*.85
+ const rise=at(.18,.63),a=mix(mix(12,(small?34:config.angle)+3.7*(1-rise)-4*at(.65,1),tilt)+turn*3,6,zoom)*PI/180,b=mix(78-51*tilt+2*rise-6*at(.53,.84)+(small?8*tilt:0),11,zoom)*PI/180
+ const overview=small?Math.min(W/38.4,H/33):Math.min(W/41.4,H/22.4)
+ const closeup=small?Math.min(W/7.15,H/9.6):Math.min(W/8.7,H/7.85)
+ S=mix(overview*(.806+.194*tilt),closeup,zoom)
+ ox=W*(wide?.565:.514-.015*tilt)
+ oy=(small?H*.655:H*.643)+S*(.51*rise-.55)+S*(1-tilt)*.85
  ax=S*Math.cos(a);az=S*Math.sin(a);bx=-az*Math.sin(b);bz=ax*Math.sin(b);by=S*Math.cos(b)
  ox=mix(ox,W*.5-ax*siteX-az*siteZ,zoom)
- oy=mix(oy,H*.49-bx*siteX+by*siteH-bz*siteZ,zoom)
+ oy=mix(oy,H*(small?.46:.49)-bx*siteX+by*siteH-bz*siteZ,zoom)
  q('.copy').style.opacity=q('.meter').style.opacity=cl(1-zoom*4)
  grid()
  const k=at(.11,.23)
@@ -706,7 +710,7 @@ function draw(){
  let k=at(.737+i*.006,.79+i*.006)
  b.hidden=k<.1||zoom>.09;b.style.opacity=k;b.style.left=pt[0]+'px';b.style.top=(pt[1]-9*(1-k))+'px'
  })
- closer.hidden=p<.79||zoom>.05||aim===1;zoomBar.hidden=zoom<.55
+ closer.hidden=(!compact.matches&&p<.79)||zoom>.05||aim===1;zoomBar.hidden=zoom<.55
  let index=p<.157?0:p<.428?1:p<.6?2:p<.878?3:4
  q('.meter b').textContent='0'+(index+1)
  steps.forEach((b,i)=>b.setAttribute('aria-current',String(index===i)))
@@ -715,7 +719,9 @@ function draw(){
 }
 function resize(){
  if(!mounted)return
- W=scene.clientWidth;H=scene.clientHeight;D=Math.min(window.devicePixelRatio||1,2,3000/W)
+ const width=scene.clientWidth,height=scene.clientHeight
+ if(!width||!height)return
+ W=width;H=height;D=Math.min(window.devicePixelRatio||1,2,3000/W)
  canvas.width=W*D;canvas.height=H*D;draw()
 }
 let activeIcon=-1
@@ -733,15 +739,15 @@ function loop(now){
 function animate(now){
  frame=0
  if(!mounted||!visible||document.hidden||!room.hidden)return
- if(last&&now-last<24){kick();return}
+ if(last&&now-last<(compact.matches?31:24)){kick();return}
  const dt=last?Math.min(.062,(now-last)/1000):0
  last=now
  if(running){
  if(wait>0)wait-=dt
  else{
  const before=p
- p=target=cl(p+dt/config.duration)
- if(before<.821&&p>=.821)wait=1.7
+ p=target=cl(p+dt/(compact.matches?7.5:config.duration))
+ if(before<.821&&p>=.821)wait=compact.matches?1:1.7
  if(p===1){running=false;icon();}
  }
  }else{
@@ -768,7 +774,7 @@ play.onclick=()=>{
 }
 
 scene.addEventListener('wheel',e=>{
- if(narrow.matches||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||window.scrollY>5||!e.deltaY||!room.hidden)return
+ if(compact.matches||narrow.matches||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||window.scrollY>5||!e.deltaY||!room.hidden)return
  if(aim===1){e.preventDefault();resetZoom();return}
  if((target>=1&&e.deltaY>0)||(target<=0&&e.deltaY<0))return
  e.preventDefault();go(target+Math.min(.18,Math.max(-.18,e.deltaY*(e.deltaMode?16:1)/940)))
@@ -787,22 +793,52 @@ function pick(e){
   return hit
  })
 }
-let dragging
-canvas.onpointerdown=e=>{if(e.button!==0)return;dragging={x:e.clientX,start:p};canvas.setPointerCapture(e.pointerId)}
+// The browser owns vertical scrolling and pinch zoom. Only claim horizontal movement.
+function swipeSurface(el, isPhoto){
+ let drag=null
+ el.addEventListener('pointerdown',e=>{
+   if(!e.isPrimary){drag=null;return}
+   if(e.button!==0||e.target.closest('a,button,input'))return
+   drag={id:e.pointerId,x:e.clientX,y:e.clientY,start:p,kind:isPhoto?'photo':aim?'zoom':'street',axis:null}
+   el.setPointerCapture(e.pointerId)
+ })
+ el.addEventListener('pointermove',e=>{
+   if(!drag||drag.id!==e.pointerId)return
+   const dx=e.clientX-drag.x,dy=e.clientY-drag.y
+   if(!drag.axis){
+     if(Math.max(Math.abs(dx),Math.abs(dy))<7)return
+     drag.axis=Math.abs(dx)>1.2*Math.abs(dy)?'x':'y'
+   }
+   if(drag.axis==='x'&&drag.kind==='street')go(drag.start+dx/(W*.69),true)
+ })
+ el.addEventListener('pointerup',e=>{
+   if(!drag||drag.id!==e.pointerId)return
+   const state=drag;drag=null
+   const dx=e.clientX-state.x,dy=e.clientY-state.y
+   if(state.axis==='y'||Math.abs(dy)>Math.max(8,Math.abs(dx)))return
+   if(Math.abs(dx)>32&&state.kind!=='street'){
+     const direction=dx<0?1:-1
+     if(isPhoto)open(view+direction)
+     else centerOn(lotIndex+direction)
+     return
+   }
+   if(isPhoto||state.axis||Math.abs(dx)>7)return
+   const i=pick(e)
+   if(i>=0){if(aim&&i===lotIndex)open(i);else centerOn(i)}
+ })
+ const cancel=e=>{if(drag?.id===e.pointerId)drag=null}
+ el.addEventListener('pointercancel',cancel)
+ el.addEventListener('lostpointercapture',cancel)
+}
+swipeSurface(canvas,false)
+swipeSurface(room,true)
 canvas.onpointermove=e=>{
- if(!dragging){
+ if(e.pointerType!=='mouse'||e.buttons)return
  const i=pick(e)
  canvas.style.cursor=i<0?'ew-resize':'pointer'
  if(hover!==i){hover=i;kick()}
- }
- if(dragging){let d=e.clientX-dragging.x;if(Math.abs(d)>3)go(dragging.start+d/(W*.69),true)}
- else if(!narrow.matches&&e.pointerType==='mouse'&&!aim){look=(e.offsetX/W-.5)*2;kick()}
+ if(!narrow.matches&&!aim){look=(e.offsetX/W-.5)*2;kick()}
 }
-canvas.onpointerup=e=>{
- if(dragging&&Math.abs(e.clientX-dragging.x)<4){const i=pick(e);if(i>=0){if(aim===1&&i===lotIndex)open(i);else centerOn(i)}}
- dragging=null
-}
-canvas.onpointercancel=()=>dragging=null
 canvas.onpointerleave=()=>{look=0;hover=-1;kick()}
 const photo=q('.inside')
 const photos=[
@@ -823,6 +859,7 @@ function open(i){
  room.hidden=false
  scene.inert=q('.track').inert=true
  const [file,guide,topic]=photos[view]
+ photo.getAnimations?.().forEach(animation=>animation.cancel())
  photo.src='images/'+file
  photo.alt=names[view]+' 공간 디자인'
  q('.street-project .ask').href=hero.querySelector('.hero-primary-action').href.split('?')[0]
@@ -833,14 +870,18 @@ function open(i){
  if(fresh){
  let [u,v]=aim?['50%',String(H/2)]:[spots[view].style.left,spots[view].style.top]
  const center=u+' '+parseFloat(v||'100')+'px'
- fx(room,[{clipPath:'circle(0% at '+center+')'},{clipPath:'circle(155% at '+center+')'}],780)
+ // Keep the mobile back button and consultation links tappable from the first frame.
+ if(compact.matches)fx(room,[{opacity:.28},{opacity:1}],210)
+ else fx(room,[{clipPath:'circle(0% at '+center+')'},{clipPath:'circle(155% at '+center+')'}],780)
  q('.out').focus({preventScroll:true})
  }
- fx(photo,[{transform:'scale(1.17)',opacity:.42},{transform:'scale(1)',opacity:1}],870)
+ fx(photo,[{transform:'scale(1.17)',opacity:.42},{transform:'scale(1)',opacity:1}],compact.matches?470:870)
 
 }
 function closeRoom(resume=false){
+ room.getAnimations?.().forEach(animation=>animation.cancel())
  room.hidden=true;scene.inert=q('.track').inert=false
+ if(!resume&&aim&&view>=0&&view!==lotIndex)centerOn(view)
  view=-1;look=0;last=0;kick()
  if(resume)return
  alignStreet()
@@ -875,7 +916,7 @@ function disable(){
  canvas.width=canvas.height=0
 }
 function sync(){
- if(!desktop.matches){disable();return}
+
  if(mounted||!getComputedStyle(root).getPropertyValue('--street-ready'))return
  try {
    mounted=true
@@ -889,8 +930,13 @@ function sync(){
  } catch(error){disable();console.warn('Street initialization failed',error)}
 }
 new ResizeObserver(resize).observe(scene)
-new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;last=0;if(visible)kick()}).observe(root)
-desktop.addEventListener('change',sync)
+new IntersectionObserver(entries=>{
+ visible=entries[0].isIntersecting
+ root.classList.toggle('street-in-view',visible)
+ last=0
+ if(visible)kick()
+}).observe(root)
+
 narrow.addEventListener('change',()=>{if(narrow.matches)go(.82,true)})
 document.addEventListener('visibilitychange',()=>{last=0;kick()})
 window.addEventListener('pageshow',()=>{sync();last=0;kick()})
