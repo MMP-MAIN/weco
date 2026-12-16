@@ -30,20 +30,31 @@ root.innerHTML=`<div class="ws-site">
       </div>
       <div class="scroll"><span>↓</span> 스크롤</div>
     </div>
-    <div class="room" role="region" hidden aria-label="공간 둘러보기">
-      <img class="inside" draggable="false" alt="" decoding="async">
-      <div class="shade"></div>
-      <button type="button" class="out">←　거리로 돌아가기</button>
-      <div class="street-project"><small></small><h2></h2><a class="ask" href="#contact" data-conversion="external_inquiry_form" data-consult-placement="street-detail" target="_blank" rel="noopener noreferrer">상담 신청 <span>↗</span></a><a class="guide">공간 가이드 ↗</a></div>
-      <div class="cycle"><button type="button" aria-label="이전 공간">←</button><b></b><button type="button" aria-label="다음 공간">→</button></div>
-    </div>
+    <dialog class="room" hidden aria-label="공간 둘러보기" data-lenis-prevent>
+      <div class="room-page">
+        <div class="room-nav">
+          <button type="button" class="out" aria-label="거리로 돌아가기" autofocus><span aria-hidden="true">←</span> 거리로 돌아가기</button>
+          <div class="cycle">
+            <button type="button" aria-label="이전 공간"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+            <b></b>
+            <button type="button" aria-label="다음 공간"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <div class="room-art" aria-busy="false"></div>
+        <div class="street-project">
+          <h2 aria-live="polite"></h2>
+          <a class="guide">공간 가이드 ↗</a>
+          <a class="ask" href="#contact" data-conversion="external_inquiry_form" data-consult-placement="street-detail" target="_blank" rel="noopener noreferrer">상담 신청 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </dialog>
 </div>`
 const heading=root.querySelector('.street-heading')
 const titleNodes=Array.from(heading.childNodes)
 heading.remove()
 const q=s=>root.querySelector(s),all=s=>Array.from(root.querySelectorAll(s))
 const canvas=q('canvas'),c=canvas.getContext('2d'),scene=q('.scene'),range=q('input[type=range]'),steps=all('.steps button'),play=q('.play'),room=q('.room')
-const names=['고기집','와인바','쇼룸','미용실','사무실','주택'],modes=['RESTAURANT','WINE BAR','SHOWROOM','HAIR SALON','OFFICE','RESIDENCE']
+const names=['고기집','와인바','쇼룸','미용실','사무실','주택']
 const narrow=matchMedia('(prefers-reduced-motion: reduce)')
 const compact=matchMedia('(max-width: 980px), (pointer: coarse)')
 const config={duration:12,angle:23,trees:true,night:true}
@@ -840,58 +851,89 @@ canvas.onpointermove=e=>{
  if(!narrow.matches&&!aim){look=(e.offsetX/W-.5)*2;kick()}
 }
 canvas.onpointerleave=()=>{look=0;hover=-1;kick()}
-const photo=q('.inside')
+// Match the photo layout to the screen without cropping the images.
+// The second view is loaded only when there is enough space for a pair.
 const photos=[
- ['local-cases/woobok-tables-1400.webp','daegu-bbq-restaurant-interior','bbq'],
- ['caveu-06-interior-real-web.webp','wine-bar-interior','wine-bar'],
- ['gem-05.jpg','clothing-store-interior','showroom'],
- ['local-cases/salon-concept-1400.webp','hair-salon-branding-interior','hair-salon'],
- ['office-09-portfolio-real-web.webp','office-branding-interior','office'],
- ['residential-design/house-single-1440.webp','house-remodeling-guide','house']
+ {file:'woobok-06-interior-real-web.webp',detail:'woobok-07-counter-real-web.webp',guide:'daegu-bbq-restaurant-interior',topic:'bbq',alt:'고기집 홀과 배기 덕트가 있는 카운터',extra:'구리색 후드와 원목 좌석'},
+ {file:'caveu-06-interior-real-web.webp',detail:'caveu-07-seating-real-web.webp',guide:'wine-bar-interior',topic:'wine-bar',alt:'와인바의 원목 바와 붉은 좌석',extra:'아치형 벽과 조명이 있는 테이블'},
+ {file:'jewel-02.jpg',detail:'jewel-07.jpg',portrait:true,guide:'clothing-store-interior',topic:'showroom',alt:'곡면 벽을 따라 이어지는 쇼룸 입구',extra:'쇼룸 안쪽의 유리 진열대'},
+ {file:'local-cases/salon-concept-1400.webp',mobile:'brand-assets/home-render/space-salon.webp',guide:'hair-salon-branding-interior',topic:'hair-salon',alt:'거울을 따라 좌석을 배치한 미용실 렌더링'},
+ {file:'brand-assets/home-render/space-office.webp',guide:'office-branding-interior',topic:'office',alt:'유리 회의실과 공용 업무 공간을 배치한 사무실 디자인 예시'},
+ {file:'residential-design/house-duplex-1440.webp',detail:'residential-design/house-single-1440.webp',guide:'house-remodeling-guide',topic:'house',alt:'중정과 계단이 보이는 복층 주택 디자인 예시',extra:'마당과 맞닿은 단층 주택 디자인 예시'}
 ]
-let returnTo
-function fx(el,keyframes,ms){if(!narrow.matches&&el.animate)el.animate(keyframes,{duration:ms,easing:'cubic-bezier(.24,.77,.19,1)'})}
+const wideGallery=matchMedia('(min-aspect-ratio: 11/10)')
+const tallGallery=matchMedia('(max-aspect-ratio: 2/3)')
+const art=q('.room-art')
+let returnTo,version=0
+function presentPhotos(){
+ if(room.hidden)return
+ const current=++version
+ const item=photos[view]
+ const pair=item.detail&&(item.portrait?wideGallery.matches:tallGallery.matches)
+ const layout=item.portrait?(pair?'spread':'portrait'):(pair?'stack':'single')
+ room.dataset.layout=layout
+ art.setAttribute('aria-busy','true')
+ art.replaceChildren()
+ const primary=tallGallery.matches&&item.mobile?item.mobile:item.file
+ const assets=pair?[[primary,item.alt],[item.detail,item.extra]]:[[primary,item.alt]]
+ for(const [file,alt] of assets){
+   const image=new Image()
+   image.className='inside'
+   image.alt=alt
+   image.draggable=false
+   image.decoding='async'
+   image.onload=()=>{
+     if(version!==current)return
+     art.setAttribute('aria-busy','false')
+     if(!narrow.matches)image.animate?.([{opacity:.2},{opacity:1}],{duration:170,easing:'ease-out'})
+   }
+   image.onerror=()=>{
+     if(version!==current)return
+     image.remove()
+     if(art.children.length){room.dataset.layout=item.portrait?'portrait':'single';return}
+     art.setAttribute('aria-busy','false')
+     art.textContent='사진을 불러오지 못했어요. 공간 가이드에서 확인해 주세요.'
+   }
+   art.append(image)
+   image.src=file.startsWith('brand-assets/')?file:'images/'+file
+ }
+}
+for(const media of [wideGallery,tallGallery])media.addEventListener('change',presentPhotos)
 function open(i){
- alignStreet()
  const fresh=room.hidden
  if(fresh)returnTo=root.contains(document.activeElement)?document.activeElement:play
  running=false;target=p;icon();view=(i+names.length)%names.length
- room.hidden=false
- scene.inert=q('.track').inert=true
- const [file,guide,topic]=photos[view]
- photo.getAnimations?.().forEach(animation=>animation.cancel())
- photo.src='images/'+file
- photo.alt=names[view]+' 공간 디자인'
+ const {guide,topic}=photos[view]
  q('.street-project .ask').href=hero.querySelector('.hero-primary-action').href.split('?')[0]
  q('.street-project .ask').dataset.inquiryTopic=topic
  q('.street-project .guide').href=guide+'.html'
- q('.street-project small').textContent=modes[view];q('.street-project h2').textContent=names[view]
- q('.cycle b').textContent='0'+(view+1)+' / 06'
+ q('.street-project h2').textContent=names[view]
+ q('.cycle b').textContent=String(view+1).padStart(2,'0')+' / 06'
  if(fresh){
- let [u,v]=aim?['50%',String(H/2)]:[spots[view].style.left,spots[view].style.top]
- const center=u+' '+parseFloat(v||'100')+'px'
- // Keep the mobile back button and consultation links tappable from the first frame.
- if(compact.matches)fx(room,[{opacity:.28},{opacity:1}],210)
- else fx(room,[{clipPath:'circle(0% at '+center+')'},{clipPath:'circle(155% at '+center+')'}],780)
- q('.out').focus({preventScroll:true})
+   room.hidden=false
+   if(room.showModal)room.showModal()
+   else room.setAttribute('open','')
+   q('.out').focus({preventScroll:true})
  }
- fx(photo,[{transform:'scale(1.17)',opacity:.42},{transform:'scale(1)',opacity:1}],compact.matches?470:870)
-
+ presentPhotos()
 }
 function closeRoom(resume=false){
- room.getAnimations?.().forEach(animation=>animation.cancel())
- room.hidden=true;scene.inert=q('.track').inert=false
+ if(room.hidden)return
+ version++
+ if(room.close)room.close()
+ else room.removeAttribute('open')
+ room.hidden=true
+ art.replaceChildren()
  if(!resume&&aim&&view>=0&&view!==lotIndex)centerOn(view)
  view=-1;look=0;last=0;kick()
- if(resume)return
- alignStreet()
- if(returnTo?.isConnected)returnTo.focus({preventScroll:true})
-
+ if(!resume&&returnTo?.isConnected)returnTo.focus({preventScroll:true})
 }
+room.addEventListener('cancel',event=>{event.preventDefault();closeRoom()})
+room.addEventListener('click',event=>{if(event.target===room)closeRoom()})
 q('.out').onclick=()=>closeRoom()
 all('.cycle button').forEach((b,i)=>b.onclick=()=>open(view+(i?1:-1)))
 root.addEventListener('keydown',e=>{
- if(e.key==='Escape'){if(!room.hidden)closeRoom();else if(aim)resetZoom()}
+ if(e.key==='Escape'){if(!room.hidden){e.preventDefault();closeRoom()}else if(aim)resetZoom();return}
  if(e.target===range)return
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
  let direction=e.key==='ArrowLeft'?-1:1
