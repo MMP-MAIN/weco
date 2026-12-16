@@ -1,6 +1,7 @@
-// Keep the original cover for data saver and unsupported browsers.
-if (!navigator.connection?.saveData && window.PointerEvent) {
-  import('./street-scene.mjs?v=3')
-    .then(({ mountStreet }) => mountStreet())
-    .catch(error => console.warn('WECO street unavailable. Using the static homepage.', error))
+// Load the drawing code with the page. The original cover remains if unsupported.
+import { mountStreet } from './street-scene.mjs?v=4'
+
+if (window.PointerEvent) {
+  try { mountStreet() }
+  catch (error) { console.warn('WECO street unavailable. Using the static homepage.', error) }
 }

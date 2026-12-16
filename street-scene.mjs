@@ -57,8 +57,9 @@ const canvas=q('canvas'),c=canvas.getContext('2d'),scene=q('.scene'),range=q('in
 const names=['고기집','와인바','쇼룸','미용실','사무실','주택']
 const narrow=matchMedia('(prefers-reduced-motion: reduce)')
 const compact=matchMedia('(max-width: 980px), (pointer: coarse)')
-const config={duration:12,angle:23,trees:true,night:true}
-let W,H,D,S,ox,oy,ax,az,bx,bz,by,p=.081,target=p,night=0,sky,ink,turn=0,look=0,running=!narrow.matches,frame=0,last=0,view=-1,hover=-1,wait=0,visible=true,mounted=false
+const startProgress=.081
+const config={duration:10,angle:23,trees:true,night:true}
+let W,H,D,S,ox,oy,ax,az,bx,bz,by,p=startProgress,target=p,night=0,sky,ink,turn=0,look=0,running=!narrow.matches,frame=0,last=0,view=-1,hover=-1,wait=0,visible=true,mounted=false
 const PI=Math.PI,cl=x=>Math.min(1,Math.max(0,x)),mix=(x,y,a)=>x+(y-x)*a,sm=t=>t*t*(3-2*t),at=(a,b,t=p)=>sm(cl((t-a)/(b-a))),rgba=(r,g,b,a)=>'rgba('+r+','+g+','+b+','+a+')'
 const rgbCache=new Map()
 function rgb(a){if(!rgbCache.has(a)){let x=parseInt(a.substring(1),16);rgbCache.set(a,[x>>16,(x>>8)&255,x&255])}return rgbCache.get(a)}
@@ -111,11 +112,16 @@ function centerOn(i){
  district.textContent='0'+(lotIndex+1)+' / 06'
  let [x,w,z,d,h,n]=lots[lotIndex]
  if(!aim){siteX=x+w/2;siteH=Math.min(3.1,h*n*.37);siteZ=z}
- aim=1;running=false;target=p;look=0;hover=-1
+ aim=1;target=p;look=0;hover=-1
  if(narrow.matches){zoom=1;siteX=x+w/2;siteH=Math.min(3.1,h*n*.37);siteZ=z}
  icon();kick()
 }
-function resetZoom(){aim=0;if(narrow.matches)zoom=0;kick()}
+function resetZoom(){
+ if(aim&&running)wait=Math.max(wait,2)
+ aim=0
+ if(narrow.matches)zoom=0
+ kick()
+}
 closer.onclick=()=>centerOn(2)
 zone.onclick=()=>open(lotIndex)
 q('.backCity').onclick=()=>{alignStreet();resetZoom()}
@@ -735,14 +741,33 @@ function resize(){
  W=width;H=height;D=Math.min(window.devicePixelRatio||1,2,3000/W)
  canvas.width=W*D;canvas.height=H*D;draw()
 }
-let activeIcon=-1
+let activeIcon=-1,drawnHover=-1
+// Crossfade the last night view into the next drawing without reversing the construction.
+function restartStreet(){
+ if(canvas.animate&&canvas.width&&canvas.height&&!narrow.matches){
+   const still=document.createElement('canvas')
+   still.width=canvas.width;still.height=canvas.height
+   const ctx=still.getContext('2d')
+   if(ctx){
+     ctx.drawImage(canvas,0,0)
+     still.style.pointerEvents='none'
+     still.setAttribute('aria-hidden','true')
+     canvas.after(still)
+     const fade=still.animate([{opacity:1},{opacity:0}],{duration:680,easing:'ease-in-out'})
+     fade.onfinish=fade.oncancel=()=>still.remove()
+     scene.animate([{color:ink},{color:ink,offset:.42},{color:'#171817',offset:.48},{color:'#171817'}],{duration:680})
+   }
+ }
+ p=target=startProgress
+}
 function icon(){
+ const active=running&&!aim
  const end=p>.999&&!running
- const nextIcon=running?2:end?1:0
+ const nextIcon=active?2:end?1:0
  if(activeIcon===nextIcon)return
  activeIcon=nextIcon
- play.setAttribute('aria-label',running?'일시 정지':end?'처음부터 재생':'재생')
- play.querySelector('path').setAttribute('d',running?'M5 4H10V20H5ZM14 4H19V20H14Z':end?'M5 5L2 2V10H10L6.5 6.5A7.5 7.5 0 1 1 4.5 14H2A10 10 0 1 0 5 5':'M6 4L20 12L6 20Z')
+ play.setAttribute('aria-label',active?'일시 정지':end?'처음부터 재생':'재생')
+ play.querySelector('path').setAttribute('d',active?'M5 4H10V20H5ZM14 4H19V20H14Z':end?'M5 5L2 2V10H10L6.5 6.5A7.5 7.5 0 1 1 4.5 14H2A10 10 0 1 0 5 5':'M6 4L20 12L6 20Z')
 }
 function loop(now){
  try { animate(now) } catch(error) { disable(); console.warn('Street drawing paused',error) }
@@ -753,33 +778,46 @@ function animate(now){
  if(last&&now-last<(compact.matches?31:24)){kick();return}
  const dt=last?Math.min(.062,(now-last)/1000):0
  last=now
- if(running){
- if(wait>0)wait-=dt
- else{
- const before=p
- p=target=cl(p+dt/(compact.matches?7.5:config.duration))
- if(before<.821&&p>=.821)wait=compact.matches?1:1.7
- if(p===1){running=false;icon();}
- }
+ // Keep the visitor's play/pause choice separate from temporary photo and zoom views.
+ const previous=p
+ const playing=running&&!aim
+ if(playing){
+   if(wait>0)wait=Math.max(0,wait-dt)
+   else if(p===1){
+     if(!q('.spots button:focus-visible')&&!closer.matches(':focus-visible'))restartStreet()
+   }else{
+     const before=p
+     p=target=cl(p+dt/(compact.matches?7.5:config.duration))
+     if(before<.821&&p>=.821)wait=compact.matches?1:1.7
+     if(p===1)wait=4
+   }
  }else{
  p+= (target-p)*(1-Math.exp(-dt*10))
  if(Math.abs(target-p)<.0003)p=target
  }
+ const wasZoomed=zoom>0
  const zooming=zoomFrame(dt)
+ if(playing&&p===previous&&!wasZoomed&&zoom===0&&turn===look&&drawnHover===hover&&dt>0){
+   kick()
+   return
+ }
+ drawnHover=hover
  turn+=(look-turn)*.105
  if(Math.abs(look-turn)<.002)turn=look
  draw()
- icon();if(running||target!==p||turn!==look||zooming)kick()
+ icon();if(playing||target!==p||turn!==look||zooming)kick()
  else last=0
 }
-function kick(){if(!frame&&visible&&mounted&&!document.hidden)frame=requestAnimationFrame(loop)}
+function kick(){if(!frame&&visible&&mounted&&room.hidden&&!document.hidden)frame=requestAnimationFrame(loop)}
 function stop(){running=false;wait=0;icon()}
 function go(t,fast=false){resetZoom();stop();target=cl(t);if(fast||narrow.matches)p=target;icon();kick()}
 const cues=[.105,.403,.592,.82,1]
 steps.forEach((b,i)=>b.onclick=()=>{alignStreet();go(cues[i])})
 range.oninput=()=>go(+range.value/1000,true)
 play.onclick=()=>{
- alignStreet();resetZoom();
+ alignStreet()
+ if(aim){running=true;resetZoom();icon();return}
+ resetZoom()
  if(running){stop();target=p}
  else{if(p>.992)p=target=0;wait=0;running=true;last=0;icon();kick()}
 }
@@ -787,6 +825,7 @@ play.onclick=()=>{
 scene.addEventListener('wheel',e=>{
  if(compact.matches||narrow.matches||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||window.scrollY>5||!e.deltaY||!room.hidden)return
  if(aim===1){e.preventDefault();resetZoom();return}
+ if(running)return
  if((target>=1&&e.deltaY>0)||(target<=0&&e.deltaY<0))return
  e.preventDefault();go(target+Math.min(.18,Math.max(-.18,e.deltaY*(e.deltaMode?16:1)/940)))
 },{passive:false})
@@ -902,7 +941,7 @@ for(const media of [wideGallery,tallGallery])media.addEventListener('change',pre
 function open(i){
  const fresh=room.hidden
  if(fresh)returnTo=root.contains(document.activeElement)?document.activeElement:play
- running=false;target=p;icon();view=(i+names.length)%names.length
+ target=p;view=(i+names.length)%names.length
  const {guide,topic}=photos[view]
  q('.street-project .ask').href=hero.querySelector('.hero-primary-action').href.split('?')[0]
  q('.street-project .ask').dataset.inquiryTopic=topic
@@ -925,6 +964,7 @@ function closeRoom(resume=false){
  room.hidden=true
  art.replaceChildren()
  if(!resume&&aim&&view>=0&&view!==lotIndex)centerOn(view)
+ if(running)wait=Math.max(wait,1.5)
  view=-1;look=0;last=0;kick()
  if(!resume&&returnTo?.isConnected)returnTo.focus({preventScroll:true})
 }
@@ -972,16 +1012,20 @@ function sync(){
  } catch(error){disable();console.warn('Street initialization failed',error)}
 }
 new ResizeObserver(resize).observe(scene)
+function refreshPlayback(){
+ cancelAnimationFrame(frame)
+ frame=last=0
+ kick()
+}
 new IntersectionObserver(entries=>{
- visible=entries[0].isIntersecting
+ visible=entries[entries.length-1].isIntersecting
  root.classList.toggle('street-in-view',visible)
- last=0
- if(visible)kick()
+ refreshPlayback()
 }).observe(root)
 
 narrow.addEventListener('change',()=>{if(narrow.matches)go(.82,true)})
-document.addEventListener('visibilitychange',()=>{last=0;kick()})
-window.addEventListener('pageshow',()=>{sync();last=0;kick()})
+document.addEventListener('visibilitychange',refreshPlayback)
+window.addEventListener('pageshow',()=>{sync();refreshPlayback()})
 const styles=document.querySelector('link[href^="street-hero.css"]')
 styles?.addEventListener('load',sync)
 sync()
