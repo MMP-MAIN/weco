@@ -3,6 +3,7 @@ import {readFileSync,writeFileSync} from 'node:fs';
 const read = file => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
 const origin = 'https://wecocompany.com/';
 const files = [
+  'gyeongju-interior-space-branding.html',
   'restaurant-marketing-guide.html', 'fnb-branding-vs-interior.html',
   'branding-agency-guide.html', 'package-design-guide.html', 'academy-interior-guide.html', 'small-shop-interior-guide.html', 'bathroom-remodeling-guide.html', 'kitchen-remodeling-guide.html', 'brand-naming-slogan-guide.html', 'franchise-brand-development.html', 'daegu-cafe-interior.html', '30-pyeong-apartment-interior-guide.html', '20-pyeong-apartment-interior-guide.html', '40-pyeong-apartment-interior-guide.html', 'partial-home-interior-guide.html', 'daegu-apartment-interior.html', 'house-remodeling-guide.html',
   'small-office-interior-guide.html', 'old-apartment-remodeling-checklist.html', 'restaurant-hygiene-education.html', 'daegu-interior-space-branding.html', 'brand-consulting-guide.html', 'spatial-branding-guide.html', 'commercial-interior-quote-checklist.html', 'meat-restaurant-startup-interior.html', 'restaurant-startup-reality.html', 'hair-salon-interior-process-guide.html', 'daegu-commercial-interior.html', 'restaurant-interior-cost.html', 'restaurant-business-conversion-guide.html', 'commercial-remodeling-planning-guide.html', 'logo-brand-design-guide.html', 'menu-board-design-guide.html', 'bar-startup-interior-guide.html', 'brand-renewal-checklist.html', 'startup-consulting-guide.html', 'restaurant-kitchen-equipment-guide.html'];

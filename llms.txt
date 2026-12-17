@@ -9,6 +9,13 @@
 전문 인사이트: https://wecocompany.com/insights.html
 창업 가이드: https://wecocompany.com/startup-guide.html
 
+## 계산기와 디자인 의뢰서
+
+- 평수 계산기 https://wecocompany.com/pyeong-calculator.html
+- 인테리어 예산 계산기 https://wecocompany.com/interior-budget-calculator.html
+- 메뉴 원가율 계산기 https://wecocompany.com/menu-cost-calculator.html
+- 브랜딩 견적 요청서 만들기 https://wecocompany.com/branding-brief-builder.html
+
 ## 업무 범위
 
 - 전략: 시장·고객 분석과 사업 방향 정리
