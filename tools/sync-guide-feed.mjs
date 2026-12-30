@@ -3,6 +3,7 @@ import {readFileSync,writeFileSync} from 'node:fs';
 const read = file => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
 const origin = 'https://wecocompany.com/';
 const files = [
+  'commercial-space-brand-consulting.html', 'cafe-lease-interior-checklist.html', 'cafe-startup-interior.html', 'bbq-restaurant-duct-interior-guide.html', 'cafeteria-interior-planning-guide.html', 'fnb-startup-budget.html', 'clinic-interior-planning-checklist.html', 'clothing-store-interior.html', 'apartment-interior-planning-checklist.html', 'menu-consulting.html', 'restaurant-menu-cost-guide.html', 'project-direction-guide.html', 'fnb-location-analysis.html', 'franchise-startup-cost-reality.html', 'water-damage-restoration-interior.html',
   'gyeongju-interior-space-branding.html',
   'restaurant-marketing-guide.html', 'fnb-branding-vs-interior.html',
   'branding-agency-guide.html', 'package-design-guide.html', 'academy-interior-guide.html', 'small-shop-interior-guide.html', 'bathroom-remodeling-guide.html', 'kitchen-remodeling-guide.html', 'brand-naming-slogan-guide.html', 'franchise-brand-development.html', 'daegu-cafe-interior.html', '30-pyeong-apartment-interior-guide.html', '20-pyeong-apartment-interior-guide.html', '40-pyeong-apartment-interior-guide.html', 'partial-home-interior-guide.html', 'daegu-apartment-interior.html', 'house-remodeling-guide.html',
@@ -15,6 +16,9 @@ for (const file of files) {
   if(start < 0 || end < start) throw new Error(`Missing article: ${file}`);
   const hasBrief = html.includes('class="brief-box" data-brief');
   let article = html.slice(start, end + '</article>'.length)
+    // Keep readers on the matching guide when they request the example actions.
+    .replace(/<div class="case-links">([\s\S]*?)<\/div>/g, (_, links) =>
+      links ? '<a href="#decision-case">'+links.replace(/<[^>]+>/g, ' ').trim()+'</a>' : '')
     // Keep actionable links on the website, outside third-party feed readers.
     .replace(/<aside class="quote-help"[^>]*>[\s\S]*?<\/aside>/g, '')
     // Keep the worked examples in RSS without nonfunctional input fields.
