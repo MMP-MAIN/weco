@@ -34,3 +34,14 @@
  .article-body .quote-actions a{font-size:14px}
 }
 .article-body :is(.quote-actions a,.pair-quote input,.pair-quote button,.quote-paths a){scroll-margin-block:100px 30px}
+
+/* Keep the full section index reachable on short screens and narrow phones. */
+.article-layout .toc[data-guide-index] a:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+@media(min-width:801px){
+ .article-layout .toc[data-guide-index]{max-height:calc(100vh - 138px);overflow-y:auto}
+}
+@media(max-width:800px){
+ .article-layout .toc[data-guide-index]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+ .article-layout .toc[data-guide-index] strong{grid-column:1/-1;margin-bottom:6px}
+ .article-layout .toc[data-guide-index] a{display:flex;align-items:center;min-height:44px;line-height:1.45;overflow-wrap:anywhere}
+}
