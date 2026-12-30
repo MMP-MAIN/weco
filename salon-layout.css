@@ -1,0 +1,15 @@
+.salon-intro{display:grid;grid-template-columns:1fr 1.05fr;gap:4%;align-items:center;word-break:keep-all}
+.salon-intro h1{font-size:clamp(36px,3.9vw,55px);line-height:1.17;letter-spacing:-.06em;margin:14px 0 22px}
+.salon-intro .lead{font-size:clamp(17px,1.6vw,21px);margin:0}
+.salon-intro figure{margin:0}
+.salon-intro img{display:block;width:100%;height:auto}
+.salon-intro figcaption{font-size:14px;line-height:1.55;color:var(--muted);margin-top:10px}
+.salon-intro a{display:block;position:relative}
+.salon-intro a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:960px){
+  .salon-intro{grid-template-columns:1fr;gap:22px}
+  .salon-intro h1{font-size:clamp(26px,7.55vw,42px)}
+  .salon-intro figure{width:min(100%,560px)}
+  .salon-intro .eyebrow{margin-top:0}
+  .salon-intro + .hero-shortcuts{gap:2px 16px;margin:12px 0}
+}

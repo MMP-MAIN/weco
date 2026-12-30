@@ -9,7 +9,7 @@ const form = home.match(/href="(https:\/\/docs.google.com\/forms\/[^"]+\/viewfor
 const chat = home.match(/href="(https:\/\/open.kakao.com\/o\/[^"]+)"/)[1];
 const plans = {
   'small-office-interior-guide':[4,1060,1090], 'restaurant-interior-cost':[3,520,500],
-  'bar-startup-interior-guide':[1], 'hair-salon-interior-process-guide':[3],
+  'bar-startup-interior-guide':[1], 'hair-salon-interior-process-guide':[3,2250,2220],
   'logo-brand-design-guide':[2,125,120], 'brand-renewal-checklist':[2,520,520],
   'branding-agency-guide':[1], '20-pyeong-apartment-interior-guide':[1,530,540],
   '30-pyeong-apartment-interior-guide':[1,3540,3510], '40-pyeong-apartment-interior-guide':[2,910,890],

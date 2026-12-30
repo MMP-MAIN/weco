@@ -42,3 +42,11 @@ assert.ok(item.includes('<pubDate>Sat, 29 Aug 2026 15:00:00 GMT</pubDate>'), 're
 assert.ok(read('insights.html').includes('10평 미용실 인테리어'));
 assert.ok(read('industry-guides.html').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').includes('10평 미용실 인테리어 비용과 견적 준비'));
 console.log('PASS: existing guides connected; RSS content and publication date checked');
+const guide = read(files[0]);
+const seats = 'images/salon-9-seats.svg';
+assert.ok(existsSync(resolve(root, seats)) && guide.includes('src="'+seats+'"'));
+assert.ok(item.includes(origin+seats) && item.includes('id="salon-compare"'));
+for (const [page,section] of [['hair-salon-branding-interior.html','answer'],[files[1],'salon-compare']]) {
+  assert.ok(read(page).includes('href="'+files[0]+'#'+section+'"'));
+  assert.ok(guide.includes('id="'+section+'"'));
+}
