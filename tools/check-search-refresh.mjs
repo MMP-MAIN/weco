@@ -24,15 +24,16 @@ for (const [file, [published, ...anchors]] of Object.entries(changed)) {
     assert.ok(hero.includes('href="#' + id + '"'), file + ': shortcut to ' + id);
     assert.ok(html.includes('id="' + id + '"'), file + ': target ' + id);
   }
-  assert.match(hero, /datetime="2026-10-24"/);
+  const reviewed = hero.match(/datetime="(\d{4}-\d{2}-\d{2})"/)?.[1];
+  assert.ok(reviewed >= '2026-10-24' && sitemap.includes('<loc>'+origin+file+'</loc><lastmod>'+reviewed+'</lastmod>'));
   assert.ok(hero.includes('class="hero-shortcuts"'), file + ': touch-friendly shortcuts');
-  assert.ok(html.includes('insights.css?v=3'), file + ': refreshed style cache');
+  assert.ok(html.includes('insights.css?v=5'), file + ': refreshed style cache');
   assert.equal((html.match(/<h1>/g) || []).length, 1, file);
   const schemas = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
     .flatMap(m => { const data = JSON.parse(m[1]); return data['@graph'] || [data]; });
   const article = schemas.find(x => x['@type'] === 'Article');
   assert.equal(article.datePublished, published, file + ': original publication');
-  assert.equal(article.dateModified, '2026-10-24');
+  assert.equal(article.dateModified, reviewed);
   const title = html.match(/<title>(.*?)<\/title>/s)[1];
   assert.equal(title, article.headline + ' | 위코컴퍼니', file + ': title/schema alignment');
   assert.ok(html.includes('name="description" content="' + article.description + '"'));

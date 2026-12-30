@@ -15,6 +15,8 @@ for (const file of files) {
   if(start < 0 || end < start) throw new Error(`Missing article: ${file}`);
   const hasBrief = html.includes('class="brief-box" data-brief');
   let article = html.slice(start, end + '</article>'.length)
+    // Keep actionable links on the website, outside third-party feed readers.
+    .replace(/<aside class="quote-help"[^>]*>[\s\S]*?<\/aside>/g, '')
     // Keep the worked examples in RSS without nonfunctional input fields.
     .replace(/<div class="pair-quote" data-quote-pair hidden>[\s\S]*?<\/button><\/div>/g, '')
     .replace(/\b(href|src)="([^"]+)"/g, (_, attribute, url) => `${attribute}="${new URL(url, origin + file).href}"`);
@@ -42,7 +44,7 @@ for (const file of files) {
     item = item.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeXml(title)}</title>`)
       .replace(/<description>[\s\S]*?<\/description>/, `<description>${escapeXml(description)}</description>`);
     if(!item.includes('<content:encoded>')) {
-      if (!hasBrief) return item;
+      if (!hasBrief && !html.includes('class="quote-help"')) return item;
       item = item.replace('</item>', '<content:encoded></content:encoded>\n</item>');
     }
     return item.replace(/<content:encoded>[\s\S]*?<\/content:encoded>/, `<content:encoded><![CDATA[${article}]]></content:encoded>`);

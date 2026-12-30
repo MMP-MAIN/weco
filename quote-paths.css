@@ -1,0 +1,36 @@
+/* Inline choices stay in the article flow, including on narrow screens. */
+.article-body .quote-help {
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 22px;
+  margin:16px 0 28px;padding:clamp(16px,3vw,24px);
+  border:1px solid #cbd8ce;background:#f3f7f2;border-radius:12px;color:#193f36;
+  text-align:left;word-break:keep-all;overflow-wrap:anywhere;line-height:1.5
+}
+.quote-help>div:first-child{flex:1 1 240px}
+.article-body .quote-help strong{display:block;font-size:18px;letter-spacing:-.04em;color:inherit}
+.quote-help small{display:block;font-size:14px;margin-top:5px;color:#42534a;line-height:1.6}
+.quote-help .quote-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1 1 238px;max-width:320px}
+.article-body .quote-actions a{
+  display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 5px;
+  border:1px solid #193f36;border-radius:7px;color:#fff;background:#193f36;
+  text-decoration:none;font-size:15px;font-weight:650;letter-spacing:-.04em;line-height:1.4
+}
+.article-body .quote-actions a+a{color:#193f36;background:#fff}
+.article-body .quote-actions a:hover{box-shadow:0 0 0 1px #193f36}
+.article-body .quote-paths{display:flex;flex-wrap:wrap;gap:2px 22px;margin:14px 0 22px}
+.article-body .quote-paths a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px;color:#124c3d;font-size:16px;font-weight:600;line-height:1.5}
+.article-body :is(.quote-actions,.quote-paths) a:focus-visible{outline:3px solid #ac4a1d;outline-offset:3px}
+.article-body .cost-lines{margin:20px 0}
+.cost-lines>div{display:grid;grid-template-columns:1fr 2.7fr;gap:14px;padding:18px 0;border-top:1px solid var(--line)}
+.cost-lines dt{font-weight:700;color:var(--green)}
+.cost-lines dd{margin:0}
+.article-body #quote-example .pair-quote{border-radius:10px}
+.article-body #quote-example .amounts input{box-sizing:border-box}
+.article-body #quote-example .amounts{grid-template-columns:minmax(0,1.35fr) repeat(2,minmax(0,1fr))}
+.article-body #quote-example .amounts span{word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:620px){
+ .quote-help .quote-actions{max-width:none}
+ .cost-lines>div{grid-template-columns:1fr;gap:4px}
+ .article-body .quote-help strong{font-size:17px}
+ .article-body .quote-actions a{font-size:14px}
+}
+.article-body :is(.quote-actions a,.pair-quote input,.pair-quote button,.quote-paths a){scroll-margin-block:100px 30px}

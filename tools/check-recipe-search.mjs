@@ -21,7 +21,9 @@ for (const id of pages) {
   const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
   const article = graph.find(x => x['@type'] === 'Article');
   assert.equal(article.mainEntityOfPage, origin + page);
-  assert.equal(article.dateModified, '2026-10-07');
+  const reviewed = html.match(/<time datetime="(\d{4}-\d{2}-\d{2})"/)?.[1];
+  assert.ok(reviewed >= '2026-10-07');
+  assert.equal(article.dateModified, reviewed);
   assert.ok(!titles.has(article.headline)); titles.add(article.headline);
   const faq = graph.find(x => x['@type'] === 'FAQPage');
   const visible = [...html.matchAll(/<details><summary>(.*?)<\/summary><p>(.*?)<\/p><\/details>/g)].map(m=>[m[1],m[2]]);
@@ -39,7 +41,7 @@ for (const id of pages) {
     }
   }
   assert.equal((html.match(/href="index.html\?inquiry=/g)||[]).length,2);
-  assert.ok(sitemap.includes(`<loc>${origin}${page}</loc><lastmod>2026-10-07</lastmod>`));
+  assert.ok(sitemap.includes(`<loc>${origin}${page}</loc><lastmod>${reviewed}</lastmod>`));
   assert.equal([...feed.matchAll(/<item>[\s\S]*?<\/item>/g)].filter(m=>m[0].includes(`<link>${origin}${page}</link>`)).length,1);
   for(const hub of ['insights.html','industry-guides.html']) assert.ok(read(hub).includes(`href="${page}"`));
   assert.ok(read('llms.txt').includes(origin + page));
@@ -47,6 +49,6 @@ for (const id of pages) {
 }
 const cards = [...read('insights.html').matchAll(/<a class="insight-card"[^>]*>([\s\S]*?)<\/a>/g)].map(m=>m[1].replace(/<[^>]+>/g,' '));
 for(const query of ['업소용 레시피','메뉴 개발','전수창업','카페 음료','술집']) assert.ok(cards.some(c=>matchesGuide(c,query)), `guide search: ${query}`);
-assert.ok(read('main.js').includes('inquiry-context.mjs?v=9'));
-assert.ok(read('index.html').includes('main.js?v=156'));
+assert.ok(read('main.js').includes('inquiry-context.mjs?v=12'));
+assert.ok(read('index.html').includes('main.js?v=170'));
 console.log('PASS: guide search and inquiry cache versions');

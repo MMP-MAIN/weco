@@ -24,7 +24,7 @@ for (const [file, section] of Object.entries(pages)) {
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(ids.length,new Set(ids).size,file+': unique IDs');
   assert.ok(ids.includes(section)&&html.includes('href="#'+section+'"'));
-  assert.ok(html.includes('insights.css?v=' + (file === 'restaurant-business-conversion-guide.html' ? '4' : ['restaurant-interior-cost.html', 'restaurant-business-conversion-guide.html'].includes(file) ? '3' : '2')));
+  assert.ok(html.includes('insights.css?v=5'), file);
   assert.ok(html.includes('width=device-width,initial-scale=1'));
   assert.ok(html.includes('rel="canonical" href="'+origin+file+'"'));
   const updated = html.match(/<time datetime="(\d{4}-\d{2}-\d{2})"/)?.[1];
@@ -56,7 +56,8 @@ for (const [file, section] of Object.entries(pages)) {
   console.log('PASS: '+file+' — content, tables, links, dates, schema, RSS, inquiry attribution');
 }
 assert.ok(read('daegu-commercial-interior.html').includes('href="project-gasik.html#role"'));
-assert.ok(read('index.html').includes('삼덕 · 더현대 · 범어'));
+assert.ok(read('index.html').includes('href="project-gasik.html"'));
+assert.ok(read('project-gasik.html').includes('삼덕·더현대·범어'));
 assert.ok(read('project-gasik.html').includes('기획·디자인·공간·광고'));
 assert.ok(read('daegu-commercial-interior.html').includes('href="https://mpmarketing.co.kr/"'));
 console.log('PASS: regional reference matches existing published project scope; no fabricated metrics.');

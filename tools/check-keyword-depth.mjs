@@ -31,7 +31,9 @@ for (const [file, sections] of Object.entries(pages)) {
   const schema = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m => {
     const j = JSON.parse(m[1]); return j['@graph'] || [j];
   });
-  const modified = file === 'bar-startup-interior-guide.html' ? '2026-10-27' : '2026-09-27';
+  const minimumDate = file === 'bar-startup-interior-guide.html' ? '2026-10-27' : '2026-09-27';
+  const modified = html.match(/<time datetime="(\d{4}-\d{2}-\d{2})"/)?.[1];
+  assert.ok(modified >= minimumDate, file + ': last reviewed');
   assert.equal(schema.find(n => n['@type'] === 'Article').dateModified, modified);
   assert.ok(html.includes(`<time datetime="${modified}">${modified.replaceAll('-', '.')}</time>`));
   const faq = schema.find(n => n['@type'] === 'FAQPage');

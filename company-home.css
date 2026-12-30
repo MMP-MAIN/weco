@@ -338,3 +338,16 @@ body.studio-home[data-home-layout="company"]{--studio-bg:#fff;--studio-fg:#111;-
 .studio-menu-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;background:#171717;color:#fff;border:1px solid #171717;border-radius:6px;text-decoration:none;font-size:14px}
 .studio-menu-actions a[data-consult-kakao]{background:#fee500;color:#171717;border-color:#fee500}
 @media(max-width:640px){.studio-menu-actions a{flex:1 1 auto}}
+
+/* Compare costs by project type, in the same order as the design cards. */
+.studio-home-needs .cost-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;max-width:900px;margin:24px auto 0;text-align:left;color:#191919}
+.cost-index>div{padding-top:20px;border-top:1px solid #bdbdc1}
+.cost-index h3{margin:0 0 10px;font-size:18px;letter-spacing:-.04em}
+.cost-index a{display:flex;align-items:center;width:fit-content;min-height:44px;padding:5px 0;font-size:16px;line-height:1.45;letter-spacing:-.035em;text-underline-offset:4px;color:inherit}
+.cost-index a:hover{text-decoration:underline}
+@media(max-width:720px){
+  .studio-home-needs .cost-index{grid-template-columns:1fr;gap:16px}
+  .cost-index>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;padding-top:16px}
+  .cost-index h3{grid-column:1/-1;margin-bottom:4px;font-size:17px}
+  .cost-index a{font-size:15px;word-break:keep-all}
+}

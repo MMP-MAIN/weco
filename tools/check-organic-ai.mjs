@@ -242,7 +242,12 @@ for (const file of ['brand-consulting-guide.html', 'brand-renewal-checklist.html
     const encoded = items[0].match(/<content:encoded><!\[CDATA\[([\s\S]*?)\]\]><\/content:encoded>/)?.[1];
     assert.ok(encoded, 'full RSS body missing');
     const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
-    assert.equal(text(encoded), text(main.slice(main.indexOf('<article>'), main.lastIndexOf('</article>') + 10)));
+    // Interactive quote controls and inline consultation buttons only work on the site.
+    const article = main.slice(main.indexOf('<article>'), main.lastIndexOf('</article>') + 10)
+      .replace(/<aside class="quote-help"[^>]*>[\s\S]*?<\/aside>/g, '')
+      .replace(/<div class="pair-quote" data-quote-pair hidden>[\s\S]*?<\/button><\/div>/g, '');
+    assert.doesNotMatch(encoded, /data-quote-pair|class="quote-help"/);
+    assert.equal(text(encoded), text(article));
     assert.ok(read('sitemap.xml').includes('<loc>' + url + '</loc>'));
     assert.ok(read('llms.txt').includes(url));
   });
