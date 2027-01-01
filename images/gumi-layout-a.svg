@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 302" role="img" aria-labelledby="caption">
+<title id="caption">A안 · 입구에서 주문대까지 이동하는 길과 퇴식하는 길</title>
+<defs>
+<pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12V0H12" stroke="#eae5db" fill="none" stroke-width="1"/></pattern>
+<g id="table" fill="#ded2ba" stroke="#89795f"><rect x="-17" y="-13" width="34" height="26" rx="3"/><path d="M-15 -16v-5h12v5zm18 0v-5h12v5zm-18 32v5h12v-5zm18 0v5h12v-5z" fill="#fffaf0"/></g>
+<marker id="arrow" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path fill="#a84a2c" d="M0 0L5 2.5 0 5Z"/></marker>
+<marker id="back" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path fill="#34445c" d="M0 0L5 2.5 0 5Z"/></marker></defs>
+<rect width="320" height="302" fill="#faf8f2"/>
+<path d="M36 261H16V18H304V261H86" fill="url(#grid)" stroke="#353630" stroke-width="3"/>
+<path d="M18 20H302V83H18Z" fill="#e3e3d9"/>
+<g text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#33372f">
+<text x="160" y="48">주방</text><rect x="123" y="66" width="74" height="34" rx="3" fill="#34445c"/><text x="160" y="88" fill="white">퇴식구</text>
+<rect x="224" y="66" width="68" height="34" rx="3" fill="#a84a2c"/><text x="258" y="88" fill="white">주문대</text>
+<use href="#table" x="108" y="169"/><use href="#table" x="212" y="169"/><use href="#table" x="108" y="225"/><use href="#table" x="212" y="225"/>
+<text x="60" y="284">입구</text><text x="226" y="284" font-size="12" fill="#625e55">4인석 × 4개</text></g>
+<path d="M160 232V108" fill="none" stroke="#34445c" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#back)"/>
+<path d="M61 258V128H258V108" fill="none" stroke="#a84a2c" stroke-width="3.5" marker-end="url(#arrow)"/>
+<circle cx="160" cy="128" r="11" stroke="#a84a2c" stroke-width="2" fill="none"/>
+</svg>

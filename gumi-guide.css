@@ -1,0 +1,24 @@
+.article-hero h1{font-size:clamp(32px,4.6vw,64px);line-height:1.18;letter-spacing:-.055em;text-wrap:balance}
+.article-hero .lead{max-width:740px;line-height:1.75}
+.article-hero .hero-shortcuts{gap:8px 18px;align-items:center}
+.article-hero [data-consult-placement]{background:var(--ink);color:white;border-radius:5px;text-decoration:none;padding:10px 16px;justify-content:center}
+.article-hero .guide-kakao-action{background:#fee500;color:#20211e}
+.article-layout{margin-top:44px}
+.article-body h2{font-size:clamp(25px,3vw,34px);line-height:1.36;text-wrap:pretty}
+.article-body h3{line-height:1.45}
+.article-body p,.article-body li,.article-body figcaption{word-break:keep-all;overflow-wrap:anywhere}
+.article-body a{text-underline-offset:4px}
+.gumi-shots,.gumi-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 24px}
+.gumi-shots figure,.gumi-plans figure{margin:0}
+.gumi-shots figure:first-child{grid-column:1/-1}
+.gumi-shots img,.gumi-plans img{display:block;width:100%;height:auto;border-radius:4px}
+.gumi-shots figcaption,.gumi-plans figcaption{padding:10px 0 4px;font-size:15px;line-height:1.6}
+.gumi-shots figcaption b,.gumi-plans figcaption b{display:block;font-size:16px;margin-bottom:3px}
+.gumi-legend{display:flex;gap:8px 20px;flex-wrap:wrap;align-items:center;font-size:14px}
+.gumi-legend span:before{display:inline-block;content:"";width:24px;border-top:3px solid #18665a;margin:0 7px 4px 0}
+.gumi-legend span+span:before{border-top:3px dashed #34445c}
+.gumi-legend span:first-child:before{border-image:linear-gradient(to right,#a84a2c 50%,#13665a 50%) 1}
+.gumi-check{background:#eeece5;padding:20px 24px;border-radius:6px;margin:18px 0}
+.article-body .gumi-check p:last-child{margin:0}
+@media(max-width:780px){.article-layout .toc{display:none}.article-layout{margin-top:30px}.article-body section{margin-bottom:48px}.article-hero .hero-shortcuts{gap:8px 14px}.article-hero [data-consult-placement]{flex:1 0 auto;padding:10px 12px;font-size:14px}.article-body .next-card{padding:24px}.article-body .next-card a{display:flex;justify-content:center}}
+@media(max-width:600px){.gumi-shots,.gumi-plans{grid-template-columns:1fr}.article-hero .hero-shortcuts>a:not([data-consult-placement]){font-size:14px}.gumi-shots figcaption,.gumi-plans figcaption{font-size:14px}.gumi-check{padding:18px}}
