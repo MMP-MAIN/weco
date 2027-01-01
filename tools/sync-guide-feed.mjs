@@ -3,6 +3,7 @@ import {readFileSync,writeFileSync} from 'node:fs';
 const read = file => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
 const origin = 'https://wecocompany.com/';
 const files = [
+  'gumi-interior-space-branding.html', 'gyeongsan-hayang-interior.html',
   'fnb-consulting-guide.html',
   'commercial-space-brand-consulting.html', 'cafe-lease-interior-checklist.html', 'cafe-startup-interior.html', 'bbq-restaurant-duct-interior-guide.html', 'cafeteria-interior-planning-guide.html', 'fnb-startup-budget.html', 'clinic-interior-planning-checklist.html', 'clothing-store-interior.html', 'apartment-interior-planning-checklist.html', 'menu-consulting.html', 'restaurant-menu-cost-guide.html', 'project-direction-guide.html', 'fnb-location-analysis.html', 'franchise-startup-cost-reality.html', 'water-damage-restoration-interior.html',
   'gyeongju-interior-space-branding.html',
