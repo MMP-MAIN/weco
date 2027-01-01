@@ -1,0 +1,25 @@
+.article-hero h1{font-size:clamp(30px,4.8vw,62px);line-height:1.22;letter-spacing:-.055em}
+.article-hero .lead{line-height:1.75}
+.article-body :is(p,figcaption,h3,li,summary){word-break:keep-all;overflow-wrap:anywhere}
+.article-body h2{line-height:1.32}
+.article-body .gh-finder{padding:clamp(16px,3vw,30px);background:#e6ede8;border-radius:8px}
+.gh-finder label{display:block;font-size:17px;font-weight:700}
+.gh-finder input{margin:12px 0;width:100%;padding:14px;font:inherit;font-size:16px;line-height:1.5;border:1px solid #919e96;color:#202c27;background:#fff;border-radius:4px}
+.gh-finder button{cursor:pointer;min-height:44px;padding:7px 15px;margin:0 2px 5px 0;border:1px solid #63766d;color:#193e31;background:transparent;border-radius:40px;font:inherit;font-size:15px}
+.gh-finder button:hover,.gh-finder button:focus-visible{color:#fff;background:#133e30}
+.gh-finder [role=status]{font-size:14px;line-height:1.6;margin-top:10px}
+.article-body .gh-finder ul{padding:0;margin:12px 0 0}
+.article-body .gh-finder li{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:12px 0;border-top:1px solid #afbeb4;font-size:15px;line-height:1.55}
+.gh-finder li b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.article-body .gh-source{font-size:14px;color:#545952;line-height:1.65;margin:14px 0 24px}
+.gh-example{margin:24px 0}
+.gh-example img{display:block;width:100%;height:auto;border-radius:5px}
+.gh-example figcaption{font-size:14px;line-height:1.6;margin-top:9px;color:#535751}
+.gh-cost{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gh-cost>div{padding:clamp(15px,2.5vw,26px);background:#ece9df;border-radius:6px}
+.gh-cost>div+div{background:#173c31;color:#fff}
+.article-body .gh-cost p{font-size:16px;line-height:1.65;margin:12px 0 0;color:inherit}
+.gh-cost b{display:block;font-size:clamp(22px,3vw,30px);letter-spacing:-.045em;margin-top:5px}
+.article-body .brief-box textarea{min-height:220px;font-size:16px}
+@media(max-width:780px){.article-layout .toc{display:none}.article-layout{margin-top:28px}.article-body section{margin-bottom:44px}.article-hero .hero-shortcuts{font-size:14px;gap:10px 14px}}
+@media(max-width:570px){.gh-cost{grid-template-columns:1fr}.article-body .next-card{padding:22px}.gh-finder button{padding:6px 10px;font-size:14px}}

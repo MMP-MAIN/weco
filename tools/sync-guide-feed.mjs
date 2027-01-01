@@ -3,6 +3,7 @@ import {readFileSync,writeFileSync} from 'node:fs';
 const read = file => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
 const origin = 'https://wecocompany.com/';
 const files = [
+  'gumi-apartment-remodeling.html',
   'yeongnam-interior-service-area.html',
   'gumi-interior-space-branding.html', 'gyeongsan-hayang-interior.html',
   'fnb-consulting-guide.html',
@@ -19,6 +20,10 @@ for (const file of files) {
   if(start < 0 || end < start) throw new Error(`Missing article: ${file}`);
   const hasBrief = html.includes('class="brief-box" data-brief');
   let article = html.slice(start, end + '</article>'.length)
+    .replace(/ srcset="images\/residential-design\/apartment-[^"]*" sizes="[^"]*"/g, "")
+    // Interactive district search lives on the site. Keep its source and examples in the feed.
+    .replace(/<div class="gh-finder" data-complexes hidden>[\s\S]*?<\/button>\s*<\/div>\s*<p class="gh-source">/g,
+      '<p><a href="'+origin+file+'#complex">단지명으로 준공연도 찾기</a></p><p class="gh-source">')
     // Keep readers on the matching guide when they request the example actions.
     .replace(/<div class="case-links">([\s\S]*?)<\/div>/g, (_, links) =>
       links ? '<a href="#decision-case">'+links.replace(/<[^>]+>/g, ' ').trim()+'</a>' : '')
