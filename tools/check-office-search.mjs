@@ -16,7 +16,9 @@ for(const [file,id] of Object.entries(pages)){
  const guideAction = html.includes('class="guide-primary" href="index.html?inquiry='+id+'#contact"');
  assert.equal(html.split('href="index.html?inquiry='+id+'#contact"').length-1,2+Number(guideAction),file);
  const schemas=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m=>{const s=JSON.parse(m[1]);return s['@graph']||[s]});
- assert.ok(schemas.some(s=>s['@type']==='Article'&&s.dateModified==='2026-12-30'),file);
+ const expectedDate=id==='small-office'?'2027-01-02':'2026-12-30';
+ assert.ok(schemas.some(s=>s['@type']==='Article'&&s.dateModified===expectedDate),file);
+ assert.ok(read('sitemap.xml').includes('<loc>'+base+file+'</loc><lastmod>'+expectedDate+'</lastmod>'),file);
  for(const schema of schemas.filter(s=>s['@type']==='FAQPage'))for(const q of schema.mainEntity){assert.ok(html.includes('<summary>'+q.name+'</summary>'),file+': FAQ question');assert.ok(html.includes(q.acceptedAnswer.text),file+': FAQ answer')}
  for(const m of html.matchAll(/(?:href|src)="([^"]+)"/g)){
   const u=new URL(m[1],base+file);if(u.origin!==new URL(base).origin)continue;

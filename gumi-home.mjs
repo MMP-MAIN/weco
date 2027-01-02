@@ -12,7 +12,8 @@ const rows = records.map(([area,name,year])=>({
 }));
 let limit = 6;
 function render(append=false) {
-  const tokens = input.value.trim().split(/\s+/).map(clean).filter(Boolean);
+  const inputText = input.value.trim().replace(/^(?:(?:경상북도|경북)\s*)?구미(?:시)?\s+(?=\S)/, '');
+  const tokens = inputText.split(/\s+/).map(clean).filter(Boolean);
   const matches = tokens.length ? rows.filter(row=>tokens.every(t=>row.key.includes(t))) : [];
   if(!append) {list.replaceChildren();limit=6}
   result.textContent = !tokens.length ? '예시를 누르거나 지역 이름을 입력하세요.' :
