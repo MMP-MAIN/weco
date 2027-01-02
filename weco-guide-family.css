@@ -56,6 +56,7 @@ body[data-guide-family] :is(.local-case-photo,.article-gallery figure){backgroun
 body[data-guide-family] .insight-footer{background:#f6f6f6;color:#171717;border-top:1px solid var(--line)}
 body[data-guide-family] .insight-footer p{color:#555}
 body[data-guide-family] .next-card{border-radius:12px}
+body[data-guide-family] .article-body .next-card p{color:#c9c4ba}
 body[data-guide-family] .res-head{height:68px;padding-block:0}
 body[data-guide-family] .res-head a{color:#171717}
 body[data-guide-family] .res-hero{width:calc(100% - 48px);max-width:1040px;margin:32px auto 0;padding:0}
